@@ -23,10 +23,110 @@ from __future__ import annotations
 import html
 
 from . import components as C, data, instruments as I, tokens as T
+from . import vocabulary as V
 
 
 def esc(value) -> str:
-    return html.escape("" if value is None else str(value))
+    """Escape for HTML, translating the small set of codes that reach a
+    screen inside otherwise readable sentences.
+
+    The substitution list is `vocabulary.INLINE` — exact, bounded, and
+    only ever codes that have no meaning to a reader: NOT_PRODUCTION,
+    NOT_A_SESSION, FR14. Doing it here rather than at each call site is
+    deliberate: these strings come from several model components by
+    several paths, and chasing the paths one at a time is how three of
+    them were missed. Nothing else about the text is altered.
+    """
+    if value is None:
+        return ""
+    text = str(value)
+    for token, replacement in V.INLINE:
+        if token in text:
+            text = text.replace(token, replacement)
+    return html.escape(text)
+
+
+#: What the dominant model input means, in the words C11 already uses.
+#: Mirrored rather than imported so that the presentation layer never
+#: becomes a reason to change a C11 artefact; `artefacts._PILLAR_PHRASE` is
+#: the original and FR44's recorded sentence is still shown below.
+_DRIVER_PHRASE = {
+    "hawkes": "self-reinforcing selling pressure — one move triggering the "
+              "next",
+    "rmt": "a breakdown in diversification — holdings that normally move "
+           "independently are moving together",
+    "hamilton": "deteriorating liquidity and an unstable volatility regime",
+}
+_INPUT_NAME = {"hawkes": "Hawkes", "rmt": "RMT", "hamilton": "Hamilton"}
+_BAND = {
+    "red": "This is in the critical band.",
+    "amber": "This is in the elevated band.",
+    "green": "This is within the normal range.",
+}
+
+
+def _what_this_means(payload, composite) -> str:
+    """The layman's reading: what the number says, then what it rests on.
+
+    Built from the score, the alert level and the availability mask the run
+    recorded. It does not restate the limitation three times, and it does
+    not put four qualifications in front of the reader before the result.
+
+    FR44's own sentence is the artefact of record, so it is kept verbatim
+    under a control rather than replaced. Nothing here is generated when
+    the fields it needs are absent.
+    """
+    view = ((payload or {}).get("view") or {})
+    sentence = view.get("explanation")
+    value = composite.get("value")
+    if value is None and not sentence:
+        return ""
+
+    rows = data.pillar_rows(payload)
+    used = [r["name"] for r in rows if r.get("in_mask") is True]
+    absent = [r["name"] for r in rows if r.get("in_mask") is False]
+    dominant = view.get("dominantPillar")
+    if not dominant:
+        # Fall back to the largest contribution among the inputs used.
+        contributions = [r for r in data.contribution_rows(payload)
+                         if not r.get("excluded")]
+        if contributions:
+            dominant = max(contributions,
+                           key=lambda r: abs(r.get("value") or 0.0))["name"]
+
+    out = ['<div class="rd-card rd-card--flat" style="margin-top:12px">'
+           '<p class="rd-unavail-label">what this means</p>']
+
+    if value is not None:
+        band = _BAND.get(composite.get("alert_level"), "")
+        out.append(
+            f'<p class="rd-reason">The systemic risk score is '
+            f'<b>{float(value):.2f} out of 1.00</b>. {esc(band)}</p>')
+    if dominant and dominant in _DRIVER_PHRASE:
+        out.append(f'<p class="rd-reason">The largest contributor is '
+                   f'{esc(_DRIVER_PHRASE[dominant])}.</p>')
+
+    if used or absent:
+        out.append('<p class="rd-unavail-label" style="margin-top:10px">'
+                   'model coverage</p>')
+        if used:
+            names = ", ".join(_INPUT_NAME.get(n, n) for n in used)
+            out.append(f'<p class="rd-reason">Used: <b>{esc(names)}</b>.</p>')
+        if absent:
+            names = ", ".join(_INPUT_NAME.get(n, n) for n in absent)
+            verb = "was" if len(absent) == 1 else "were"
+            out.append(
+                f'<p class="rd-reason">{esc(names)} {verb} not available '
+                f'for this observation. This is a partial-coverage result '
+                f'and should not be compared directly with readings that '
+                f'used all three.</p>')
+
+    if sentence:
+        out.append('<details class="rd-method"><summary>The system’s '
+                   'recorded explanation</summary><p>' + esc(sentence)
+                   + '</p></details>')
+    out.append("</div>")
+    return "".join(out)
 
 
 def _section(title: str, subtitle: str = "", body: str = "",
@@ -101,15 +201,14 @@ def overview(payload: dict, state: dict) -> str:
     if liveness.get("why"):
         why = ('<div class="rd-card rd-card--flat" style="margin-top:12px">'
                '<p class="rd-unavail-label">why this is not a current reading'
-               '</p>' + "".join(f'<p class="rd-reason">· {esc(w)}</p>'
+               '</p>' + "".join(f'<p class="rd-reason">· {esc(V.phrase(w))}</p>'
                                 for w in liveness["why"]) + "</div>")
     if composite["mask_degraded"]:
         why += ('<div style="margin-top:10px">' + C.chip(
-            "D2 mask degraded — not comparable with full-coverage readings",
+            "Partial coverage — not comparable with readings that used "
+            "all three model inputs",
             tone="warn") + "</div>")
-    explanation = ((payload or {}).get("view") or {}).get("explanation")
-    if explanation:
-        why += f'<p class="rd-panel-note">{esc(explanation)}</p>'
+    why += _what_this_means(payload, composite)
 
     pillars = "".join(f'<div>{C.pillar_card(row)}</div>'
                       for row in data.pillar_rows(payload))
@@ -137,16 +236,18 @@ def overview(payload: dict, state: dict) -> str:
 
     return (selection_strip(state)
             + _grid(
-                _section("Composite systemic risk", "CSRS · FR28 / FR29",
+                _section("Composite systemic risk",
+                         "the score, its interval and what it rests on",
                          dial + why),
                 _section("Market state history",
-                         "FR41 — CSRS and official Nifty 500 returns",
+                         "the score against official Nifty 500 returns",
                          _history_block(history)),
                 columns="0.95fr 2.05fr")
-            + _section("Pillars", "Hawkes · RMT · Hamilton, in PILLAR_ORDER",
+            + _section("Model inputs", "Hawkes, RMT and Hamilton",
                        _grid(pillars, columns="repeat(3, minmax(0,1fr))"))
-            + _section("Pillar readings — how this composite was formed",
-                       "signed Shapley contributions and D2 effective weights",
+            + _section("How this score was formed",
+                       "what each model input contributed, and how much "
+                       "weight it carried",
                        breakdown)
             + _grid(_sector_block(payload), _holdings_block(payload),
                     columns="1.5fr 1fr")
@@ -262,17 +363,53 @@ def _sector_block(payload: dict) -> str:
                    == "retrospective_archive" else ""),
             C.chip("cutoff", str(sectors.get("analysis_cutoff") or "—"))])
     return _section("Measured sector activity",
-                    "FR14 — native intraday jump counts against baselines",
+                    "native intraday jump counts against baselines",
                     body + chips, note=str(sectors.get("analysis_note") or ""))
+
+
+#: The overlay's two row collections, and the columns worth showing.
+_OVERLAY_ROWS = (
+    ("byHolding", "symbol", "instrument"),
+    ("bySector", "sectorId", "sector"),
+)
+
+
+def _overlay_tables(portfolio: dict) -> str:
+    """Render the FR43 overlay as tables, never as a stringified list.
+
+    `byHolding` and `bySector` are lists of dicts. Passing them through the
+    generic field/value table calls `str()` on a Python list, which puts a
+    raw repr on screen -- quote marks, `False`, sixteen decimal places. It
+    is legible to no one and it is what this function exists to prevent.
+    """
+    scalars = [[k, v] for k, v in sorted(portfolio.items())
+               if not isinstance(v, (list, tuple))]
+    out = C.table(["field", "value"], scalars, numeric_columns={1}) if scalars         else ""
+    for key, id_field, id_label in _OVERLAY_ROWS:
+        rows = [r for r in (portfolio.get(key) or ()) if isinstance(r, dict)]
+        if not rows:
+            continue
+        pct_field = "exposurePct" if key == "byHolding" else "pct"
+        body = []
+        for row in rows:
+            pct = row.get(pct_field)
+            body.append([
+                str(row.get(id_field) or "—"),
+                None if pct is None else round(float(pct), 2),
+                "yes" if row.get("covered") else "no",
+                str(row.get("flag") or "none"),
+            ])
+        out += C.table(
+            [id_label, "share of value %", "micro-flag available", "flag"],
+            body, numeric_columns={1})
+    return out
 
 
 def _holdings_block(payload: dict) -> str:
     portfolio = (payload or {}).get("portfolio")
     flow = (payload or {}).get("flow") or {}
     if portfolio:
-        holdings = C.table(["field", "value"],
-                           [[k, v] for k, v in sorted(portfolio.items())],
-                           numeric_columns={1})
+        holdings = _overlay_tables(portfolio)
     else:
         holdings = C.unavailable(
             "no holdings supplied",
@@ -288,7 +425,7 @@ def _holdings_block(payload: dict) -> str:
         flow_body = C.unavailable("no flow print ingested",
                                   str(flow.get("reason") or ""))
     return (_section("Holdings", "portfolio coverage at this decision", holdings)
-            + _section("Market flow", "FR45 / FR51 — market aggregate", flow_body))
+            + _section("Market flow", "market aggregate", flow_body))
 
 
 # ==========================================================================
@@ -474,9 +611,8 @@ def evaluation(surface: dict) -> str:
                 [[k, v] for k, v in sorted(absences.items(), key=lambda kv: -kv[1])],
                 numeric_columns={1}) if absences
         else '<p class="rd-reason">Every declared fold was measured.</p>',
-        note=("Each is retained in the artefact with its reason rather than "
-              "dropped, which is what makes the ablation falsifiable "
-              "(FR35/FR36).")))
+        note=("Each is retained in the record with its reason rather than "
+              "dropped, which is what lets the ablation be checked.")))
     return "".join(blocks)
 
 
@@ -613,11 +749,16 @@ def current(session: dict, composite: dict, forecast: dict,
         "Latest completed market session",
         "what SERAPH knows about the market now",
         C.chips([
-            C.chip("inputs through", str(session.get("input_end") or "—"),
+            C.chip("inputs through",
+                   V.when(session.get("input_end"), with_time=True),
                    tone="ok" if session.get("available") else "warn"),
-            C.chip("computed", str(session.get("computed_at") or "—")),
-            C.chip("market", str((liveness or {}).get("market_state") or "—")),
-            C.chip("next open", str((liveness or {}).get("next_open") or "—")),
+            C.chip("computed",
+                   V.when(session.get("computed_at"), with_time=True)),
+            C.chip("market",
+                   V.phrase((liveness or {}).get("market_state"))),
+            C.chip("next open",
+                   V.when((liveness or {}).get("next_open"),
+                          with_time=True)),
         ]),
         note=("These are the readings the daily job produced for the last "
               "session it covered. They are current in the sense that nothing "
@@ -643,12 +784,28 @@ def current(session: dict, composite: dict, forecast: dict,
             f'</div>'
             f'<p class="rd-panel-note">{esc(composite.get("note"))}</p>')
         if not composite.get("publishable"):
-            dial += C.unavailable(
-                "not publishable as a current reading",
-                "this is a genuine composite for the session named above, "
-                "computed by the same engine the live loop uses. It is "
-                "withheld from being called current because it is a replay "
-                "of a completed session, not a live market observation")
+            # Three states, kept apart. Asserting the replay rationale for a
+            # LIVE decision was false on its face once the live loop started
+            # committing: it is a live observation, withheld by the gate.
+            # The gate records its reasons as codes — `warmup_incomplete`,
+            # `market_observation:not_known_at_cutoff`. They were printed
+            # verbatim, which is the single place the CURRENT view still
+            # spoke in tokens after the vocabulary landed.
+            raw_reasons = composite.get("publication_reasons") or []
+            if composite.get("is_live"):
+                dial += C.unavailable(
+                    "live, but not publishable as a current reading",
+                    "This is a genuine live composite, computed during the "
+                    "session named above rather than replayed. It is "
+                    f"withheld because: "
+                    f"{esc(V.summarise_reasons(raw_reasons))}.")
+            else:
+                dial += C.unavailable(
+                    "not publishable as a current reading",
+                    "this is a genuine composite for the session named above, "
+                    "computed by the same engine the live loop uses. It is "
+                    "withheld from being called current because it is a replay "
+                    "of a completed session, not a live market observation")
         for warning in composite.get("warnings") or []:
             dial += f'<p class="rd-panel-note">· {esc(warning)}</p>'
     else:
@@ -658,7 +815,8 @@ def current(session: dict, composite: dict, forecast: dict,
     scored = ", ".join(composite.get("scored") or []) or "none"
     absent = "; ".join(f"{n} ({why})" for n, why in composite.get("absent") or [])
     blocks.append(_grid(
-        _section("Composite systemic risk", "CSRS · FR28 / FR29", dial),
+        _section("Composite systemic risk",
+                 "the score, its interval and what it rests on", dial),
         _section("Pillar readings for this session",
                  "computed by the daily job, not fused here",
                  _pillar_rows(session)

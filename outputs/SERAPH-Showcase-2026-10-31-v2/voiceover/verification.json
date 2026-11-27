@@ -1,0 +1,12 @@
+{
+  "full_decode": "passed",
+  "video_bitstream_unchanged": true,
+  "video_sha256": "SHA256=ae6e2a4e172a41a023bc62fd78622a3681af8c8756aa2657514e6f34e0f66f24",
+  "narrated_scenes": 9,
+  "all_narration_within_matching_scene": true,
+  "final_integrated_lufs": "-16.01",
+  "final_true_peak_dbtp": "-2.10",
+  "final_loudness_range_lu": "3.00",
+  "duration_seconds": 73.1,
+  "output_bytes": 5420985
+}

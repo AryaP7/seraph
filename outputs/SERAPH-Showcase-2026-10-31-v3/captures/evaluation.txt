@@ -1,0 +1,156 @@
+SERAPH
+CURRENT
+RISK MAP
+HISTORICAL
+CONSOLE
+SIGNAL FEED
+PILLARS
+EXPOSURE
+FORECASTS
+EARLY WARNING
+WORKSPACE
+EVALUATION
+HEALTH
+TOOLS
+METHOD
+HISTORICAL + TAGGED PREVIEWS
+REGULATOR
+INSTITUTIONAL
+RETAIL
+ LOCAL CLOCK — 07:52:09 IST
+18 symbols · stored closes
+VIEW BACKTEST
+DEMO
+WORKSPACES
+GLOBAL RISK COMMAND CENTRE
+QUANTITATIVE RESEARCH LAB
+INTELLIGENCE FEED
+additive · the fourteen-view console above is unchanged · Esc returns
+EVALUATION
+Historical replay · Data through 30 Apr 2020 · 6.5 years ago · Feeds disconnected
+SYSTEM DETAILS
+NSE CLOSE · 30 OCT 2026
+RELIANCE 1,164.90 ▼ 0.21%
+HDFCBANK 692.80 ▲ 1.39%
+TCS 2,502.60 ▲ 0.99%
+INFY 1,185.00 ▲ 3.36%
+ICICIBANK 1,398.00 ▲ 0.82%
+SBIN 961.85 ▼ 1.03%
+ITC 265.60 ▲ 0.23%
+LT 3,871.70 ▲ 0.90%
+AXISBANK 1,217.00 ▼ 0.65%
+BHARTIARTL 1,973.70 ▲ 0.08%
+KOTAKBANK 461.60 ▲ 0.57%
+HINDUNILVR 1,864.60 ▲ 0.34%
+MARUTI 11,397.00 ▼ 0.25%
+TATASTEEL 167.60 ▼ 1.10%
+NTPC 316.25 ▲ 1.85%
+ONGC 225.39 ▼ 0.18%
+POWERGRID 265.00 ▲ 1.92%
+SUNPHARMA 1,777.70 ▲ 0.95%
+EVALUATION
+
+PRE-REGISTERED DESIGN
+
+committed once, by a person
+
+design hash
+c2d71ea22ef30ffa…
+Table-B scope
+two_epoch
+configurations
+26
+intact
+yes
+
+MEASURED CELLS
+
+0
+
+folds with an AUC
+
+UNAVAILABLE CELLS
+
+152
+
+each retained with a reason
+
+NOT PUBLISHABLE
+
+152
+
+withheld from metrics
+
+NOT A SINGLE RANKING
+
+Tables A, B and C answer three different questions, are not directly comparable, and must not be placed in a single ranking. A (4 folds) is the full pillar set where Hawkes exists; B (2 folds) is RMT/Hamilton where Hawkes cannot exist; C (6 folds) is RMT/Hamilton over the whole labelled period, which overlaps A on four of its six folds
+
+TABLE A
+
+4 folds declared
+
+SUBSET	MODE	XI	FOLDS	MEAN AUC	ABSENCES
+hamilton	forward_fill	hamilton	0/4	—	insufficient_test_sample ×3, structural_pillar_absence ×1
+hamilton	kalman	hamilton	0/4	—	insufficient_test_sample ×3, structural_pillar_absence ×1
+hawkes	forward_fill	hamilton	0/4	—	insufficient_test_sample ×3, structural_pillar_absence ×1
+hawkes	kalman	hamilton	0/4	—	insufficient_test_sample ×3, structural_pillar_absence ×1
+rmt	forward_fill	hamilton	0/4	—	insufficient_test_sample ×3, insufficient_training_sample ×1
+rmt	kalman	hamilton	0/4	—	insufficient_test_sample ×3, insufficient_training_sample ×1
+hawkes+hamilton	forward_fill	hamilton	0/4	—	insufficient_test_sample ×3, structural_pillar_absence ×1
+hawkes+hamilton	kalman	hamilton	0/4	—	insufficient_test_sample ×3, structural_pillar_absence ×1
+hawkes+rmt	forward_fill	hamilton	0/4	—	insufficient_test_sample ×3, structural_pillar_absence ×1
+hawkes+rmt	kalman	hamilton	0/4	—	insufficient_test_sample ×3, structural_pillar_absence ×1
+rmt+hamilton	forward_fill	hamilton	0/4	—	insufficient_test_sample ×3, structural_pillar_absence ×1
+rmt+hamilton	kalman	hamilton	0/4	—	insufficient_test_sample ×3, structural_pillar_absence ×1
+hawkes+rmt+hamilton	forward_fill	hamilton	0/4	—	insufficient_test_sample ×3, structural_pillar_absence ×1
+hawkes+rmt+hamilton	kalman	hamilton	0/4	—	insufficient_test_sample ×3, structural_pillar_absence ×1
+
+TABLE B
+
+2 folds declared
+
+SUBSET	MODE	XI	FOLDS	MEAN AUC	ABSENCES
+hamilton	forward_fill	hamilton	0/2	—	insufficient_test_sample ×2
+hamilton	forward_fill	uniform	0/2	—	insufficient_test_sample ×2
+hamilton	kalman	hamilton	0/2	—	insufficient_test_sample ×2
+hamilton	kalman	uniform	0/2	—	insufficient_test_sample ×2
+rmt	forward_fill	hamilton	0/2	—	insufficient_test_sample ×2
+rmt	forward_fill	uniform	0/2	—	insufficient_test_sample ×2
+rmt	kalman	hamilton	0/2	—	insufficient_test_sample ×2
+rmt	kalman	uniform	0/2	—	insufficient_test_sample ×2
+rmt+hamilton	forward_fill	hamilton	0/2	—	insufficient_test_sample ×2
+rmt+hamilton	forward_fill	uniform	0/2	—	insufficient_test_sample ×2
+rmt+hamilton	kalman	hamilton	0/2	—	insufficient_test_sample ×2
+rmt+hamilton	kalman	uniform	0/2	—	insufficient_test_sample ×2
+
+TABLE C
+
+6 folds declared
+
+SUBSET	MODE	XI	FOLDS	MEAN AUC	ABSENCES
+hamilton	forward_fill	hamilton	0/6	—	insufficient_test_sample ×5, structural_pillar_absence ×1
+hamilton	forward_fill	uniform	0/6	—	insufficient_test_sample ×5, structural_pillar_absence ×1
+hamilton	kalman	hamilton	0/6	—	insufficient_test_sample ×5, structural_pillar_absence ×1
+hamilton	kalman	uniform	0/6	—	insufficient_test_sample ×5, structural_pillar_absence ×1
+rmt	forward_fill	hamilton	0/6	—	insufficient_test_sample ×5, insufficient_training_sample ×1
+rmt	forward_fill	uniform	0/6	—	insufficient_test_sample ×5, insufficient_training_sample ×1
+rmt	kalman	hamilton	0/6	—	insufficient_test_sample ×5, insufficient_training_sample ×1
+rmt	kalman	uniform	0/6	—	insufficient_test_sample ×5, insufficient_training_sample ×1
+rmt+hamilton	forward_fill	hamilton	0/6	—	insufficient_test_sample ×5, structural_pillar_absence ×1
+rmt+hamilton	forward_fill	uniform	0/6	—	insufficient_test_sample ×5, structural_pillar_absence ×1
+rmt+hamilton	kalman	hamilton	0/6	—	insufficient_test_sample ×5, structural_pillar_absence ×1
+rmt+hamilton	kalman	uniform	0/6	—	insufficient_test_sample ×5, structural_pillar_absence ×1
+
+UNAVAILABLE CELLS
+
+each is a result, not a gap
+
+REASON	FOLDS
+insufficient_test_sample	126
+structural_pillar_absence	20
+insufficient_training_sample	6
+
+Each is retained in the artefact with its reason rather than dropped, which is what makes the ablation falsifiable (FR35/FR36).
+
+NEWS CHANNEL NOT ATTACHED
+News channel not attached to this view — switch the news layer on to stream eligible events here.

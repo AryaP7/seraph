@@ -445,3 +445,124 @@ def test_ecdf_rank_from_an_empty_window_is_assimilated_at_full_confidence():
     # composite to 0.2950 (+0.2050). This two-step filter still sits near its
     # own 0.5 prior, so only the direction is checkable.
     assert abs(with_hawkes.csrs - 0.5) < abs(rmt_only.csrs - 0.5)
+
+# ------------------- the warm-up threshold against the window's capacity
+
+
+def _archived_rate():
+    """Measured Hawkes emissions per year, from the archived production series."""
+    from pathlib import Path as _P
+    archive = (_P(__file__).resolve().parents[1]
+               / "research_data" / "original_hawkes.parquet")
+    if not archive.exists():
+        return None
+    import polars as pl
+    frame = pl.read_parquet(archive)
+    stamps = frame["ts"].to_list()
+    years = (stamps[-1] - stamps[0]).days / 365.25
+    return frame.height / years
+
+
+def test_measured_hawkes_cadence_is_five_sessions_not_one_bar():
+    """The pillar's emission rate, measured rather than declared.
+
+    473 observations over 9.52 years is ~49.7/year, i.e. one per five trading
+    sessions -- which is what `refit_sessions = 5` says and what the pillar
+    value (a function of the fitted parameters alone) permits. The runtime's
+    `DECLARED_CADENCE['hawkes'] = 'bar_close'` describes a different pillar.
+    """
+    rate = _archived_rate()
+    if rate is None:
+        pytest.skip("archived Hawkes snapshot not present")
+    assert 45.0 < rate < 55.0, f"measured {rate:.1f}/yr"
+    sessions_between = 252.0 / rate
+    assert 4.5 < sessions_between < 5.6, (
+        f"one emission per {sessions_between:.2f} sessions")
+
+
+def test_min_window_obs_exceeds_what_the_fr28_window_can_hold_for_hawkes():
+    """MIN_WINDOW_OBS is unreachable for Hawkes at ANY data depth.
+
+    This is the proof that the threshold is a unit error rather than a high
+    bar. `MIN_WINDOW_OBS` and `FULL_WINDOW_OBS` are trading-DAY conversions of
+    FR28's temporal spec ("rolling five-year window"); FR28 states no
+    observation count. The conversion is exact for a daily pillar and wrong by
+    ~5x for a five-sessional one.
+
+    A FULL five-year window at the measured Hawkes rate holds ~248
+    observations. MIN_WINDOW_OBS is 252. A completeness threshold larger than
+    its own container's capacity cannot be satisfied by acquiring data, by
+    waiting, or by any combination of the two.
+
+    Asserted, not fixed: raising or re-denominating this gate is an owner
+    decision (DEC-5 in docs/DECISION-REGISTER-2026-10-26.md). The gate
+    controls PUBLICATION only, never D2 mask inclusion.
+    """
+    from seraph.fusion import ECDF_WINDOW_YEARS
+    from seraph.orchestration.standardize import (
+        FULL_WINDOW_OBS, MIN_WINDOW_OBS,
+    )
+
+    assert MIN_WINDOW_OBS == 252
+    assert FULL_WINDOW_OBS == 252 * ECDF_WINDOW_YEARS == 1260
+
+    rate = _archived_rate()
+    if rate is None:
+        pytest.skip("archived Hawkes snapshot not present")
+
+    hawkes_capacity = ECDF_WINDOW_YEARS * rate
+    assert hawkes_capacity < MIN_WINDOW_OBS, (
+        f"a five-year window holds at most {hawkes_capacity:.1f} Hawkes "
+        f"observations, below the {MIN_WINDOW_OBS} required")
+    assert 240 < hawkes_capacity < 252
+
+    # the same conversion is satisfiable for a daily pillar, which is why RMT
+    # clears it in a year and holds 253-256
+    rmt_capacity = ECDF_WINDOW_YEARS * 250.7
+    assert rmt_capacity > MIN_WINDOW_OBS
+
+
+def test_hawkes_reference_observations_are_not_independent_draws():
+    """Consecutive fits share 99% of their input, so n is not a sample size.
+
+    Each fit uses a 500-session window and the next is 5 sessions later, so
+    495 of 500 sessions are shared. The archived series' lag-1
+    autocorrelation is ~0.975 and its integrated autocorrelation time is ~54,
+    giving 473 nominal observations the independent information of about 9.
+
+    This matters for DEC-1: a binomial `p(1-p)/n` variance for the ECDF rank
+    would assume independent reference draws and understate the rank's
+    uncertainty by roughly sqrt(54) ~ 7x. Any uncertainty propagated for this
+    pillar must be dependence-aware.
+    """
+    import numpy as np
+
+    from pathlib import Path as _P
+    archive = (_P(__file__).resolve().parents[1]
+               / "research_data" / "original_hawkes.parquet")
+    if not archive.exists():
+        pytest.skip("archived Hawkes snapshot not present")
+
+    import polars as pl
+    frame = pl.read_parquet(archive)
+    n_raw = frame["branching_ratio_n"].to_numpy()
+    series = n_raw / (1.0 - n_raw)
+
+    # window overlap is a property of the declared configuration
+    window_sessions, refit_sessions = 500, 5
+    overlap = (window_sessions - refit_sessions) / window_sessions
+    assert overlap == 0.99
+
+    x = series - series.mean()
+    denom = float(x @ x)
+    acf = np.array([float(x[:-k] @ x[k:]) / denom
+                    for k in range(1, min(201, len(x)))])
+    assert acf[0] > 0.9, f"lag-1 acf {acf[0]:.4f}"
+
+    cross = int(np.argmax(acf <= 0)) if (acf <= 0).any() else len(acf)
+    iat = 1.0 + 2.0 * float(acf[:cross].sum())
+    n_eff = len(series) / iat
+    assert iat > 20.0, f"integrated autocorrelation time {iat:.1f}"
+    assert n_eff < 30.0, (
+        f"{len(series)} nominal observations carry the independent "
+        f"information of only {n_eff:.1f}")

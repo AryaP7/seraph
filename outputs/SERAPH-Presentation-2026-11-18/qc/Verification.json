@@ -1,0 +1,76 @@
+{
+  "video": "SERAPH-Presentation.mp4",
+  "bytes": 26619501,
+  "duration_seconds": 88.3,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "expected_video_frames": 2649,
+  "decoded_video_frames": 2649,
+  "full_decode_passed": true,
+  "decode_warnings": "",
+  "audio_integrated_lufs": -16.01,
+  "audio_true_peak_dbtp": -1.85,
+  "audio_loudness_range_lu": 3.5,
+  "all_voice_segments_fit": true,
+  "voice": "AI-generated en-US-GuyNeural",
+  "captions": "Optional embedded English captions and adjacent SRT",
+  "original_walkthrough": "C:\\Users\\Arlop\\Downloads\\SERAPH VARYA\\SERAPH Varya\\outputs\\SERAPH-Cinematic-2026-11-18\\SERAPH-Cinematic.mp4",
+  "unchanged_visual_segments_sha256": {
+    "hook": "6e5ae5762ffa8ec8ef1489fdbc63056d4b3e4fba38fec5e69d281fa2ebacca4c",
+    "brand": "9f12bb34cc2242d123bac6d5e878143ff7eae5ba173bddc7b4065c0f3333e75d",
+    "outro": "29a603d6199d1ea45e11f9a2facd243f6ce2f3824302c0360de7a9ed6627d3bc"
+  },
+  "modified_visual_segments": [
+    "globe",
+    "graph",
+    "history",
+    "pillars",
+    "spectrum",
+    "evolution",
+    "correlation",
+    "hamilton",
+    "warning",
+    "evidence",
+    "montage"
+  ],
+  "animation_times_seconds": {
+    "globe": [
+      6.8667,
+      10.1167
+    ],
+    "three_lenses": [
+      30.8667,
+      32.9667
+    ],
+    "hawkes": [
+      32.9667,
+      36.1667
+    ],
+    "rmt": [
+      36.1667,
+      39.3667
+    ],
+    "hamilton": [
+      39.3667,
+      42.5667
+    ]
+  },
+  "ui_capture_date": "2026-11-18",
+  "application_code_modified": false,
+  "synthetic_animation_status": "Illustrative and labelled; source dates and recorded values retained",
+  "music": "Elegant Technology by penguinmusic / Pixabay",
+  "music_source": "https://pixabay.com/music/corporate-elegant-technology-139187/",
+  "music_qa": "Technical loudness, peak and narration placement checks; no listening-by-ear claim",
+  "base_video": "C:\\Users\\Arlop\\Downloads\\SERAPH VARYA\\SERAPH Varya\\outputs\\SERAPH-Refined-2026-11-18\\SERAPH-Refined.mp4",
+  "presenter_copy_review_passed": true,
+  "rewritten_voice_segments": [
+    "hamilton",
+    "warning",
+    "evidence"
+  ],
+  "informational_footers": true,
+  "music_and_timing_retained": true
+}

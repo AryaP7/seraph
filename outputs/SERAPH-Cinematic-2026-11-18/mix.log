@@ -1,0 +1,29 @@
+Input #0, mp3, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Cinematic-2026-11-18\assets\close-up-michael-ramir.mp3':
+  Metadata:
+    encoder         : Lavf58.12.100
+  Duration: 00:01:35.11, start: 0.025057, bitrate: 256 kb/s
+  Stream #0:0: Audio: mp3 (mp3float), 44100 Hz, stereo, fltp, 256 kb/s, start 0.025057
+    Metadata:
+      encoder         : Lavc58.18
+[aist#1:0/pcm_s16le @ 000001b187b6fc80] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Cinematic-2026-11-18\voiceover\narration.wav':
+  Duration: 00:01:22.30, bitrate: 768 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+[aist#2:0/pcm_s16le @ 000001b187b9c340] Guessed Channel Layout: mono
+Input #2, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Cinematic-2026-11-18\assets\transition-sound-design.wav':
+  Duration: 00:01:22.30, bitrate: 768 kb/s
+  Stream #2:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 (mp3float) -> atrim:default
+  Stream #1:0 (pcm_s16le) -> asplit:default
+  Stream #2:0 (pcm_s16le) -> amix
+  aresample:default -> Stream #0:0 (pcm_s24le)
+Press [q] to stop, [?] for help
+Output #0, wav, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Cinematic-2026-11-18\assets\mixed-master.wav':
+  Metadata:
+    ISFT            : Lavf63.1.102
+  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s24le
+[out#0/wav @ 000001b187b03f00] video:0KiB audio:23147KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000430%
+size=   23147KiB time=00:01:22.30 bitrate=2304.0kbits/s speed= 301x elapsed=0:00:00.27    

@@ -1,0 +1,240 @@
+{
+  "duration_seconds": 73.13333333333334,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "transition": "10-frame fade-through-black; persistent brand overlay",
+  "audio": "Close Up \u2014 Michael Ramir C. / Mixkit Stock Music Free License; no narration",
+  "audio_trim_seconds": 0.143,
+  "scenes": [
+    {
+      "name": "intro",
+      "image": "00-intro.png",
+      "beats": 8,
+      "caption": "SERAPH. Read the market. Trace the risk.",
+      "kind": "still",
+      "start_frame": 0,
+      "end_frame": 137,
+      "frames": 147,
+      "duration": 4.9
+    },
+    {
+      "name": "globe",
+      "image": "01-globe.png",
+      "beats": 12,
+      "caption": "Explore source geography and the archived decision in the global command centre.",
+      "kind": "motion",
+      "start_frame": 137,
+      "end_frame": 343,
+      "frames": 216,
+      "duration": 7.2
+    },
+    {
+      "name": "history",
+      "image": "02-history.png",
+      "beats": 12,
+      "caption": "Replay the composite and benchmark. The selected historical decision has partial pillar coverage.",
+      "kind": "still",
+      "start_frame": 343,
+      "end_frame": 549,
+      "frames": 216,
+      "duration": 7.2
+    },
+    {
+      "name": "hawkes",
+      "image": "03-hawkes.png",
+      "beats": 12,
+      "caption": "Hawkes: inspect the archived fit, its information timestamp and availability limits.",
+      "kind": "still",
+      "start_frame": 549,
+      "end_frame": 754,
+      "frames": 215,
+      "duration": 7.166666666666667
+    },
+    {
+      "name": "spectrum",
+      "image": "04-spectrum.png",
+      "beats": 12,
+      "caption": "Compare the empirical spectrum with the Marchenko\u2013Pastur reference for this window.",
+      "kind": "still",
+      "start_frame": 754,
+      "end_frame": 960,
+      "frames": 216,
+      "duration": 7.2
+    },
+    {
+      "name": "evolution",
+      "image": "05-evolution.png",
+      "beats": 12,
+      "caption": "Follow the leading mode through history. Coupling describes structure, not proven foresight.",
+      "kind": "still",
+      "start_frame": 960,
+      "end_frame": 1166,
+      "frames": 216,
+      "duration": 7.2
+    },
+    {
+      "name": "correlation",
+      "image": "06-correlation.png",
+      "beats": 12,
+      "caption": "Inspect the market-mode contribution over the 22 largest loadings. This is a rank-one surface.",
+      "kind": "still",
+      "start_frame": 1166,
+      "end_frame": 1371,
+      "frames": 215,
+      "duration": 7.166666666666667
+    },
+    {
+      "name": "hamilton",
+      "image": "07-hamilton.png",
+      "beats": 12,
+      "caption": "The Hamilton workspace exposes the observed covariates. Unpopulated regime histories stay identified.",
+      "kind": "still",
+      "start_frame": 1371,
+      "end_frame": 1577,
+      "frames": 216,
+      "duration": 7.2
+    },
+    {
+      "name": "warning",
+      "image": "08-warning.png",
+      "beats": 12,
+      "caption": "Read the forecast against its threshold and horizon. Predictive skill remains unvalidated.",
+      "kind": "still",
+      "start_frame": 1577,
+      "end_frame": 1783,
+      "frames": 216,
+      "duration": 7.2
+    },
+    {
+      "name": "evidence",
+      "image": "09-evidence.png",
+      "beats": 12,
+      "caption": "Inspect the registered design and unavailable evaluation cells, each retained with a reason.",
+      "kind": "still",
+      "start_frame": 1783,
+      "end_frame": 1989,
+      "frames": 216,
+      "duration": 7.2
+    },
+    {
+      "name": "outro",
+      "image": "10-outro.png",
+      "beats": 12,
+      "caption": "SERAPH. Three analytical lenses. One research interface. A research prototype.",
+      "kind": "still",
+      "start_frame": 1989,
+      "end_frame": 2194,
+      "frames": 205,
+      "duration": 6.833333333333333
+    }
+  ],
+  "placement_checks": [
+    {
+      "input_size": [
+        1792,
+        609
+      ],
+      "box": [
+        64,
+        305,
+        1792,
+        609
+      ],
+      "scale": 0.7211267605633803
+    },
+    {
+      "input_size": [
+        1156,
+        779
+      ],
+      "box": [
+        700,
+        152,
+        1156,
+        779
+      ],
+      "scale": 0.76
+    },
+    {
+      "input_size": [
+        1588,
+        650
+      ],
+      "box": [
+        166,
+        290,
+        1588,
+        650
+      ],
+      "scale": 0.9923664122137404
+    },
+    {
+      "input_size": [
+        1606,
+        665
+      ],
+      "box": [
+        157,
+        280,
+        1606,
+        665
+      ],
+      "scale": 0.7339955849889624
+    },
+    {
+      "input_size": [
+        788,
+        810
+      ],
+      "box": [
+        954,
+        130,
+        788,
+        810
+      ],
+      "scale": 0.4900181488203267
+    },
+    {
+      "input_size": [
+        1792,
+        605
+      ],
+      "box": [
+        64,
+        310,
+        1792,
+        605
+      ],
+      "scale": 0.8565965583173997
+    },
+    {
+      "input_size": [
+        1792,
+        445
+      ],
+      "box": [
+        64,
+        357,
+        1792,
+        445
+      ],
+      "scale": 0.717948717948718
+    },
+    {
+      "input_size": [
+        1792,
+        445
+      ],
+      "box": [
+        64,
+        345,
+        1792,
+        445
+      ],
+      "scale": 0.717948717948718
+    }
+  ]
+}

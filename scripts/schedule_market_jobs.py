@@ -61,6 +61,7 @@ def _commands() -> dict:
         register=schedule.register_command(
             python=python, script=str(TARGET), task_name=name,
             working_directory=str(ROOT)),
+        power=schedule.power_command(name),
         query=schedule.query_command(name),
         delete=schedule.delete_command(name),
         run_now=schedule.run_now_command(name),
@@ -90,6 +91,8 @@ def show() -> int:
     print()
     print("register:")
     print("  " + subprocess.list2cmdline(info["register"]))
+    print("clear the battery restriction (part of registering, not optional):")
+    print("  " + subprocess.list2cmdline(info["power"]))
     print("query:")
     print("  " + subprocess.list2cmdline(info["query"]))
     print("delete:")
@@ -143,6 +146,18 @@ def register(dry_run: bool) -> int:
     print(output or "")
     if code != 0:
         print(f"\nregistration FAILED (exit {code}).")
+        return 2
+    # schtasks cannot clear DisallowStartIfOnBatteries, and its default is
+    # True, so a task that registered cleanly still refuses to run on battery
+    # (0x800710E0). This second call is part of registering, not a tweak:
+    # without it the schedule is a claim that quietly stops being true the
+    # moment the machine is unplugged.
+    code, output = _schtasks(info["power"])
+    if code != 0:
+        print("\nThe task was created but its battery restriction could NOT "
+              "be cleared, so it will refuse to start on battery power "
+              "(0x800710E0) and nothing will catch up afterwards:")
+        print("  " + (output or f"exit {code}"))
         return 2
     # Registration is only a claim until the task is read back.
     code, _ = _schtasks(info["query"])

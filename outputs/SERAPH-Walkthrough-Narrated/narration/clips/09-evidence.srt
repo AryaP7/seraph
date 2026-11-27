@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:03,479
+Inspect the registered design and comparison scope.
+
+2
+00:00:03,429 --> 00:00:08,360
+Unavailable evaluation results retain a reason, keeping limitations visible.
+

@@ -1,0 +1,15 @@
+[aist#0:0/pcm_s16le @ 000001d74469f740] Guessed Channel Layout: mono
+Input #0, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Cinematic-2026-11-18\voiceover\11-outro-trim.wav':
+  Duration: 00:00:04.65, bitrate: 768 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, wav, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Cinematic-2026-11-18\voiceover\11-outro-final.wav':
+  Metadata:
+    ISFT            : Lavf63.1.102
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s16le
+[out#0/wav @ 000001d744642640] video:0KiB audio:435KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.017508%
+size=     435KiB time=00:00:04.70 bitrate= 758.5kbits/s speed=64.3x elapsed=0:00:00.07    

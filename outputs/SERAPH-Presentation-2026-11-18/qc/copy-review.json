@@ -1,0 +1,29 @@
+{
+  "footers": {
+    "globe": "Explore source locations, geographic coverage and links to the original records.",
+    "graph": "Trace recorded relationships between events, entities and their original sources.",
+    "history": "The composite risk score and NIFTY 500 return align across 81 historical dates.",
+    "pillars": "Hawkes tracks event clustering; RMT reveals shared structure; Hamilton models volatility regimes.",
+    "spectrum": "Compare observed eigenvalue density with the Marchenko-Pastur reference distribution.",
+    "evolution": "Track changes in the leading market mode across 882 historical windows.",
+    "correlation": "View the leading eigenmode contribution for the 22 names with the largest loadings.",
+    "hamilton": "Absorption ratio shows market concentration; realised volatility tracks market variability.",
+    "warning": "The forecast panel brings probability, threshold and time horizon into one view.",
+    "evidence": "A registered study design connects model comparisons, evaluation metrics and research provenance."
+  },
+  "new_narration": {
+    "hamilton": "Explore market concentration and realised volatility through time.",
+    "warning": "Read the forecast probability, warning threshold, and fifteen-session horizon together.",
+    "evidence": "Explore the evaluation design and research record."
+  },
+  "new_headings": [
+    "Explore the market measurements.",
+    "Probability. Threshold. Horizon.",
+    "Evaluation. From design to detail."
+  ],
+  "retained_context": [
+    "Historical decision dates",
+    "Observed measurements",
+    "Illustrative animation labels"
+  ]
+}

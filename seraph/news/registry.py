@@ -28,6 +28,7 @@ from __future__ import annotations
 import csv
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
@@ -97,8 +98,16 @@ _LEGAL_FORMS = re.compile(
     r"\b(ltd|limited|pvt|private|inc|plc|corp|corporation|co)\b")
 
 
+@lru_cache(maxsize=65_536)
 def _norm(name: str) -> str:
     """The comparable form of a name, in any script.
+
+    Memoised for the same reason as `word_tokens` below it: resolving one
+    event re-normalises every registry name, so a single news-channel build
+    called this 4.1 million times over a few thousand distinct names. Pure —
+    same name in, same string out — so the cache changes nothing that is
+    returned.
+
 
     X02 (completion-audit verification, Part 3). This was
     `re.sub(r"[^a-z0-9 ]+", " ", name.lower())`, which deletes every

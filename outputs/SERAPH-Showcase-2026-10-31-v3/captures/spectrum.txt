@@ -1,0 +1,391 @@
+SERAPH
+CURRENT
+RISK MAP
+HISTORICAL
+CONSOLE
+SIGNAL FEED
+PILLARS
+EXPOSURE
+FORECASTS
+EARLY WARNING
+WORKSPACE
+EVALUATION
+HEALTH
+TOOLS
+METHOD
+HISTORICAL + TAGGED PREVIEWS
+REGULATOR
+INSTITUTIONAL
+RETAIL
+ LOCAL CLOCK — 07:52:00 IST
+18 symbols · stored closes
+VIEW BACKTEST
+DEMO
+WORKSPACES
+GLOBAL RISK COMMAND CENTRE
+QUANTITATIVE RESEARCH LAB
+INTELLIGENCE FEED
+additive · the fourteen-view console above is unchanged · Esc returns
+CURRENT
+
+LATEST COMPLETED MARKET SESSION
+
+what SERAPH knows about the market now
+
+inputs through
+2026-10-30T15:30:00+05:30
+computed
+2026-10-30T19:01:34.337124+05:30
+market
+not_a_session
+next open
+2026-11-02T09:15:00+05:30
+
+These are the readings the daily job produced for the last session it covered. They are current in the sense that nothing newer has been computed — not in the sense that the market is open right now.
+
+COMPOSITE SYSTEMIC RISK
+
+CSRS · FR28 / FR29
+
+0
+1
+0.090
+CSRS · 0–1
+GREEN
+
+session 2026-10-26T10:10:05+05:30
+
+CSRS point estimate 0.0900
+FR29 95% interval -0.537 – 0.717
+unfilled scale (0–1)
+publication
+withheld
+decision
+live_shadow:live:2026-
+
+LIVE, BUT NOT PUBLISHABLE AS A CURRENT READING
+
+this is a genuine LIVE composite, computed by the live loop during the session named above -- not a replay. The publication gate withheld it, and its own recorded reasons are: warmup_incomplete, bar:ADANIENT:not_known_at_cutoff, bar:ADANIGREEN:not_known_at_cutoff (+42 more)
+
+PILLAR READINGS FOR THIS SESSION
+
+computed by the daily job, not fused here
+
+HAWKES
+0.1997
+
+computed
+
+inputs through 2026-10-23T15:15:00+05:30
+
+RMT
+0.2335
+
+computed
+
+inputs through 2026-10-30T15:30:00+05:30
+
+HAMILTON
+—
+
+structural · no_data_coverage
+
+inputs through 2026-10-30T15:30:00+05:30
+
+Scored: hawkes, rmt. Absent: hamilton (structural). A pillar that declared an absence is not a zero and is not substituted.
+
+CURRENT FORECAST AND EARLY WARNING
+
+one probability, one model, point-in-time
+
+NO WARNING
+
+the forecast 0.0727 is below the calibrated threshold 0.1252
+
+PREDICTED PROBABILITY
+
+7.27%
+
+of the loss event
+
+WARNING THRESHOLD
+
+12.52%
+
+calibrated
+
+HORIZON
+
+15
+
+sessions
+
+forecast as of
+2026-10-30
+issued
+2026-10-30T19:02:32.197761+05:30
+
+current for the expected session 2026-10-30
+
+UNVALIDATED
+
+No advance-warning skill, calibration or economic effect size has been demonstrated. AMENDMENT-03 measured Pillar 1 at approximately no skill at every intraday horizon and reclassified it as a contagion diagnostic, and the research replay records empirical_acceptance as unvalidated. These are honest limitations of a working instrument, not grounds for treating its output as a validated forecast.
+
+WHY THIS IS NOT A STREAMING LIVE READING
+
+the publication gate's own reasons
+
+· this is a replay, not a live session
+
+· the market data source is not registered and authenticated
+
+· the market data source is not connected
+
+· the model state has not finished warming up
+
+· the trading calendar is not verified for this instant
+
+A completed session is not the same as a live stream. The readings above are the most recent SERAPH has computed; they are not a statement about the market at this instant.
+
+Role news view unavailable.
+
+QUANTITATIVE RESEARCH LAB
+Spectral, regime and self-excitation interiors
+SERAPH · SPECTRAL, REGIME AND SELF-EXCITATION INTERIORS · SPECTRUM
+SPECTRUM
+SPECTRAL EVOLUTION
+CORRELATION STRUCTURE
+REGIME DYNAMICS
+SELF-EXCITATION
+PROVENANCE
+EXIT PRESENT
+CONSOLE
+ATLAS
+Spectrum
+Evolution
+Correlation
+PILLARS
+Regime dynamics
+Self-excitation
+RECORD
+Provenance
+GLOBAL FINANCIAL CRISIS · 2009-03-09
+TAPER TANTRUM · 2013-08-28
+REFERENCE SESSION · 2017-01-02
+IL&FS DEFAULT CASCADE · 2018-09-24
+COVID-19 CRASH · 2020-03-23
+GLOBAL TIGHTENING CYCLE · 2022-06-17
+LATEST CLOSED WINDOW · 2026-10-30
+SESSION
+2026-10-30
+trading day
+N · CROSS-SECTION
+487
+symbols
+T · WINDOW
+1000
+sessions
+Q = T/N
+2.053
+aspect ratio
+Λ₁
+113.71
+leading eigenvalue
+Λ₁ SHARE
+23.35%
+of trace
+Λ+ · MP EDGE
+2.883
+upper support
+F_T
+2.46%
+above the edge
+K ABOVE
+12
+eigenvalues
+PARTICIPATION
+411
+effective names in ν₁
+EMPIRICAL SPECTRUM AGAINST THE MARCHENKO–PASTUR LAW
+FIG. 01
+
+Bars are the realised eigenvalue density of the 487×487 correlation matrix over 1000 sessions. The line is the MP density at this window's own q = 2.053 — the analytic law, not a fit to these bars. Bars at or beyond λ+ are the 12 eigenvalues F_t counts.
+
+0.0
+0.3
+0.6
+1.0
+1.3
+λ− = 0.091
+λ+ = 2.883
+0.0
+1.5
+3.1
+4.6
+6.1
+7.7
+9.2
+eigenvalue λ
+inside the band — indistinguishable from noise
+beyond λ+ — structure
+MP density, q = 2.053
+
+The band is where a correlation matrix of pure noise would put all of its eigenvalues. Everything to the right of λ+ is the part of this market's covariance that random data of the same shape could not produce — which is what FR17 measures as F_t.
+
+THE TAIL, RESCALED
+FIG. 02
+
+The same spectrum, restricted to λ ≥ 0.72·λ+. The bulk dwarfs the tail on a shared axis, and the tail is the part F_t is about.
+
+0.0
+0.1
+0.1
+0.2
+0.2
+λ+ = 2.883
+0.0
+20.1
+40.2
+60.3
+80.4
+100.4
+120.5
+eigenvalue λ
+eigenvalues shown
+24 of 487
+λ₁ / λ+
+39.44×
+signal mass
+34.658% of N
+degenerate columns
+0
+bootstrap p-value
+not carried in the atlas
+LEADING EIGENVECTOR — WHO CARRIES THE MARKET MODE
+FIG. 03
+
+The 25 largest components of ν₁ at this session. Bars run from zero; the vertical rule is the equal-weight benchmark 1/√N = 0.0453, the loading every name would have if the mode were shared perfectly evenly. Participation ratio 411 of 487 says how many names effectively carry it.
+
+DLF
+1.47×
+IRCTC
+1.47×
+TATAPOWER
+1.47×
+CANBK
+1.46×
+TEXRAIL
+1.42×
+RECLTD
+1.42×
+RCF
+1.41×
+CONCOR
+1.40×
+ABCAPITAL
+1.39×
+LTF
+1.39×
+BEL
+1.39×
+BHEL
+1.38×
+PFC
+1.37×
+PNB
+1.37×
+NBCC
+1.37×
+LICHSGFIN
+1.35×
+ACC
+1.35×
+SAIL
+1.35×
+NCC
+1.35×
+IRCON
+1.35×
+RAILTEL
+1.35×
+GAIL
+1.34×
+GMRAIRPORT
+1.34×
+IOC
+1.33×
+MIDHANI
+1.33×
+positive loading
+negative loading
+1/√N equal weight
+
+The largest name sits at 1.47× the equal-weight benchmark — a leading mode that is broad rather than carried by a handful of names, which is what a participation ratio of 411 out of 487 means.
+
+A sign on ν₁ is arbitrary — ν and −ν are the same eigenvector — so what is informative is which names load against the majority, not the overall sign.
+
+SECTOR COMPOSITION OF THE LEADING MODE
+FIG. 04
+
+NSE's own published industry for each of those 25 names, weighted by ν₁². This is the composition of the top of the leading eigenvector, not of the whole vector.
+
+Financial Services
+28.3%
+Unclassified
+12.0%
+Construction
+11.5%
+Capital Goods
+8.0%
+Services
+7.8%
+Oil Gas & Consumable Fuels
+7.4%
+Realty
+4.5%
+Consumer Services
+4.5%
+Power
+4.5%
+Construction Materials
+3.8%
+Metals & Mining
+3.8%
+Telecommunication
+3.8%
+
+Classification covers 501 NSE symbols from ind_nifty500list.csv. A name outside that list is counted as Unclassified rather than guessed from its ticker.
+
+Definitions in force
+
+What the figures above are, stated exactly. These are FR16–FR19 as implemented in seraph/pillars/rmt/engine.py.
+
+MARCHENKO–PASTUR SUPPORT
+FIG. 05
+λ± = σ² (1 ± 1/√q)²,    q = T / N
+// evaluated per date at the REALISED q, not at a
+// nominal Q = 2 (AMENDMENT-02): N varies with membership and
+// with how many columns survive the window.
+EXCEEDANCE FRACTION F_T
+F_t = #{ i : λ_i > λ+(q_t) } / N_t
+COLLAPSE VELOCITY V_T
+s_t = λ₁ / tr(C_t) = λ₁ / N_t
+V_t = (s_t − s_{t−Δ}) / Δ
+// tr(C) = N exactly for a correlation matrix, so
+// s_t is the leading mode's share of total variance and its
+// rise IS the sub-leading mass collapsing.
+ROTATION SPEED Ω_T
+FIG. 06
+Ω_t = 1 − |⟨ ν̃₁(t), ν̃₁(t−Δ) ⟩|
+// on COMMON SUPPORT only: members(t) ∩
+// members(t−Δ), with BOTH restricted vectors
+// renormalised before the inner product (D3a). Computing it
+// on full 500-dim vectors across a rebalance is undefined,
+// not merely noisy.
+PARTICIPATION RATIO
+PR = 1 / Σ_i ν₁i⁴    (Σ_i ν₁i² = 1)
+// the effective number of names carrying the
+// mode. Reported here, not scored: SPEC lists it among the
+// statistics outside the FR17 set.
+
+Ω_t and V_t are not drawn from the atlas: both are differences between adjacent sessions, and the atlas stores strided windows. The archived run carries them per session and the console's PILLARS view shows them.

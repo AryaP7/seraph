@@ -229,11 +229,28 @@ def test_scoring_is_idempotent_on_decision_id(replayed, scorer):
     _, results = replayed
     day, latest = results[-1]
     store = LiveStore(STORE, stream_id="replay")
+
+    # Asserted on THIS session's decision, fetched by id — not on
+    # `latest_decision()`. This store is the real one, and the daily job
+    # writes to it: during a long suite run the job committed
+    # `archive:2026-10-30` between the two reads, so "the newest row is
+    # still the one I wrote" failed for a scorer that was behaving
+    # correctly. Idempotency is a property of the row, not of its rank.
     before = store.latest_decision()
     if before is None:
         pytest.skip("nothing committed yet")
+    decision_id = before["decision_id"]
+
     scorer.commit(store, day, latest)
-    after = store.latest_decision()
-    assert after["decision_id"] == before["decision_id"]
+
+    after = store.decision(decision_id)
+    assert after is not None, "the repeat commit removed the decision"
+    assert after["decision_id"] == decision_id
     assert after["payload_hash"] == before["payload_hash"], (
         "a repeat commit changed the stored content")
+    # and it must not have produced a SECOND row for the same session
+    same_session = [d for d in store.decisions()
+                    if d.get("as_of") == before.get("as_of")]
+    assert len(same_session) == 1, (
+        f"a repeat commit created {len(same_session)} decisions for "
+        f"{before.get('as_of')}; it must upsert, not append")

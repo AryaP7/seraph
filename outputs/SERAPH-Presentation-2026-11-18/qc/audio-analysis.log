@@ -1,0 +1,47 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Presentation-2026-11-18\SERAPH-Presentation.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:01:28.30, start: 0.000000, bitrate: 2411 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 2139 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 263 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+  Stream #0:2[0x3](eng): Subtitle: mov_text (tx3g / 0x67337874), 0 kb/s (default)
+    Metadata:
+      handler_name    : SubtitleHandler
+Stream mapping:
+  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Stream #0:0(und): Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s (default)
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s16le
+      handler_name    : SoundHandler
+size=N/A time=00:00:22.90 bitrate=N/A speed=44.7x elapsed=0:00:00.51    
+size=N/A time=00:00:48.40 bitrate=N/A speed=47.2x elapsed=0:00:01.02    
+size=N/A time=00:01:13.70 bitrate=N/A speed=48.2x elapsed=0:00:01.52    
+[Parsed_loudnorm_0 @ 00000294f8c0d840] 
+{
+	"input_i" : "-16.01",
+	"input_tp" : "-1.85",
+	"input_lra" : "3.50",
+	"input_thresh" : "-26.29",
+	"output_i" : "-15.79",
+	"output_tp" : "-1.50",
+	"output_lra" : "3.10",
+	"output_thresh" : "-26.02",
+	"normalization_type" : "dynamic",
+	"target_offset" : "-0.21"
+}
+[out#0/null @ 00000294f6651dc0] video:0KiB audio:66225KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:01:28.30 bitrate=N/A speed=49.8x elapsed=0:00:01.77    

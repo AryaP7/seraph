@@ -1,0 +1,14 @@
+{
+  "command": "python -B -m pytest tests/test_native_session_schedule.py tests/test_native_hawkes_runtime.py -q -p no:cacheprovider",
+  "passed": 24,
+  "failed": 0,
+  "seconds": 10.06,
+  "scope": "Targeted current-code session/runtime contracts; not a fresh full-suite or live-publication result.",
+  "files_sha256": {
+    "tests/test_native_session_schedule.py": "5a669a07781aa1551f1771693c9c1010073dae3b98e919b28bf36130a5c6e665",
+    "tests/test_native_hawkes_runtime.py": "e779e903e47ebfc62b5f4625d0a2266a9e6fa0678f59f810240d320ce4944edc",
+    "seraph/market_calendar/native_sessions.py": "ba9b0934fbb3bca5612490346dc522ad65d2114ae02a85229eb096030a77ea1a",
+    "seraph/pillars/hawkes/runtime.py": "1e332a5fe63b115502400ea61339d4860e0945971fb8c3f8b95fbbae01b06495",
+    "scripts/prepare_native_sessions.py": "631adf178d3c835f47344d672443efbf0ec0f3dd21e1683d8848b019dc723a28"
+  }
+}

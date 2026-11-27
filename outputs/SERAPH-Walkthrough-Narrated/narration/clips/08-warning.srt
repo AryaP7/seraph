@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,278
+Compare the forecast's probability, threshold and horizon.
+
+2
+00:00:04,228 --> 00:00:08,881
+Predictive skill remains unvalidated; no warning is not a guarantee.
+

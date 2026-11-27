@@ -1,0 +1,46 @@
+[
+  {
+    "scene": "intro",
+    "text": "Seraph brings systemic market risk into one research interface."
+  },
+  {
+    "scene": "globe",
+    "text": "The command centre maps source geography and coverage, with the archived market reading clearly identified."
+  },
+  {
+    "scene": "history",
+    "text": "Replay the composite score alongside the Nifty five hundred benchmark, with uncertainty and coverage visible."
+  },
+  {
+    "scene": "hawkes",
+    "text": "Hawkes examines how events trigger further events. Inspect the archived parameters, timestamps and availability limits."
+  },
+  {
+    "scene": "spectrum",
+    "text": "Random matrix theory compares the observed spectrum with a noise reference, highlighting shared market structure."
+  },
+  {
+    "scene": "evolution",
+    "text": "Spectral evolution tracks shared market variation over time. Rising coupling does not establish predictive skill."
+  },
+  {
+    "scene": "correlation",
+    "text": "This grid shows the leading market mode across twenty-two stocks: one contribution, not the full correlation matrix."
+  },
+  {
+    "scene": "hamilton",
+    "text": "Hamilton's workspace shows absorption ratio and realised volatility. These are observed inputs; regime-history columns remain unpopulated."
+  },
+  {
+    "scene": "warning",
+    "text": "Compare the forecast's probability, threshold and horizon. Predictive skill remains unvalidated; no warning is not a guarantee."
+  },
+  {
+    "scene": "evidence",
+    "text": "Inspect the registered design and comparison scope. Unavailable evaluation results retain a reason, keeping limitations visible."
+  },
+  {
+    "scene": "outro",
+    "text": "Hawkes, random matrix theory, and Hamilton. Three analytical lenses. Seraph: explore, measure, explain."
+  }
+]

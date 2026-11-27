@@ -1,0 +1,39 @@
+Input #0, lavfi, from 'color=c=0x060607:s=1920x1080:r=30:d=6':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, yuv420p, 1920x1080 [SAR 1:1 DAR 16:9], 30 fps, 30 tbr, 30 tbn
+Stream mapping:
+  Stream #0:0 (wrapped_avframe) -> drawgrid:default
+  format:default -> Stream #0:0 (libx264)
+Press [q] to stop, [?] for help
+[libx264 @ 00000162fa2700c0] using SAR=1/1
+[libx264 @ 00000162fa2700c0] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 00000162fa2700c0] profile High, level 4.0, 4:2:0, 8-bit
+[libx264 @ 00000162fa2700c0] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=2 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=6 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=4 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=30 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-30\segments\08-outro.mp4':
+  Metadata:
+    encoder         : Lavf62.12.102
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 30 fps, 15360 tbn
+    Metadata:
+      encoder         : Lavc62.28.101 libx264
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=    9 fps=0.0 q=24.0 size=       0KiB time=00:00:00.23 bitrate=   1.6kbits/s speed=0.454x elapsed=0:00:00.51    frame=   57 fps= 55 q=24.0 size=       0KiB time=00:00:01.83 bitrate=   0.2kbits/s speed=1.76x elapsed=0:00:01.04    frame=  103 fps= 66 q=24.0 size=       0KiB time=00:00:03.36 bitrate=   0.1kbits/s speed=2.16x elapsed=0:00:01.55    frame=  174 fps= 84 q=24.0 size=       0KiB time=00:00:05.73 bitrate=   0.1kbits/s speed=2.76x elapsed=0:00:02.07    [out#0/mp4 @ 00000162f862d2c0] video:54KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 5.522043%
+frame=  180 fps= 86 q=-1.0 Lsize=      57KiB time=00:00:05.93 bitrate=  78.1kbits/s speed=2.83x elapsed=0:00:02.10    
+[libx264 @ 00000162fa2700c0] frame I:1     Avg QP: 7.46  size: 35384
+[libx264 @ 00000162fa2700c0] frame P:45    Avg QP:12.77  size:   173
+[libx264 @ 00000162fa2700c0] frame B:134   Avg QP:22.74  size:    82
+[libx264 @ 00000162fa2700c0] consecutive B-frames:  0.6%  0.0%  1.7% 97.8%
+[libx264 @ 00000162fa2700c0] mb I  I16..4: 80.7% 10.4%  8.9%
+[libx264 @ 00000162fa2700c0] mb P  I16..4:  0.1%  0.0%  0.0%  P16..4:  0.3%  0.0%  0.0%  0.0%  0.0%    skip:99.5%
+[libx264 @ 00000162fa2700c0] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  0.1%  0.0%  0.0%  direct: 0.0%  skip:99.9%  L0:21.9% L1:78.1% BI: 0.0%
+[libx264 @ 00000162fa2700c0] 8x8 transform intra:10.6% inter:4.7%
+[libx264 @ 00000162fa2700c0] coded y,uvDC,uvAC intra: 4.5% 10.2% 9.3% inter: 0.0% 0.1% 0.0%
+[libx264 @ 00000162fa2700c0] i16 v,h,dc,p: 74% 26%  0%  0%
+[libx264 @ 00000162fa2700c0] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  5%  0% 94%  0%  0%  0%  0%  0%  0%
+[libx264 @ 00000162fa2700c0] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 59% 20%  8%  2%  2%  4%  2%  2%  2%
+[libx264 @ 00000162fa2700c0] i8c dc,h,v,p: 61% 23% 16%  0%
+[libx264 @ 00000162fa2700c0] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 00000162fa2700c0] ref P L0: 98.3%  1.7%
+[libx264 @ 00000162fa2700c0] ref B L0: 93.6%  6.4%
+[libx264 @ 00000162fa2700c0] ref B L1: 74.6% 25.4%
+[libx264 @ 00000162fa2700c0] kb/s:72.26

@@ -1,0 +1,15 @@
+[in#0/mp3 @ 0000029b74a22180] Estimating duration from bitrate, this may be inaccurate
+Input #0, mp3, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Observatory-2026-11-18\voiceover\11-reveal.mp3':
+  Duration: 00:00:05.86, start: 0.000000, bitrate: 48 kb/s
+  Stream #0:0: Audio: mp3 (mp3float), 24000 Hz, mono, fltp, 48 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, wav, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Observatory-2026-11-18\voiceover\11-reveal.wav':
+  Metadata:
+    ISFT            : Lavf63.1.102
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s16le
+[out#0/wav @ 0000029b74a43cc0] video:0KiB audio:549KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.013875%
+size=     549KiB time=00:00:05.85 bitrate= 768.1kbits/s speed= 888x elapsed=0:00:00.00    

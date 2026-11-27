@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,675
+Spectral evolution tracks how much market variation is shared.
+
+2
+00:00:04,625 --> 00:00:09,675
+Rising coupling describes market structure, without proving advance warning.
+

@@ -21,7 +21,7 @@ from . import tokens as T
 #: Altair config shared by every chart here, so one theme change moves all of
 #: them and none of it leaks into a chart Classic draws.
 _AXIS = dict(labelColor=T.TEXT_FAINT, titleColor=T.TEXT_DIM, tickColor=T.BORDER,
-             domainColor=T.BORDER, gridColor="#17202E", labelFontSize=10,
+             domainColor=T.BORDER, gridColor=T.SURFACE_2, labelFontSize=10,
              titleFontSize=10.5, titleFontWeight="normal", labelFont=T.MONO)
 
 

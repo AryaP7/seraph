@@ -1,0 +1,129 @@
+{
+ "landmarks": [
+  {
+   "key": "gfc-2009",
+   "date": "2009-03-09",
+   "title": "Global financial crisis",
+   "note": "The earliest window this corpus can close; it spans the 2008 collapse. The 2008 trough itself is out of reach \u2014 prices begin 2005-01-03 and the window is 1000 sessions",
+   "n": 308,
+   "t": 1000,
+   "q": 3.2467532467532467,
+   "lam1_share": 0.29066236732901457,
+   "f_t": 0.022727272727272728,
+   "lambda_plus": 2.4179549540409284,
+   "k_above": 7,
+   "participation_ratio": 265.68448302061364
+  },
+  {
+   "key": "taper-2013",
+   "date": "2013-08-28",
+   "title": "Taper tantrum",
+   "note": "Rupee at a record low",
+   "n": 470,
+   "t": 1000,
+   "q": 2.127659574468085,
+   "lam1_share": 0.21980053608324485,
+   "f_t": 0.01702127659574468,
+   "lambda_plus": 2.841130920080209,
+   "k_above": 8,
+   "participation_ratio": 374.8243659792157
+  },
+  {
+   "key": "calm-2017",
+   "date": "2017-01-02",
+   "title": "Reference session",
+   "note": "A quiet cross-section, for contrast",
+   "n": 465,
+   "t": 1000,
+   "q": 2.150537634408602,
+   "lam1_share": 0.22312380087611536,
+   "f_t": 0.015053763440860216,
+   "lambda_plus": 2.8288181696985855,
+   "k_above": 7,
+   "participation_ratio": 377.32806525123635
+  },
+  {
+   "key": "ilfs-2018",
+   "date": "2018-09-24",
+   "title": "IL&FS default cascade",
+   "note": "NBFC funding stress",
+   "n": 492,
+   "t": 1000,
+   "q": 2.032520325203252,
+   "lam1_share": 0.22145797522526606,
+   "f_t": 0.018292682926829267,
+   "lambda_plus": 2.8948542333400145,
+   "k_above": 9,
+   "participation_ratio": 419.5849438719333
+  },
+  {
+   "key": "covid-2020",
+   "date": "2020-03-23",
+   "title": "COVID-19 crash",
+   "note": "Nifty's 2020 trough",
+   "n": 494,
+   "t": 1000,
+   "q": 2.0242914979757085,
+   "lam1_share": 0.23970773167089054,
+   "f_t": 0.020242914979757085,
+   "lambda_plus": 2.8997026712644467,
+   "k_above": 10,
+   "participation_ratio": 427.8082774020443
+  },
+  {
+   "key": "tightening-2022",
+   "date": "2022-06-17",
+   "title": "Global tightening cycle",
+   "note": "Nifty's 2022 trough",
+   "n": 498,
+   "t": 1000,
+   "q": 2.0080321285140563,
+   "lam1_share": 0.25570185045915306,
+   "f_t": 0.02208835341365462,
+   "lambda_plus": 2.9093823011501883,
+   "k_above": 11,
+   "participation_ratio": 440.134382014577
+  },
+  {
+   "key": "latest",
+   "date": "2026-10-30",
+   "title": "Latest closed window",
+   "note": "The most recent session the price corpus can score",
+   "n": 487,
+   "t": 1000,
+   "q": 2.0533880903490758,
+   "lam1_share": 0.23348525781088306,
+   "f_t": 0.024640657084188913,
+   "lambda_plus": 2.882707705789432,
+   "k_above": 12,
+   "participation_ratio": 411.4331382440629
+  }
+ ],
+ "provenance": {
+  "built_at": "2026-10-30T20:37:16.648281+00:00",
+  "seconds": 63.8,
+  "dsn_host": "127.0.0.1:5434/seraph_research",
+  "price_rows": 4860239,
+  "sessions": 5410,
+  "symbols": 1111,
+  "universe_snapshots": 43,
+  "t_window": 1000,
+  "stride": 5,
+  "hamilton_rows": 5156,
+  "rmt_output_rows": 0,
+  "rmt_note": "rmt_output holds 0 rows in this installation, so every spectrum here is recomputed with the C6 engine's own _correlation and mp_bounds over universe_snapshots membership \u2014 not read from a stored pillar output.",
+  "reads": [
+   "daily_prices",
+   "universe_snapshots",
+   "hamilton_output"
+  ],
+  "writes": [
+   "artefacts/research_atlas/*.json"
+  ]
+ },
+ "evolution_points": 882,
+ "hamilton_span": [
+  "2005-12-29",
+  "2026-10-23"
+ ]
+}

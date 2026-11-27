@@ -1,0 +1,35 @@
+0.50s — opening
+Every market move is part of a bigger picture. Seraph.
+
+7.20s — globe
+Explore the world behind the data. Follow source locations, coverage, and geographic context.
+
+16.30s — graph
+Follow the connections. From events, to entities, to the sources behind them.
+
+23.20s — history
+Then look back. Read the risk state, its uncertainty, and the market around it.
+
+31.10s — pillars
+Hawkes, R M T, Hamilton. Three original lenses.
+
+36.90s — spectrum
+Compare the observed spectrum with its random matrix reference. Look inside market structure.
+
+43.70s — evolution
+Trace the leading market mode through eight hundred and eighty-two historical windows.
+
+50.60s — correlation
+Inspect the shared mode, and the names that carry it.
+
+57.45s — hamilton
+Explore the underlying measurements. Keep missing regime estimates explicit.
+
+63.15s — warning
+Read forecasts separately. This saved output remains stale and unvalidated.
+
+70.00s — evidence
+Every result and limitation, kept visible.
+
+76.85s — outro
+Seraph. See the structure. Keep the evidence.

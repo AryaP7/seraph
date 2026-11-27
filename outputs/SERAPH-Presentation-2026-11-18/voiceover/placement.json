@@ -1,0 +1,137 @@
+[
+  {
+    "name": "opening",
+    "start": 0.5,
+    "end": 6.6,
+    "text": "Every market move is part of a bigger picture. Seraph.",
+    "natural_seconds": 4.106708333333334,
+    "speed": 1,
+    "spoken_end": 4.60425
+  },
+  {
+    "name": "globe",
+    "start": 7.2,
+    "end": 15.7,
+    "text": "Explore the world behind the data. Follow source locations, coverage, and geographic context.",
+    "natural_seconds": 6.411770833333334,
+    "speed": 1,
+    "spoken_end": 13.609270833333333
+  },
+  {
+    "name": "graph",
+    "start": 16.3,
+    "end": 22.55,
+    "text": "Follow the connections. From events, to entities, to the sources behind them.",
+    "natural_seconds": 5.1443125,
+    "speed": 1,
+    "spoken_end": 21.442166666666665
+  },
+  {
+    "name": "history",
+    "start": 23.2,
+    "end": 30.55,
+    "text": "Then look back. Read the risk state, its uncertainty, and the market around it.",
+    "natural_seconds": 5.3740625,
+    "speed": 1,
+    "spoken_end": 28.569916666666664
+  },
+  {
+    "name": "pillars_intro",
+    "start": 31.05,
+    "end": 32.8,
+    "text": "Three original lenses.",
+    "natural_seconds": 1.56425,
+    "speed": 1,
+    "spoken_end": 32.61420833333334
+  },
+  {
+    "name": "hawkes_intro",
+    "start": 33.08,
+    "end": 35.99,
+    "text": "Hawkes. Event clustering.",
+    "natural_seconds": 2.6043125,
+    "speed": 1,
+    "spoken_end": 35.680145833333334
+  },
+  {
+    "name": "rmt_intro",
+    "start": 36.3,
+    "end": 39.18,
+    "text": "R M T. Shared market structure.",
+    "natural_seconds": 2.3462083333333332,
+    "speed": 1,
+    "spoken_end": 38.64202083333333
+  },
+  {
+    "name": "hamilton_intro",
+    "start": 39.5,
+    "end": 42.38,
+    "text": "Hamilton. Volatility regimes.",
+    "natural_seconds": 3.1965416666666666,
+    "speed": 1.109910300925925,
+    "spoken_end": 42.38425
+  },
+  {
+    "name": "spectrum",
+    "start": 42.9,
+    "end": 49.15,
+    "text": "Compare the observed spectrum with its random matrix reference. Look inside market structure.",
+    "natural_seconds": 5.902645833333334,
+    "speed": 1,
+    "spoken_end": 48.79689583333333
+  },
+  {
+    "name": "evolution",
+    "start": 49.7,
+    "end": 56.0,
+    "text": "Trace the leading market mode through eight hundred and eighty-two historical windows.",
+    "natural_seconds": 3.988375,
+    "speed": 1,
+    "spoken_end": 53.68710416666667
+  },
+  {
+    "name": "correlation",
+    "start": 56.6,
+    "end": 62.85,
+    "text": "Inspect the shared mode, and the names that carry it.",
+    "natural_seconds": 2.7335416666666665,
+    "speed": 1,
+    "spoken_end": 59.32758333333334
+  },
+  {
+    "name": "hamilton",
+    "start": 63.45,
+    "end": 68.55,
+    "text": "Explore market concentration and realised volatility through time.",
+    "natural_seconds": 3.772479166666667,
+    "speed": 1,
+    "spoken_end": 67.21939583333334
+  },
+  {
+    "name": "warning",
+    "start": 69.15,
+    "end": 75.4,
+    "text": "Read the forecast probability, warning threshold, and fifteen-session horizon together.",
+    "natural_seconds": 4.7818125,
+    "speed": 1,
+    "spoken_end": 73.9285
+  },
+  {
+    "name": "evidence",
+    "start": 76.0,
+    "end": 80.0,
+    "text": "Explore the evaluation design and research record.",
+    "natural_seconds": 3.037625,
+    "speed": 1,
+    "spoken_end": 79.03575000000001
+  },
+  {
+    "name": "outro",
+    "start": 82.85,
+    "end": 87.95,
+    "text": "Seraph. See the structure. Keep the evidence.",
+    "natural_seconds": 4.648291666666666,
+    "speed": 1,
+    "spoken_end": 87.49079166666667
+  }
+]

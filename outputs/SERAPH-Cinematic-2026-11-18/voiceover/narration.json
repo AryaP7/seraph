@@ -1,0 +1,17 @@
+{
+  "voice":"en-US-GuyNeural", "rate":"+0%", "pitch":"-2Hz",
+  "scenes":[
+    {"name":"opening","start":0.5,"end":6.6,"text":"Every market move is part of a bigger picture. Seraph."},
+    {"name":"globe","start":7.2,"end":15.7,"text":"Explore the world behind the data. Follow source locations, coverage, and geographic context."},
+    {"name":"graph","start":16.3,"end":22.55,"text":"Follow the connections. From events, to entities, to the sources behind them."},
+    {"name":"history","start":23.2,"end":30.55,"text":"Then look back. Read the risk state, its uncertainty, and the market around it."},
+    {"name":"pillars","start":31.1,"end":36.3,"text":"Hawkes, R M T, Hamilton. Three original lenses."},
+    {"name":"spectrum","start":36.9,"end":43.15,"text":"Compare the observed spectrum with its random matrix reference. Look inside market structure."},
+    {"name":"evolution","start":43.7,"end":50.0,"text":"Trace the leading market mode through eight hundred and eighty-two historical windows."},
+    {"name":"correlation","start":50.6,"end":56.85,"text":"Inspect the shared mode, and the names that carry it."},
+    {"name":"hamilton","start":57.45,"end":62.55,"text":"Explore the underlying measurements. Keep missing regime estimates explicit."},
+    {"name":"warning","start":63.15,"end":69.4,"text":"Read forecasts separately. This saved output remains stale and unvalidated."},
+    {"name":"evidence","start":70.0,"end":74.0,"text":"Every result and limitation, kept visible."},
+    {"name":"outro","start":76.85,"end":81.95,"text":"Seraph. See the structure. Keep the evidence."}
+  ]
+}

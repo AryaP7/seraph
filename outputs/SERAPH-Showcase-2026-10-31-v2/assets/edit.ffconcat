@@ -1,0 +1,10 @@
+ffconcat version 1.0
+file '../segments/00-intro.mp4'
+file '../segments/01-globe.mp4'
+file '../segments/02-history.mp4'
+file '../segments/03-attribution.mp4'
+file '../segments/04-spectrum.mp4'
+file '../segments/05-evolution.mp4'
+file '../segments/06-correlation.mp4'
+file '../segments/07-warning.mp4'
+file '../segments/08-outro.mp4'

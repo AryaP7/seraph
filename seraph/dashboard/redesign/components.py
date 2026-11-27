@@ -14,10 +14,19 @@ from contextlib import contextmanager
 import streamlit as st
 
 from . import tokens as T
+from . import vocabulary as V
 
 
 def esc(text) -> str:
-    return html.escape("" if text is None else str(text))
+    """Escape for HTML, translating the bounded set of reader-meaningless
+    codes in `vocabulary.INLINE`. See the note on `component_views.esc`."""
+    if text is None:
+        return ""
+    out = str(text)
+    for token, replacement in V.INLINE:
+        if token in out:
+            out = out.replace(token, replacement)
+    return html.escape(out)
 
 
 # --------------------------------------------------------------------------
@@ -96,7 +105,12 @@ def table(headers, rows, *, numeric_columns=()) -> str:
     version of the absence rule, so a blank cell never passes for a zero.
     """
     numeric = set(numeric_columns)
-    head = "".join(f"<th>{esc(h)}</th>" for h in headers)
+    # Headers and cells both carry enum tokens straight from the engine --
+    # `two_epoch`, `forward_fill`, `insufficient_test_sample`. The
+    # vocabulary is conservative enough to leave real prose and numbers
+    # alone, so routing every cell through it is safe and means a new
+    # column does not have to be remembered.
+    head = "".join(f"<th>{esc(V.phrase(h, str(h)))}</th>" for h in headers)
     body = []
     for row in rows:
         cells = []
@@ -108,7 +122,9 @@ def table(headers, rows, *, numeric_columns=()) -> str:
                 klass.append("rd-muted")
                 cell = "—"
             attr = f' class="{" ".join(klass)}"' if klass else ""
-            cells.append(f"<td{attr}>{esc(cell)}</td>")
+            shown = cell if isinstance(cell, (int, float)) else V.phrase(
+                cell, str(cell))
+            cells.append(f"<td{attr}>{esc(shown)}</td>")
         body.append("<tr>" + "".join(cells) + "</tr>")
     return (f'<table class="rd-table"><thead><tr>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table>')
@@ -151,19 +167,21 @@ def pillar_card(row: dict) -> str:
             "is different from a pillar that reported and was not scored")
     elif row.get("value") is None:
         body = unavailable(
-            "declared not scored",
-            str(row.get("reason") or "the engine recorded no reason"),
-            f'origin: {row.get("origin")}' if row.get("origin") else "")
+            "Not used for this observation",
+            V.phrase(row.get("reason"),
+                     "the engine recorded no reason"),
+            (f'Source: {V.phrase(row.get("origin"))}'
+             if row.get("origin") else ""))
     else:
         in_mask = row.get("in_mask")
         if in_mask is True:
-            mask_line = "entered the composite (D2 mask: included)"
+            mask_line = "Included in this score"
             tone = "ok"
         elif in_mask is False:
-            mask_line = "excluded from the composite (D2 mask: excluded)"
+            mask_line = "Not included in this score"
             tone = "warn"
         else:
-            mask_line = "mask not visible at this role"
+            mask_line = "Inclusion not shown at this role"
             tone = ""
         body = (
             f'<p class="rd-metric-value rd-num" style="font-size:30px;'

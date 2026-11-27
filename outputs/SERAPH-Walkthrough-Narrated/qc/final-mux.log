@@ -1,0 +1,56 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Walkthrough-Narrated\editing\SERAPH-Visuals.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : SERAPH — Interface Showcase / Updated UI
+    encoder         : Lavf62.12.102
+    comment         : Genuine UI captures. Music: Close Up by Michael Ramir C., Mixkit Stock Music Free License. Research limitations retained.
+  Duration: 00:01:26.37, start: 0.000000, bitrate: 466 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, progressive), 1920x1080, 463 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc62.28.101 libx264
+Input #1, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Walkthrough-Narrated\editing\Voiceover.wav':
+  Metadata:
+    encoder         : Lavf62.12.102
+  Duration: 00:01:26.37, bitrate: 2304 kb/s
+  Stream #1:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+Input #2, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Walkthrough-Narrated\editing\Background-Music.wav':
+  Metadata:
+    encoder         : Lavf62.12.102
+  Duration: 00:01:26.37, bitrate: 2304 kb/s
+  Stream #2:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+Input #3, srt, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Walkthrough-Narrated\SERAPH-Narrated.srt':
+  Duration: N/A, bitrate: N/A
+  Stream #3:0: Subtitle: subrip (srt)
+Stream mapping:
+  Stream #1:0 (pcm_s24le) -> amix
+  Stream #2:0 (pcm_s24le) -> amix
+  Stream #0:0 -> #0:0 (copy)
+  aresample:default -> Stream #0:1 (aac)
+  Stream #3:0 -> #0:2 (subrip (srt) -> mov_text (native))
+Press [q] to stop, [?] for help
+Output #0, mp4, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Walkthrough-Narrated\SERAPH-Narrated.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : SERAPH — Narrated Walkthrough
+    comment         : Generated narration: Microsoft en-GB-RyanNeural. Music: Close Up by Michael Ramir C., Mixkit Stock Music Free License.
+    encoder         : Lavf62.12.102
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, progressive), 1920x1080, q=2-31, 463 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc62.28.101 libx264
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 256 kb/s
+    Metadata:
+      encoder         : Lavc62.28.101 aac
+  Stream #0:2(eng): Subtitle: mov_text (tx3g / 0x67337874)
+    Metadata:
+      encoder         : Lavc62.28.101 mov_text
+      title           : English narration
+frame=  457 fps=0.0 q=-1.0 size=    2048KiB time=00:00:15.04 bitrate=1115.5kbits/s speed=29.4x elapsed=0:00:00.51    frame=  964 fps=940 q=-1.0 size=    3328KiB time=00:00:31.93 bitrate= 853.7kbits/s speed=31.1x elapsed=0:00:01.02    frame= 1349 fps=874 q=-1.0 size=    4608KiB time=00:00:44.80 bitrate= 842.6kbits/s speed=  29x elapsed=0:00:01.54    frame= 1789 fps=869 q=-1.0 size=    5888KiB time=00:00:59.43 bitrate= 811.6kbits/s speed=28.9x elapsed=0:00:02.05    frame= 2117 fps=823 q=-1.0 size=    6656KiB time=00:01:10.37 bitrate= 774.8kbits/s speed=27.4x elapsed=0:00:02.57    frame= 2580 fps=836 q=-1.0 size=    7168KiB time=00:01:25.82 bitrate= 684.2kbits/s speed=27.8x elapsed=0:00:03.08    [mp4 @ 000001e02012f3c0] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 000001e01dcb3540] video:4890KiB audio:2698KiB subtitle:1KiB other streams:0KiB global headers:0KiB muxing overhead: 1.254329%
+frame= 2591 fps=828 q=-1.0 Lsize=    7685KiB time=00:01:25.50 bitrate= 736.3kbits/s speed=27.3x elapsed=0:00:03.12    
+[aac @ 000001e01dd38a80] Qavg: 2881.990

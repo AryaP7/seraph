@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:08,237
+Random matrix theory compares the observed eigenvalue spectrum with a noise reference, highlighting structure beyond the expected band.
+

@@ -1,0 +1,28 @@
+{
+  "video": "SERAPH-Observatory.mp4",
+  "bytes": 37076062,
+  "duration_seconds": 73.125,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "expected_video_frames": 1755,
+  "decoded_video_frames": 1755,
+  "full_decode_passed": true,
+  "decode_warnings": "",
+  "audio_integrated_lufs": -16.11,
+  "audio_true_peak_dbtp": -1.49,
+  "audio_loudness_range_lu": 5.2,
+  "all_voice_segments_fit": true,
+  "voice": "AI-generated en-US-GuyNeural",
+  "captions": "Optional embedded English captions and adjacent SRT",
+  "fresh_ui_capture_date": "2026-11-18",
+  "application_code_modified": false,
+  "concept_art": "Built-in image generation, prompt retained in assets/Art-direction.txt",
+  "concept_animation": "Original orbital network, iris, particle tunnel and illustrative pillar sequences",
+  "actual_software_inserts": [
+    "software",
+    "evidence"
+  ]
+}

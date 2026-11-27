@@ -1,0 +1,175 @@
+SERAPH
+CURRENT
+RISK MAP
+HISTORICAL
+CONSOLE
+SIGNAL FEED
+PILLARS
+EXPOSURE
+FORECASTS
+EARLY WARNING
+WORKSPACE
+EVALUATION
+HEALTH
+TOOLS
+METHOD
+HISTORICAL + TAGGED PREVIEWS
+REGULATOR
+INSTITUTIONAL
+RETAIL
+ LOCAL CLOCK — 07:50:34 IST
+18 symbols · stored closes
+VIEW BACKTEST
+DEMO
+WORKSPACES
+GLOBAL RISK COMMAND CENTRE
+QUANTITATIVE RESEARCH LAB
+INTELLIGENCE FEED
+additive · the fourteen-view console above is unchanged · Esc returns
+INSTITUTIONAL HOME · CURRENT (landing route for this role)
+Historical replay · Data through 30 Apr 2020 · 6.5 years ago · Feeds disconnected
+SYSTEM DETAILS
+NSE CLOSE · 30 OCT 2026
+RELIANCE 1,164.90 ▼ 0.21%
+HDFCBANK 692.80 ▲ 1.39%
+TCS 2,502.60 ▲ 0.99%
+INFY 1,185.00 ▲ 3.36%
+ICICIBANK 1,398.00 ▲ 0.82%
+SBIN 961.85 ▼ 1.03%
+ITC 265.60 ▲ 0.23%
+LT 3,871.70 ▲ 0.90%
+AXISBANK 1,217.00 ▼ 0.65%
+BHARTIARTL 1,973.70 ▲ 0.08%
+KOTAKBANK 461.60 ▲ 0.57%
+HINDUNILVR 1,864.60 ▲ 0.34%
+MARUTI 11,397.00 ▼ 0.25%
+TATASTEEL 167.60 ▼ 1.10%
+NTPC 316.25 ▲ 1.85%
+ONGC 225.39 ▼ 0.18%
+POWERGRID 265.00 ▲ 1.92%
+SUNPHARMA 1,777.70 ▲ 0.95%
+CURRENT
+
+LATEST COMPLETED MARKET SESSION
+
+what SERAPH knows about the market now
+
+inputs through
+2026-10-30T15:30:00+05:30
+computed
+2026-10-30T19:01:34.337124+05:30
+market
+not_a_session
+next open
+2026-11-02T09:15:00+05:30
+
+These are the readings the daily job produced for the last session it covered. They are current in the sense that nothing newer has been computed — not in the sense that the market is open right now.
+
+COMPOSITE SYSTEMIC RISK
+
+CSRS · FR28 / FR29
+
+0
+1
+0.090
+CSRS · 0–1
+GREEN
+
+session 2026-10-26T10:10:05+05:30
+
+CSRS point estimate 0.0900
+FR29 95% interval -0.537 – 0.717
+unfilled scale (0–1)
+publication
+withheld
+decision
+live_shadow:live:2026-
+
+LIVE, BUT NOT PUBLISHABLE AS A CURRENT READING
+
+this is a genuine LIVE composite, computed by the live loop during the session named above -- not a replay. The publication gate withheld it, and its own recorded reasons are: warmup_incomplete, bar:ADANIENT:not_known_at_cutoff, bar:ADANIGREEN:not_known_at_cutoff (+42 more)
+
+PILLAR READINGS FOR THIS SESSION
+
+computed by the daily job, not fused here
+
+HAWKES
+0.1997
+
+computed
+
+inputs through 2026-10-23T15:15:00+05:30
+
+RMT
+0.2335
+
+computed
+
+inputs through 2026-10-30T15:30:00+05:30
+
+HAMILTON
+—
+
+structural · no_data_coverage
+
+inputs through 2026-10-30T15:30:00+05:30
+
+Scored: hawkes, rmt. Absent: hamilton (structural). A pillar that declared an absence is not a zero and is not substituted.
+
+CURRENT FORECAST AND EARLY WARNING
+
+one probability, one model, point-in-time
+
+NO WARNING
+
+the forecast 0.0727 is below the calibrated threshold 0.1252
+
+PREDICTED PROBABILITY
+
+7.27%
+
+of the loss event
+
+WARNING THRESHOLD
+
+12.52%
+
+calibrated
+
+HORIZON
+
+15
+
+sessions
+
+forecast as of
+2026-10-30
+issued
+2026-10-30T19:02:32.197761+05:30
+
+current for the expected session 2026-10-30
+
+UNVALIDATED
+
+No advance-warning skill, calibration or economic effect size has been demonstrated. AMENDMENT-03 measured Pillar 1 at approximately no skill at every intraday horizon and reclassified it as a contagion diagnostic, and the research replay records empirical_acceptance as unvalidated. These are honest limitations of a working instrument, not grounds for treating its output as a validated forecast.
+
+WHY THIS IS NOT A STREAMING LIVE READING
+
+the publication gate's own reasons
+
+· this is a replay, not a live session
+
+· the market data source is not registered and authenticated
+
+· the market data source is not connected
+
+· the model state has not finished warming up
+
+· the trading calendar is not verified for this instant
+
+A completed session is not the same as a live stream. The readings above are the most recent SERAPH has computed; they are not a statement about the market at this instant.
+
+Role news view unavailable.
+
+NEWS CHANNEL NOT ATTACHED
+News channel not attached to this view — switch the news layer on to stream eligible events here.

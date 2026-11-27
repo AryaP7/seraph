@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:06,373
+Replay the composite score alongside the Nifty five hundred benchmark, with uncertainty and coverage visible.
+

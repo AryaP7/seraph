@@ -1,0 +1,58 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v3\SERAPH-Showcase-Remastered.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : SERAPH — Interface Showcase / Updated UI
+    encoder         : Lavf62.12.102
+    comment         : Genuine UI captures. Music: Close Up by Michael Ramir C., Mixkit Stock Music Free License. Research limitations retained.
+  Duration: 00:01:13.13, start: 0.000000, bitrate: 795 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, progressive), 1920x1080, 527 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc62.28.101 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 259 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:0 (h264) -> split:default
+  format:default -> Stream #0:0 (libx264)
+Press [q] to stop, [?] for help
+[swscaler @ 0000015d4fc61a40] deprecated pixel format used, make sure you did set range correctly
+[libx264 @ 0000015d4ac24680] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0000015d4ac24680] profile High, level 4.0, 4:2:0, 8-bit
+[libx264 @ 0000015d4ac24680] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=2 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=6 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=4 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=30 rc=crf mbtree=1 crf=16.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Walkthrough-Narrated\editing\SERAPH-Visuals.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : SERAPH — Interface Showcase / Updated UI
+    comment         : Genuine UI captures. Music: Close Up by Michael Ramir C., Mixkit Stock Music Free License. Research limitations retained.
+    encoder         : Lavf62.12.102
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(pc, progressive), 1920x1080, q=2-31, 30 fps, 15360 tbn
+    Metadata:
+      encoder         : Lavc62.28.101 libx264
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=   19 fps=0.0 q=22.0 size=       0KiB time=00:00:00.56 bitrate=   0.7kbits/s speed= 1.1x elapsed=0:00:00.51    frame=  103 fps=100 q=22.0 size=       0KiB time=00:00:03.36 bitrate=   0.1kbits/s speed=3.27x elapsed=0:00:01.03    frame=  160 fps=104 q=22.0 size=     512KiB time=00:00:05.26 bitrate= 796.5kbits/s speed=3.41x elapsed=0:00:01.54    frame=  231 fps=112 q=22.0 size=     512KiB time=00:00:07.63 bitrate= 549.5kbits/s speed=3.71x elapsed=0:00:02.05    frame=  299 fps=116 q=22.0 size=    1024KiB time=00:00:09.90 bitrate= 847.4kbits/s speed=3.84x elapsed=0:00:02.57    frame=  358 fps=116 q=22.0 size=    1280KiB time=00:00:11.86 bitrate= 883.7kbits/s speed=3.84x elapsed=0:00:03.09    frame=  463 fps=128 q=22.0 size=    1536KiB time=00:00:15.36 bitrate= 818.9kbits/s speed=4.26x elapsed=0:00:03.60    frame=  557 fps=135 q=22.0 size=    1792KiB time=00:00:18.50 bitrate= 793.5kbits/s speed=4.49x elapsed=0:00:04.12    frame=  647 fps=140 q=22.0 size=    2048KiB time=00:00:21.50 bitrate= 780.4kbits/s speed=4.64x elapsed=0:00:04.63    frame=  760 fps=148 q=22.0 size=    2048KiB time=00:00:25.26 bitrate= 664.0kbits/s speed=4.91x elapsed=0:00:05.14    frame=  859 fps=152 q=22.0 size=    2304KiB time=00:00:28.56 bitrate= 660.7kbits/s speed=5.04x elapsed=0:00:05.66    frame=  985 fps=159 q=22.0 size=    2304KiB time=00:00:32.76 bitrate= 576.0kbits/s speed= 5.3x elapsed=0:00:06.17    frame= 1068 fps=160 q=22.0 size=    2816KiB time=00:00:35.53 bitrate= 649.2kbits/s speed=5.31x elapsed=0:00:06.69    frame= 1194 fps=166 q=22.0 size=    2816KiB time=00:00:39.73 bitrate= 580.6kbits/s speed=5.51x elapsed=0:00:07.20    frame= 1273 fps=165 q=22.0 size=    3072KiB time=00:00:42.36 bitrate= 594.0kbits/s speed=5.49x elapsed=0:00:07.72    frame= 1397 fps=170 q=22.0 size=    3072KiB time=00:00:46.50 bitrate= 541.2kbits/s speed=5.64x elapsed=0:00:08.23    frame= 1488 fps=170 q=22.0 size=    3584KiB time=00:00:49.53 bitrate= 592.7kbits/s speed=5.66x elapsed=0:00:08.75    frame= 1611 fps=174 q=22.0 size=    3584KiB time=00:00:53.63 bitrate= 547.4kbits/s speed=5.79x elapsed=0:00:09.27    frame= 1726 fps=176 q=22.0 size=    3584KiB time=00:00:57.46 bitrate= 510.9kbits/s speed=5.87x elapsed=0:00:09.79    frame= 1814 fps=176 q=22.0 size=    4096KiB time=00:01:00.40 bitrate= 555.5kbits/s speed=5.86x elapsed=0:00:10.31    frame= 1930 fps=178 q=22.0 size=    4096KiB time=00:01:04.26 bitrate= 522.1kbits/s speed=5.93x elapsed=0:00:10.82    frame= 2025 fps=179 q=22.0 size=    4096KiB time=00:01:07.43 bitrate= 497.6kbits/s speed=5.94x elapsed=0:00:11.34    frame= 2116 fps=178 q=22.0 size=    4352KiB time=00:01:10.46 bitrate= 505.9kbits/s speed=5.94x elapsed=0:00:11.85    frame= 2220 fps=179 q=22.0 size=    4352KiB time=00:01:13.93 bitrate= 482.2kbits/s speed=5.98x elapsed=0:00:12.37    frame= 2311 fps=179 q=22.0 size=    4608KiB time=00:01:16.96 bitrate= 490.5kbits/s speed=5.97x elapsed=0:00:12.88    frame= 2422 fps=181 q=22.0 size=    4608KiB time=00:01:20.66 bitrate= 468.0kbits/s speed=6.02x elapsed=0:00:13.39    frame= 2533 fps=182 q=22.0 size=    4608KiB time=00:01:24.36 bitrate= 447.4kbits/s speed=6.06x elapsed=0:00:13.91    [mp4 @ 0000015d4a623740] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0000015d4869f2c0] video:4890KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.637171%
+frame= 2591 fps=182 q=-1.0 Lsize=    4922KiB time=00:01:26.30 bitrate= 467.2kbits/s speed=6.07x elapsed=0:00:14.21    
+[libx264 @ 0000015d4ac24680] frame I:12    Avg QP: 5.39  size: 81713
+[libx264 @ 0000015d4ac24680] frame P:700   Avg QP:13.37  size:  5099
+[libx264 @ 0000015d4ac24680] frame B:1879  Avg QP: 9.75  size:   243
+[libx264 @ 0000015d4ac24680] consecutive B-frames:  2.5%  2.2%  0.8% 94.5%
+[libx264 @ 0000015d4ac24680] mb I  I16..4: 72.6% 12.9% 14.5%
+[libx264 @ 0000015d4ac24680] mb P  I16..4:  3.0%  1.1%  0.4%  P16..4:  3.7%  0.5%  0.3%  0.0%  0.0%    skip:91.0%
+[libx264 @ 0000015d4ac24680] mb B  I16..4:  0.2%  0.0%  0.0%  B16..8:  0.6%  0.1%  0.0%  direct: 0.4%  skip:98.7%  L0:45.1% L1:50.3% BI: 4.6%
+[libx264 @ 0000015d4ac24680] 8x8 transform intra:20.1% inter:33.7%
+[libx264 @ 0000015d4ac24680] coded y,uvDC,uvAC intra: 7.8% 10.7% 8.1% inter: 0.5% 0.7% 0.2%
+[libx264 @ 0000015d4ac24680] i16 v,h,dc,p: 72% 27%  1%  0%
+[libx264 @ 0000015d4ac24680] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 56% 11% 30%  1%  0%  0%  0%  0%  0%
+[libx264 @ 0000015d4ac24680] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 43% 23% 15%  2%  4%  4%  3%  3%  3%
+[libx264 @ 0000015d4ac24680] i8c dc,h,v,p: 79% 16%  5%  0%
+[libx264 @ 0000015d4ac24680] Weighted P-Frames: Y:11.6% UV:6.0%
+[libx264 @ 0000015d4ac24680] ref P L0: 62.4% 37.6%
+[libx264 @ 0000015d4ac24680] ref B L0: 85.1% 14.9%
+[libx264 @ 0000015d4ac24680] ref B L1: 96.7%  3.3%
+[libx264 @ 0000015d4ac24680] kb/s:463.80

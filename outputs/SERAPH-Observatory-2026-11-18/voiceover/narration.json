@@ -1,0 +1,17 @@
+{
+  "voice":"en-US-GuyNeural", "rate":"-5%", "pitch":"-5Hz",
+  "scenes":[
+    {"name":"trace","start":0.65,"end":4.25,"text":"Every move leaves a trace."},
+    {"name":"world","start":5.05,"end":11.0,"text":"Across markets. Across borders. A world in motion."},
+    {"name":"connections","start":11.8,"end":15.7,"text":"The risk is in the connections."},
+    {"name":"vantage","start":16.5,"end":22.5,"text":"Imagine a new vantage point for financial intelligence."},
+    {"name":"lenses","start":23.2,"end":29.35,"text":"Three lenses. Hawkes. R M T. Hamilton."},
+    {"name":"clustering","start":30.15,"end":33.8,"text":"Clustering."},
+    {"name":"structure","start":34.75,"end":38.45,"text":"Structure."},
+    {"name":"regimes","start":39.25,"end":43.0,"text":"Regimes."},
+    {"name":"software","start":44.0,"end":47.7,"text":"Built into Seraph."},
+    {"name":"evidence","start":48.5,"end":54.45,"text":"Explore the evidence. Question the signal."},
+    {"name":"system","start":55.1,"end":61.3,"text":"A research system for seeing how the market fits together."},
+    {"name":"reveal","start":64.5,"end":70.5,"text":"Seraph. See the structure. Keep the evidence."}
+  ]
+}

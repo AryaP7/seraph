@@ -1,0 +1,11 @@
+{
+  "duration_seconds": 86.37,
+  "full_decode": "passed",
+  "audio_true_peak_dbfs": -2.5,
+  "voice_to_music_active_sample_db": 28.49237060546875,
+  "voice_cues_within_scenes": true,
+  "video_matches_editable_visuals": true,
+  "video_sha256": "b9a324042ceeceab53685afac97cc648a3a9ed8e122a26ff40a191f17063db32",
+  "audio_summary": "Summary:\r\n\r\n  Integrated loudness:\r\n    I:         -17.2 LUFS\r\n    Threshold: -28.1 LUFS\r\n\r\n  Loudness range:\r\n    LRA:         3.6 LU\r\n    Threshold: -38.1 LUFS\r\n    LRA low:   -20.3 LUFS\r\n    LRA high:  -16.6 LUFS\r\n\r\n  True peak:\r\n    Peak:       -2.5 dBFS\r\n[out#0/null @ 00000134dacbe300] video:1073KiB audio:16196KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\r\nframe= 2591 fps=0.0 q=-0.0 Lsize=N/A time=00:01:26.36 bitrate=N/A speed=86.4x elapsed=0:00:00.99    \r\n"
+}
+Editing kit ready

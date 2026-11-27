@@ -1,0 +1,47 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Cinematic-2026-11-18\SERAPH-Cinematic.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:01:22.30, start: 0.000000, bitrate: 1859 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 1592 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 258 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+  Stream #0:2[0x3](eng): Subtitle: mov_text (tx3g / 0x67337874), 0 kb/s (default)
+    Metadata:
+      handler_name    : SubtitleHandler
+Stream mapping:
+  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Stream #0:0(und): Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s (default)
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s16le
+      handler_name    : SoundHandler
+size=N/A time=00:00:25.60 bitrate=N/A speed=50.6x elapsed=0:00:00.50    
+size=N/A time=00:00:50.90 bitrate=N/A speed=50.5x elapsed=0:00:01.00    
+size=N/A time=00:01:16.80 bitrate=N/A speed=50.9x elapsed=0:00:01.50    
+[Parsed_loudnorm_0 @ 00000251d4a8c840] 
+{
+	"input_i" : "-16.01",
+	"input_tp" : "-1.63",
+	"input_lra" : "3.50",
+	"input_thresh" : "-26.14",
+	"output_i" : "-16.11",
+	"output_tp" : "-1.69",
+	"output_lra" : "3.40",
+	"output_thresh" : "-26.20",
+	"normalization_type" : "dynamic",
+	"target_offset" : "0.11"
+}
+[out#0/null @ 00000251d4a21ac0] video:0KiB audio:61725KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:01:22.30 bitrate=N/A speed=51.8x elapsed=0:00:01.58    

@@ -1,0 +1,11 @@
+[seraph/redesign] redesigned console on http://127.0.0.1:8521
+[seraph/redesign] Classic is unchanged: .\launch_prototype.ps1 (port 8512).
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+2026-11-18 11:54:22.269 Uvicorn server started on 127.0.0.1:8521
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8521
+

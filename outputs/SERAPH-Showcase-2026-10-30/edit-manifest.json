@@ -1,0 +1,147 @@
+{
+  "duration_seconds": 75.0,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "sources": "Actual browser captures of SERAPH. No application code edits.",
+  "audio": "Original procedural ambient score; no narration.",
+  "scenes": [
+    {
+      "kind": "title",
+      "name": "intro",
+      "d": 5,
+      "badge": "ACTUAL APPLICATION CAPTURES",
+      "start": 0,
+      "end": 5
+    },
+    {
+      "kind": "motion",
+      "name": "globe",
+      "d": 12,
+      "badge": "ILLUSTRATIVE MAP LAYER",
+      "title": "THE WORLD.\nIN CONTEXT.",
+      "sub": "Explore geographic context,\nsectors and strategic assets.",
+      "note": "Visual preview • not measured market risk.",
+      "sequence": "globe",
+      "start": 4.5,
+      "end": 16.5
+    },
+    {
+      "kind": "motion",
+      "name": "india",
+      "d": 8,
+      "badge": "ILLUSTRATIVE MAP LAYER",
+      "title": "FOCUS ON\nINDIA.",
+      "sub": "Move from the global view\nto the regional picture.",
+      "note": "Preview values remain explicitly illustrative.",
+      "sequence": "india",
+      "start": 16.0,
+      "end": 24.0
+    },
+    {
+      "kind": "still",
+      "name": "history",
+      "d": 11,
+      "badge": "HISTORICAL REPLAY • 30 APR 2020",
+      "title": "REPLAY THE MARKET.",
+      "sub": "Read the composite alongside market history.",
+      "note": "CSRS is a state score, not a probability of a future loss.",
+      "file": "historical.png",
+      "crop": [
+        1220,
+        440,
+        20,
+        231
+      ],
+      "y": 280,
+      "start": 23.5,
+      "end": 34.5
+    },
+    {
+      "kind": "still",
+      "name": "pillars",
+      "d": 10,
+      "badge": "HISTORICAL RESEARCH • PARTIAL COVERAGE",
+      "title": "THREE DISTINCT LENSES.",
+      "sub": "Contagion. Correlation. Regime dynamics.",
+      "note": "Hawkes • RMT • Hamilton. Availability and exclusions stay visible.",
+      "file": "pillars.png",
+      "crop": [
+        1220,
+        313,
+        20,
+        324
+      ],
+      "y": 330,
+      "start": 34.0,
+      "end": 44.0
+    },
+    {
+      "kind": "still",
+      "name": "attribution",
+      "d": 8,
+      "badge": "SELECTED HISTORICAL DECISION",
+      "title": "SEE WHAT DRIVES THE SCORE.",
+      "sub": "Signed contributions and effective weights.",
+      "note": "A missing or excluded pillar is never presented as a measured zero.",
+      "file": "attribution.png",
+      "crop": [
+        1220,
+        286,
+        20,
+        334
+      ],
+      "y": 350,
+      "start": 43.5,
+      "end": 51.5
+    },
+    {
+      "kind": "still",
+      "name": "warning",
+      "d": 10,
+      "badge": "RESEARCH FORECAST • UNVALIDATED",
+      "title": "SEPARATE RISK FROM FORECAST.",
+      "sub": "Probability, threshold and horizon — shown together.",
+      "note": "A no-warning state is not a guarantee. Predictive skill is not established.",
+      "file": "warning.png",
+      "crop": [
+        1220,
+        290,
+        20,
+        253
+      ],
+      "y": 345,
+      "start": 51.0,
+      "end": 61.0
+    },
+    {
+      "kind": "still",
+      "name": "evidence",
+      "d": 9,
+      "badge": "RETROSPECTIVE RESEARCH RESULTS",
+      "title": "KEEP THE EVIDENCE VISIBLE.",
+      "sub": "Inspect outcomes, calibration and alarm history.",
+      "note": "Retrospective replay describes the experiment; it does not prove foresight.",
+      "file": "research-history.png",
+      "crop": [
+        1220,
+        410,
+        20,
+        305
+      ],
+      "y": 290,
+      "start": 60.5,
+      "end": 69.5
+    },
+    {
+      "kind": "outro",
+      "name": "outro",
+      "d": 6,
+      "badge": "RESEARCH PROTOTYPE",
+      "start": 69.0,
+      "end": 75.0
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "video": "SERAPH-Cinematic.mp4",
+  "bytes": 19131435,
+  "duration_seconds": 82.3,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "expected_video_frames": 2469,
+  "full_decode_passed": true,
+  "decode_warnings": "",
+  "audio_integrated_lufs": -16.01,
+  "audio_true_peak_dbtp": -1.63,
+  "audio_loudness_range_lu": 3.5,
+  "all_voice_segments_fit": true,
+  "voice": "AI-generated en-US-GuyNeural",
+  "captions": "Optional embedded English captions and adjacent SRT",
+  "fresh_ui_capture_date": "2026-11-18",
+  "application_code_modified": false
+}

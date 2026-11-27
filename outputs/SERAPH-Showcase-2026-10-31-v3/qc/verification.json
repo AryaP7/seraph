@@ -1,0 +1,17 @@
+{
+  "file": "SERAPH-Showcase-Remastered.mp4",
+  "duration_seconds": 73.13,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "full_decode": "passed",
+  "audio_true_peak_dbfs": -1.7,
+  "audio_summary": "Summary:\n\n  Integrated loudness:\n    I:         -16.5 LUFS\n    Threshold: -26.5 LUFS\n\n  Loudness range:\n    LRA:         3.7 LU\n    Threshold: -36.5 LUFS\n    LRA low:   -18.5 LUFS\n    LRA high:  -14.8 LUFS\n\n  True peak:\n    Peak:       -1.7 dBFS\n[out#0/null @ 00000257de1bfb40] video:908KiB audio:13700KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe= 2194 fps=1871 q=-0.0 Lsize=N/A time=00:01:13.13 bitrate=N/A speed=62.4x elapsed=0:00:01.17    \n",
+  "representative_frames": 11,
+  "no_still_upscaling": true,
+  "source_inputs_hashed": 162,
+  "video_sha256": "189a115293d4fef427aba5d96c78beb888ff231d6dbade62611b2ab900b32906",
+  "size_bytes": 7276686
+}

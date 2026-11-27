@@ -1,0 +1,262 @@
+SERAPH
+CURRENT
+RISK MAP
+HISTORICAL
+CONSOLE
+SIGNAL FEED
+PILLARS
+EXPOSURE
+FORECASTS
+EARLY WARNING
+WORKSPACE
+EVALUATION
+HEALTH
+TOOLS
+METHOD
+HISTORICAL + TAGGED PREVIEWS
+REGULATOR
+INSTITUTIONAL
+RETAIL
+ LOCAL CLOCK — 07:52:02 IST
+18 symbols · stored closes
+VIEW BACKTEST
+DEMO
+WORKSPACES
+GLOBAL RISK COMMAND CENTRE
+QUANTITATIVE RESEARCH LAB
+INTELLIGENCE FEED
+additive · the fourteen-view console above is unchanged · Esc returns
+CURRENT
+
+LATEST COMPLETED MARKET SESSION
+
+what SERAPH knows about the market now
+
+inputs through
+2026-10-30T15:30:00+05:30
+computed
+2026-10-30T19:01:34.337124+05:30
+market
+not_a_session
+next open
+2026-11-02T09:15:00+05:30
+
+These are the readings the daily job produced for the last session it covered. They are current in the sense that nothing newer has been computed — not in the sense that the market is open right now.
+
+COMPOSITE SYSTEMIC RISK
+
+CSRS · FR28 / FR29
+
+0
+1
+0.090
+CSRS · 0–1
+GREEN
+
+session 2026-10-26T10:10:05+05:30
+
+CSRS point estimate 0.0900
+FR29 95% interval -0.537 – 0.717
+unfilled scale (0–1)
+publication
+withheld
+decision
+live_shadow:live:2026-
+
+LIVE, BUT NOT PUBLISHABLE AS A CURRENT READING
+
+this is a genuine LIVE composite, computed by the live loop during the session named above -- not a replay. The publication gate withheld it, and its own recorded reasons are: warmup_incomplete, bar:ADANIENT:not_known_at_cutoff, bar:ADANIGREEN:not_known_at_cutoff (+42 more)
+
+PILLAR READINGS FOR THIS SESSION
+
+computed by the daily job, not fused here
+
+HAWKES
+0.1997
+
+computed
+
+inputs through 2026-10-23T15:15:00+05:30
+
+RMT
+0.2335
+
+computed
+
+inputs through 2026-10-30T15:30:00+05:30
+
+HAMILTON
+—
+
+structural · no_data_coverage
+
+inputs through 2026-10-30T15:30:00+05:30
+
+Scored: hawkes, rmt. Absent: hamilton (structural). A pillar that declared an absence is not a zero and is not substituted.
+
+CURRENT FORECAST AND EARLY WARNING
+
+one probability, one model, point-in-time
+
+NO WARNING
+
+the forecast 0.0727 is below the calibrated threshold 0.1252
+
+PREDICTED PROBABILITY
+
+7.27%
+
+of the loss event
+
+WARNING THRESHOLD
+
+12.52%
+
+calibrated
+
+HORIZON
+
+15
+
+sessions
+
+forecast as of
+2026-10-30
+issued
+2026-10-30T19:02:32.197761+05:30
+
+current for the expected session 2026-10-30
+
+UNVALIDATED
+
+No advance-warning skill, calibration or economic effect size has been demonstrated. AMENDMENT-03 measured Pillar 1 at approximately no skill at every intraday horizon and reclassified it as a contagion diagnostic, and the research replay records empirical_acceptance as unvalidated. These are honest limitations of a working instrument, not grounds for treating its output as a validated forecast.
+
+WHY THIS IS NOT A STREAMING LIVE READING
+
+the publication gate's own reasons
+
+· this is a replay, not a live session
+
+· the market data source is not registered and authenticated
+
+· the market data source is not connected
+
+· the model state has not finished warming up
+
+· the trading calendar is not verified for this instant
+
+A completed session is not the same as a live stream. The readings above are the most recent SERAPH has computed; they are not a statement about the market at this instant.
+
+Role news view unavailable.
+
+QUANTITATIVE RESEARCH LAB
+Spectral, regime and self-excitation interiors
+SERAPH · SPECTRAL, REGIME AND SELF-EXCITATION INTERIORS · CORRELATION
+SPECTRUM
+SPECTRAL EVOLUTION
+CORRELATION STRUCTURE
+REGIME DYNAMICS
+SELF-EXCITATION
+PROVENANCE
+EXIT PRESENT
+CONSOLE
+ATLAS
+Spectrum
+Evolution
+Correlation
+PILLARS
+Regime dynamics
+Self-excitation
+RECORD
+Provenance
+GLOBAL FINANCIAL CRISIS · 2009-03-09
+TAPER TANTRUM · 2013-08-28
+REFERENCE SESSION · 2017-01-02
+IL&FS DEFAULT CASCADE · 2018-09-24
+COVID-19 CRASH · 2020-03-23
+GLOBAL TIGHTENING CYCLE · 2022-06-17
+LATEST CLOSED WINDOW · 2026-10-30
+MARKET-MODE CONTRIBUTION, Λ₁ Ν₁ Ν₁ᵀ
+FIG. 01
+
+This is a rank-one surface, not the correlation matrix. The payload carries ν₁ and λ₁, so what can be drawn honestly is the single term the market mode contributes to C, over the 22 largest loadings. The remaining 486 modes — including every sector mode — are not in this picture.
+
+DLF
+DLF
+IRCTC
+IRCTC
+TATAPOWER
+TATAPOWER
+CANBK
+CANBK
+TEXRAIL
+TEXRAIL
+RECLTD
+RECLTD
+RCF
+RCF
+CONCOR
+CONCOR
+ABCAPITAL
+ABCAPITAL
+LTF
+LTF
+BEL
+BEL
+BHEL
+BHEL
+PFC
+PFC
+PNB
+PNB
+NBCC
+NBCC
+LICHSGFIN
+LICHSGFIN
+ACC
+ACC
+SAIL
+SAIL
+NCC
+NCC
+IRCON
+IRCON
+RAILTEL
+RAILTEL
+GAIL
+GAIL
+same-sign contribution
+opposite sign
+WHERE THE VARIANCE SITS
+FIG. 02
+
+The decomposition of tr(C) = N into the part the MP band accounts for and the part it cannot.
+
+INSIDE THE BAND
+442
+of 487 eigenvalues
+BELOW Λ−
+33
+eigenvalues
+ABOVE Λ+
+12
+eigenvalues
+SIGNAL MASS
+34.658%
+of trace
+Λ₁ ALONE
+23.35%
+of trace
+BULK REMAINDER
+65.34%
+of trace
+trace tr(C)
+487.0 (= N exactly, by construction)
+λ− … λ+
+0.0913 … 2.8827
+q = T/N
+2.0534
+session
+2026-10-30
+
+The signal mass is the fraction of total variance carried by modes a noise matrix of this shape could not have produced. At this session it is 34.66% of the trace across 12 modes, of which 23.35% is the leading mode alone.

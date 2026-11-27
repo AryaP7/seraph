@@ -1,0 +1,26 @@
+[aist#0:0/pcm_s16le @ 0000012f925c0040] Guessed Channel Layout: stereo
+Input #0, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Observatory-2026-11-18\assets\music-arranged.wav':
+  Duration: 00:01:13.13, bitrate: 1536 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s
+[aist#1:0/pcm_s16le @ 0000012f94524c00] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Observatory-2026-11-18\voiceover\narration.wav':
+  Duration: 00:01:13.13, bitrate: 768 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+[aist#2:0/pcm_s16le @ 0000012f925b7780] Guessed Channel Layout: mono
+Input #2, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Observatory-2026-11-18\assets\transition-sound-design.wav':
+  Duration: 00:01:13.13, bitrate: 768 kb/s
+  Stream #2:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 (pcm_s16le) -> asetpts:default
+  Stream #1:0 (pcm_s16le) -> asplit:default
+  Stream #2:0 (pcm_s16le) -> amix
+  aresample:default -> Stream #0:0 (pcm_s24le)
+Press [q] to stop, [?] for help
+Output #0, wav, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Observatory-2026-11-18\assets\mixed-master.wav':
+  Metadata:
+    ISFT            : Lavf63.1.102
+  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s24le
+[out#0/wav @ 0000012f92556dc0] video:0KiB audio:20566KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000484%
+size=   20567KiB time=00:01:13.12 bitrate=2304.0kbits/s speed= 422x elapsed=0:00:00.17    

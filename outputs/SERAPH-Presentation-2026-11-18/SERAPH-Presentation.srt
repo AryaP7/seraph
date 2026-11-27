@@ -1,0 +1,65 @@
+1
+00:00:00,500 --> 00:00:04,604
+Every market move is part of a bigger picture. Seraph.
+
+2
+00:00:07,200 --> 00:00:13,609
+Explore the world behind the data. Follow source locations,
+coverage, and geographic context.
+
+3
+00:00:16,300 --> 00:00:21,442
+Follow the connections. From events, to entities, to the sources
+behind them.
+
+4
+00:00:23,200 --> 00:00:28,570
+Then look back. Read the risk state, its uncertainty, and the
+market around it.
+
+5
+00:00:31,050 --> 00:00:32,614
+Three original lenses.
+
+6
+00:00:33,080 --> 00:00:35,680
+Hawkes. Event clustering.
+
+7
+00:00:36,300 --> 00:00:38,642
+R M T. Shared market structure.
+
+8
+00:00:39,500 --> 00:00:42,384
+Hamilton. Volatility regimes.
+
+9
+00:00:42,900 --> 00:00:48,797
+Compare the observed spectrum with its random matrix reference.
+Look inside market structure.
+
+10
+00:00:49,700 --> 00:00:53,687
+Trace the leading market mode through eight hundred and eighty-two
+historical windows.
+
+11
+00:00:56,600 --> 00:00:59,328
+Inspect the shared mode, and the names that carry it.
+
+12
+00:01:03,450 --> 00:01:07,219
+Explore market concentration and realised volatility through time.
+
+13
+00:01:09,150 --> 00:01:13,928
+Read the forecast probability, warning threshold, and
+fifteen-session horizon together.
+
+14
+00:01:16,000 --> 00:01:19,036
+Explore the evaluation design and research record.
+
+15
+00:01:22,850 --> 00:01:27,491
+Seraph. See the structure. Keep the evidence.

@@ -270,7 +270,8 @@ class PooledStream:
     """
 
     def __init__(self, bars: list, series: "dict[str, SymbolSeries]",
-                 quality: StreamQuality) -> None:
+                 quality: StreamQuality,
+                 segment_opens: "dict | None" = None) -> None:
         self.bars = bars
         self.series = series
         self.quality = quality
@@ -285,6 +286,28 @@ class PooledStream:
                               if len(bars) else np.zeros(0, dtype=np.int64))
         self.n_sessions = int(self.new_sess.sum())
         self.session_start_index = np.flatnonzero(self.new_sess)
+        # AMENDMENT-10 Part C: the ESTIMATOR's segment array is NOT the session
+        # counter. `new_sess` counts dates and keeps `n_sessions` meaning what
+        # FR10 says; `new_segment` is what `excitation_path` resets on. Marking
+        # a re-open in `new_sess` would inflate the declared 500-session
+        # horizon, which is precisely the mistake this separation prevents.
+        #
+        # Part B1: a declared window open beyond the first on its date begins a
+        # new segment -- FR10's "reset at each session open", applied to a
+        # re-open after a market-wide halt rather than only to a date change.
+        #
+        # With no `segment_opens` the two arrays are identical, so every
+        # existing caller is byte-for-byte unchanged.
+        self.segment_opens = dict(segment_opens or {})
+        self.new_segment = self.new_sess
+        if self.segment_opens and len(bars):
+            extra = np.zeros(len(bars), dtype=bool)
+            for i, stamp in enumerate(bars):
+                opens = self.segment_opens.get(stamp.date())
+                if opens and stamp.timetz().replace(tzinfo=None) in opens:
+                    extra[i] = True
+            if extra.any():
+                self.new_segment = self.new_sess | extra
         self._cache: "dict[str, dict]" = {}
 
     # ---------------------------------------------------------------- build
@@ -292,7 +315,8 @@ class PooledStream:
     @classmethod
     def build(cls, symbol_rows: "Iterable[tuple[str, Sequence, Sequence]]", *,
               requested: "Sequence[str] | None" = None,
-              min_symbol_bars: int = MIN_SYMBOL_BARS) -> "PooledStream":
+              min_symbol_bars: int = MIN_SYMBOL_BARS,
+              segment_opens: "dict | None" = None) -> "PooledStream":
         """Build from an iterable of `(symbol, timestamps, closes)`.
 
         Convenience over `StreamBuilder` for tests and small inputs. A corpus
@@ -304,7 +328,7 @@ class PooledStream:
                                 min_symbol_bars=min_symbol_bars)
         for symbol, timestamps, closes in symbol_rows:
             builder.add(symbol, timestamps, closes)
-        return builder.finish()
+        return builder.finish(segment_opens=segment_opens)
 
 
     # --------------------------------------------------------------- pooling
@@ -412,12 +436,14 @@ class PooledStream:
         inputs = dict(
             n_neg=neg.astype(float), n_pos=pos.astype(float),
             active=active.astype(float),
-            session_starts=self.new_sess[lo:hi + 1],
+            session_starts=self.new_segment[lo:hi + 1],
             tod_index=self.tod_index[lo:hi + 1], n_slots=self.n_slots,
             bars=self.bars[lo:hi + 1], day=self.day[lo:hi + 1])
         manifest = WindowManifest(
             as_of=str(self.day[hi]), training_start=str(self.day[lo]),
             start_index=lo, end_index=hi, n_bars=n,
+            # deliberately `new_sess`, not `new_segment`: FR10's horizon is
+            # 500 SESSIONS, and a re-open does not add one (Part C).
             n_sessions=int(self.new_sess[lo:hi + 1].sum()),
             membership_policy=policy, basket_id=basket_id,
             basket_basis=basket_basis, rebalance_date=rebalance_date,
@@ -488,7 +514,7 @@ class StreamBuilder:
         self._close[symbol] = close
         self._jump_sign[symbol] = np.asarray(extract_jumps(close)["jump_sign"])
 
-    def finish(self) -> "PooledStream":
+    def finish(self, *, segment_opens: "dict | None" = None) -> "PooledStream":
         keys = np.array(sorted(self._moment), dtype=np.int64)
         bars = [self._moment[int(k)] for k in keys]
         day = np.array([t.date() for t in bars])
@@ -523,7 +549,7 @@ class StreamBuilder:
             symbols_absent=absent,
             bars_read=self.bars_read,
             bars_dropped_nonpositive=self.bars_dropped_nonpositive)
-        return PooledStream(bars, series, quality)
+        return PooledStream(bars, series, quality, segment_opens=segment_opens)
 
 
 def membership_segments(stream: PooledStream, lo: int, hi: int, *,

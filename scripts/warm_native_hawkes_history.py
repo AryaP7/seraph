@@ -143,7 +143,11 @@ def build(args) -> dict:
             history, DailyVintageProducer(LiveStore(args.store)),
             members=basket, rebalance_date=rebalance,
             window_sessions=window, refit_sessions=refit,
-            session_schedule=schedule)
+            session_schedule=schedule,
+            # AMENDMENT-10: declared-irregular sessions leave the regular grid
+            # and a declared re-open opens an estimator segment. Off by
+            # default, so an existing invocation is unchanged.
+            session_structure=bool(getattr(args, "session_structure", False)))
 
     sessions = history.sessions(members, stamp())
     if args.through:
@@ -171,6 +175,7 @@ def build(args) -> dict:
                   sessions_visible=len(sessions),
                   candidate_cadence_points=len(candidates),
                   basket_policy=args.baskets,
+                  session_structure=bool(getattr(args, "session_structure", False)),
                   admitted_before=admitted(store, members, window, refit),
                   fits=[], skipped={}, errors=[])
     if report_epochs:
@@ -250,6 +255,13 @@ def main() -> int:
                              "'config' (default) uses the single live basket, "
                              "which can only fit points at or after its own "
                              "rebalance_date.")
+    parser.add_argument("--session-structure", action="store_true",
+                        dest="session_structure",
+                        help="AMENDMENT-10: exclude calendar-declared irregular "
+                             "sessions from the 500 regular sessions and treat a "
+                             "declared re-open as a session open. Without it the "
+                             "strict grid applies and any discontinuity blocks "
+                             "the window.")
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
     if args.max_fits is not None and args.max_fits < 1:

@@ -180,7 +180,10 @@ def test_available_dial_draws_the_value_and_the_interval_separately():
                                      ci_upper=1.0, alert_level="red")
     assert "0.990" in svg
     assert tokens.ALERT["red"] in svg
-    assert "FR29 95% interval" in svg
+    # The requirement id was dropped from the label in the second pass;
+    # what this test guards is that the interval is drawn and named
+    # separately from the value, which it still is.
+    assert "95% interval" in svg
     # track + value arc + CI arc
     assert svg.count("<path") == 3
 
@@ -200,8 +203,14 @@ def test_contributions_are_not_turned_into_percentages():
          dict(name="hamilton", value=None, excluded=True,
               missing_reason="regime support unvalidated")],
         unit="CSRS score units")
-    assert "not</b> shares of a total" in markup
-    assert "do not sum to 100%" in markup
+    # Assert the CLAIM, not where the bold tags happen to sit: the second
+    # pass moved this qualification out of the caption and into an
+    # expandable methodology block, which changed the markup around it and
+    # nothing about what it says.
+    import re as _re
+    prose = _re.sub(r"<[^>]+>", "", markup)
+    assert "not shares of a total" in prose
+    assert "do not sum to 100%" in prose
     # The per-pillar label prints signed score units, never a percentage of
     # the composite. 0.9899 of a 0.9899 score would be "100%" in a share
     # rendering, which is precisely the reading this must not invite.
@@ -302,9 +311,15 @@ def test_declared_absence_stays_absent_and_keeps_its_reason():
     assert row["eligible"] is False
     assert "regime support unvalidated" in row["reason"]
     card = components.pillar_card(row)
-    assert "DECLARED NOT SCORED" in card.upper()
+    # The card must SAY the pillar was not scored. The label was "declared
+    # not scored", which is engine vocabulary; the second-pass wording is
+    # "Not used for this observation". What matters is unchanged: the card
+    # states the absence, keeps the engine's reason, and never prints a
+    # number for a pillar that produced none.
+    assert "NOT USED FOR THIS OBSERVATION" in card.upper()
     assert "regime support unvalidated" in card
     assert "0.0000" not in card
+    assert "0.00" not in card
 
 
 def test_withheld_at_role_is_not_reported_as_not_emitted():

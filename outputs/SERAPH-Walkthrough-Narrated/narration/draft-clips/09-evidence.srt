@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:08,762
+Evaluation keeps the registered design, comparison scope and unavailable results inspectable, with a recorded reason for each missing result.
+

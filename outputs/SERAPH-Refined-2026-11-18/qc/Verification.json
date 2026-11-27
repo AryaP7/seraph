@@ -1,0 +1,67 @@
+{
+  "video": "SERAPH-Refined.mp4",
+  "bytes": 27637964,
+  "duration_seconds": 88.3,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "expected_video_frames": 2649,
+  "decoded_video_frames": 2649,
+  "full_decode_passed": true,
+  "decode_warnings": "",
+  "audio_integrated_lufs": -16.01,
+  "audio_true_peak_dbtp": -1.82,
+  "audio_loudness_range_lu": 3.5,
+  "all_voice_segments_fit": true,
+  "voice": "AI-generated en-US-GuyNeural",
+  "captions": "Optional embedded English captions and adjacent SRT",
+  "original_walkthrough": "C:\\Users\\Arlop\\Downloads\\SERAPH VARYA\\SERAPH Varya\\outputs\\SERAPH-Cinematic-2026-11-18\\SERAPH-Cinematic.mp4",
+  "unchanged_visual_segments_sha256": {
+    "hook": "6e5ae5762ffa8ec8ef1489fdbc63056d4b3e4fba38fec5e69d281fa2ebacca4c",
+    "brand": "9f12bb34cc2242d123bac6d5e878143ff7eae5ba173bddc7b4065c0f3333e75d",
+    "graph": "43f1633b633bfb487e9182661c76895b0616e3ce938859895d9637e5115cc781",
+    "history": "122bd28648add12f67169fe5f8f31d18029c49dd12a9475e8626c0872e02ecf0",
+    "spectrum": "b85168392806b9df3e3174a6d8e82966dcd756a41f5b72b32d3fdcf67a32ed40",
+    "evolution": "ce002be1174b68ac1ecaac55e164debacf1672695f8632ac1bc5ac5340694c9e",
+    "correlation": "12b98922a03eb502d8364cca2aef50fd6bc9881a778727a6b250a0ed349d816c",
+    "hamilton": "76872088925bb210923f2f2ca6ef1da43f96131be0ab32de399c6a488408c476",
+    "warning": "f2634d1ec80ea14c9c45555536d5e321c5651181b841e57f3e30ab4c271a239a",
+    "evidence": "759d127f806da8ef5535170e0b98d11e8d3af0b20320a698dda1034d35223d09",
+    "montage": "dff343e15d0a14c8bda5ac67de7dba7da6d57057c54049a06e22550969aa2da0",
+    "outro": "29a603d6199d1ea45e11f9a2facd243f6ce2f3824302c0360de7a9ed6627d3bc"
+  },
+  "modified_visual_segments": [
+    "globe",
+    "pillars"
+  ],
+  "animation_times_seconds": {
+    "globe": [
+      6.8667,
+      10.1167
+    ],
+    "three_lenses": [
+      30.8667,
+      32.9667
+    ],
+    "hawkes": [
+      32.9667,
+      36.1667
+    ],
+    "rmt": [
+      36.1667,
+      39.3667
+    ],
+    "hamilton": [
+      39.3667,
+      42.5667
+    ]
+  },
+  "ui_capture_date": "2026-11-18",
+  "application_code_modified": false,
+  "synthetic_animation_status": "Illustrative and labelled; real UI evidence retained",
+  "music": "Elegant Technology by penguinmusic / Pixabay",
+  "music_source": "https://pixabay.com/music/corporate-elegant-technology-139187/",
+  "music_qa": "Technical loudness, peak and narration placement checks; no listening-by-ear claim"
+}

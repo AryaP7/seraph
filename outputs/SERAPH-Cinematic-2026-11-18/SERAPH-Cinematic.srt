@@ -1,0 +1,54 @@
+1
+00:00:00,500 --> 00:00:04,604
+Every market move is part of a bigger picture. Seraph.
+
+2
+00:00:07,200 --> 00:00:13,609
+Explore the world behind the data. Follow source locations,
+coverage, and geographic context.
+
+3
+00:00:16,300 --> 00:00:21,442
+Follow the connections. From events, to entities, to the sources
+behind them.
+
+4
+00:00:23,200 --> 00:00:28,570
+Then look back. Read the risk state, its uncertainty, and the
+market around it.
+
+5
+00:00:31,100 --> 00:00:35,735
+Hawkes, R M T, Hamilton. Three original lenses.
+
+6
+00:00:36,900 --> 00:00:42,797
+Compare the observed spectrum with its random matrix reference.
+Look inside market structure.
+
+7
+00:00:43,700 --> 00:00:47,687
+Trace the leading market mode through eight hundred and eighty-two
+historical windows.
+
+8
+00:00:50,600 --> 00:00:53,328
+Inspect the shared mode, and the names that carry it.
+
+9
+00:00:57,450 --> 00:01:02,561
+Explore the underlying measurements. Keep missing regime estimates
+explicit.
+
+10
+00:01:03,150 --> 00:01:08,477
+Read forecasts separately. This saved output remains stale and
+unvalidated.
+
+11
+00:01:10,000 --> 00:01:12,604
+Every result and limitation, kept visible.
+
+12
+00:01:16,850 --> 00:01:21,491
+Seraph. See the structure. Keep the evidence.

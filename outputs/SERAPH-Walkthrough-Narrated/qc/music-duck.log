@@ -1,0 +1,25 @@
+Input #0, mp3, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v3\assets\close-up-michael-ramir.mp3':
+  Metadata:
+    encoder         : Lavf58.12.100
+  Duration: 00:01:35.11, start: 0.025057, bitrate: 256 kb/s
+  Stream #0:0: Audio: mp3 (mp3float), 44100 Hz, stereo, fltp, 256 kb/s, start 0.025057
+    Metadata:
+      encoder         : Lavc58.18
+Input #1, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Walkthrough-Narrated\editing\Voiceover.wav':
+  Metadata:
+    encoder         : Lavf62.12.102
+  Duration: 00:01:26.37, bitrate: 2304 kb/s
+  Stream #1:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+Stream mapping:
+  Stream #0:0 (mp3float) -> atrim:default
+  Stream #1:0 (pcm_s24le) -> sidechaincompress
+  sidechaincompress:default -> Stream #0:0 (pcm_s24le)
+Press [q] to stop, [?] for help
+Output #0, wav, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Walkthrough-Narrated\editing\Background-Music.wav':
+  Metadata:
+    ISFT            : Lavf62.12.102
+  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+    Metadata:
+      encoder         : Lavc62.28.101 pcm_s24le
+size=    4864KiB time=00:00:17.99 bitrate=2213.7kbits/s speed=  35x elapsed=0:00:00.51    size=   10240KiB time=00:00:36.99 bitrate=2267.2kbits/s speed=35.9x elapsed=0:00:01.03    size=   15616KiB time=00:00:55.69 bitrate=2296.7kbits/s speed=  36x elapsed=0:00:01.54    size=   19968KiB time=00:01:11.79 bitrate=2278.3kbits/s speed=34.9x elapsed=0:00:02.05    [out#0/wav @ 00000208451cf040] video:0KiB audio:24291KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000410%
+size=   24291KiB time=00:01:26.36 bitrate=2304.0kbits/s speed=34.9x elapsed=0:00:02.47    

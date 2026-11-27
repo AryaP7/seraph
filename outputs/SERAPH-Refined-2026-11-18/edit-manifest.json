@@ -1,0 +1,113 @@
+{
+  "duration_seconds": 88.3,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "capture_date": "2026-11-18",
+  "sources": "New browser captures and exported SVGs from the running UI; no old screenshots used.",
+  "visual_treatment": "Editorial camera moves, title reveals, chapter shutters and match cuts. Measured chart geometry is preserved.",
+  "music": "Elegant Technology \u2014 penguinmusic / Pixabay",
+  "scenes": [
+    {
+      "name": "hook",
+      "start": 0.0,
+      "end": 3.433333333333333,
+      "frames": 103
+    },
+    {
+      "name": "brand",
+      "start": 3.433333333333333,
+      "end": 6.866666666666666,
+      "frames": 103
+    },
+    {
+      "name": "globe",
+      "start": 6.866666666666666,
+      "end": 16.0,
+      "frames": 274
+    },
+    {
+      "name": "graph",
+      "start": 16.0,
+      "end": 22.866666666666667,
+      "frames": 206
+    },
+    {
+      "name": "history",
+      "start": 22.866666666666667,
+      "end": 30.866666666666667,
+      "frames": 240
+    },
+    {
+      "name": "pillars",
+      "start": 30.866666666666667,
+      "end": 42.56666666666667,
+      "frames": 351
+    },
+    {
+      "name": "spectrum",
+      "start": 42.56666666666667,
+      "end": 49.43333333333333,
+      "frames": 206
+    },
+    {
+      "name": "evolution",
+      "start": 49.43333333333333,
+      "end": 56.3,
+      "frames": 206
+    },
+    {
+      "name": "correlation",
+      "start": 56.3,
+      "end": 63.13333333333333,
+      "frames": 205
+    },
+    {
+      "name": "hamilton",
+      "start": 63.13333333333333,
+      "end": 68.86666666666667,
+      "frames": 172
+    },
+    {
+      "name": "warning",
+      "start": 68.86666666666667,
+      "end": 75.7,
+      "frames": 205
+    },
+    {
+      "name": "evidence",
+      "start": 75.7,
+      "end": 80.3,
+      "frames": 138
+    },
+    {
+      "name": "montage",
+      "start": 80.3,
+      "end": 82.56666666666666,
+      "frames": 68
+    },
+    {
+      "name": "outro",
+      "start": 82.56666666666666,
+      "end": 88.3,
+      "frames": 172
+    }
+  ],
+  "revision": "Earlier walkthrough retained, with selected Observatory animations integrated into globe and pillar sections.",
+  "unchanged_segments": [
+    "hook",
+    "brand",
+    "graph",
+    "history",
+    "spectrum",
+    "evolution",
+    "correlation",
+    "hamilton",
+    "warning",
+    "evidence",
+    "montage",
+    "outro"
+  ]
+}

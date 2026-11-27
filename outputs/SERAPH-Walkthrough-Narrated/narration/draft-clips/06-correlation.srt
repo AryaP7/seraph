@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,737
+This grid isolates the leading market mode across twenty-two stocks.
+
+2
+00:00:04,687 --> 00:00:09,475
+It shows one contribution, rather than the complete correlation matrix.
+

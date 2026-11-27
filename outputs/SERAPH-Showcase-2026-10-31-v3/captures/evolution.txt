@@ -1,0 +1,261 @@
+SERAPH
+CURRENT
+RISK MAP
+HISTORICAL
+CONSOLE
+SIGNAL FEED
+PILLARS
+EXPOSURE
+FORECASTS
+EARLY WARNING
+WORKSPACE
+EVALUATION
+HEALTH
+TOOLS
+METHOD
+HISTORICAL + TAGGED PREVIEWS
+REGULATOR
+INSTITUTIONAL
+RETAIL
+ LOCAL CLOCK — 07:52:01 IST
+18 symbols · stored closes
+VIEW BACKTEST
+DEMO
+WORKSPACES
+GLOBAL RISK COMMAND CENTRE
+QUANTITATIVE RESEARCH LAB
+INTELLIGENCE FEED
+additive · the fourteen-view console above is unchanged · Esc returns
+CURRENT
+
+LATEST COMPLETED MARKET SESSION
+
+what SERAPH knows about the market now
+
+inputs through
+2026-10-30T15:30:00+05:30
+computed
+2026-10-30T19:01:34.337124+05:30
+market
+not_a_session
+next open
+2026-11-02T09:15:00+05:30
+
+These are the readings the daily job produced for the last session it covered. They are current in the sense that nothing newer has been computed — not in the sense that the market is open right now.
+
+COMPOSITE SYSTEMIC RISK
+
+CSRS · FR28 / FR29
+
+0
+1
+0.090
+CSRS · 0–1
+GREEN
+
+session 2026-10-26T10:10:05+05:30
+
+CSRS point estimate 0.0900
+FR29 95% interval -0.537 – 0.717
+unfilled scale (0–1)
+publication
+withheld
+decision
+live_shadow:live:2026-
+
+LIVE, BUT NOT PUBLISHABLE AS A CURRENT READING
+
+this is a genuine LIVE composite, computed by the live loop during the session named above -- not a replay. The publication gate withheld it, and its own recorded reasons are: warmup_incomplete, bar:ADANIENT:not_known_at_cutoff, bar:ADANIGREEN:not_known_at_cutoff (+42 more)
+
+PILLAR READINGS FOR THIS SESSION
+
+computed by the daily job, not fused here
+
+HAWKES
+0.1997
+
+computed
+
+inputs through 2026-10-23T15:15:00+05:30
+
+RMT
+0.2335
+
+computed
+
+inputs through 2026-10-30T15:30:00+05:30
+
+HAMILTON
+—
+
+structural · no_data_coverage
+
+inputs through 2026-10-30T15:30:00+05:30
+
+Scored: hawkes, rmt. Absent: hamilton (structural). A pillar that declared an absence is not a zero and is not substituted.
+
+CURRENT FORECAST AND EARLY WARNING
+
+one probability, one model, point-in-time
+
+NO WARNING
+
+the forecast 0.0727 is below the calibrated threshold 0.1252
+
+PREDICTED PROBABILITY
+
+7.27%
+
+of the loss event
+
+WARNING THRESHOLD
+
+12.52%
+
+calibrated
+
+HORIZON
+
+15
+
+sessions
+
+forecast as of
+2026-10-30
+issued
+2026-10-30T19:02:32.197761+05:30
+
+current for the expected session 2026-10-30
+
+UNVALIDATED
+
+No advance-warning skill, calibration or economic effect size has been demonstrated. AMENDMENT-03 measured Pillar 1 at approximately no skill at every intraday horizon and reclassified it as a contagion diagnostic, and the research replay records empirical_acceptance as unvalidated. These are honest limitations of a working instrument, not grounds for treating its output as a validated forecast.
+
+WHY THIS IS NOT A STREAMING LIVE READING
+
+the publication gate's own reasons
+
+· this is a replay, not a live session
+
+· the market data source is not registered and authenticated
+
+· the market data source is not connected
+
+· the model state has not finished warming up
+
+· the trading calendar is not verified for this instant
+
+A completed session is not the same as a live stream. The readings above are the most recent SERAPH has computed; they are not a statement about the market at this instant.
+
+Role news view unavailable.
+
+QUANTITATIVE RESEARCH LAB
+Spectral, regime and self-excitation interiors
+SERAPH · SPECTRAL, REGIME AND SELF-EXCITATION INTERIORS · EVOLUTION
+SPECTRUM
+SPECTRAL EVOLUTION
+CORRELATION STRUCTURE
+REGIME DYNAMICS
+SELF-EXCITATION
+PROVENANCE
+EXIT PRESENT
+CONSOLE
+ATLAS
+Spectrum
+Evolution
+Correlation
+PILLARS
+Regime dynamics
+Self-excitation
+RECORD
+Provenance
+WINDOWS
+882
+every 5 sessions
+FROM
+2009-01-09
+first closable window
+TO
+2026-10-27
+latest
+Λ₁ SHARE RANGE
+19.6% – 35.5%
+of trace
+K ABOVE Λ+
+5 – 12
+eigenvalues
+N RANGE
+206 – 499
+symbols
+LEADING MODE SHARE OF TOTAL VARIANCE, 2009–2026
+FIG. 01
+
+λ₁ / tr(C) at every 5th session, each from its own 1000-session window. Shaded bars mark the landmark sessions the spectrum view can open.
+
+18%
+23%
+28%
+32%
+37%
+2009
+2013
+2017
+2018
+2020
+2022
+2009
+2010
+2012
+2014
+2016
+2018
+2019
+2021
+2023
+2025
+λ₁ / tr(C)
+
+Rising share means the cross-section is moving more as one thing. The level is not comparable across N without care: N runs 206–499 over this span, which is why q is recomputed per window and carried beside every figure.
+
+EXCEEDANCE FRACTION F_T
+FIG. 02
+
+The share of eigenvalues above that window's own λ+. This is the FR17 statistic the RMT pillar scores.
+
+1.3%
+1.9%
+2.6%
+3.2%
+3.9%
+2009
+2013
+2017
+2018
+2020
+2022
+2009
+2011
+2014
+2016
+2019
+2021
+2024
+EIGENVALUES ABOVE THE EDGE, AND THE EDGE ITSELF
+FIG. 03
+
+Counts on the left scale; λ+ moves with q, so it is drawn to show that the count is not an artefact of a moving threshold.
+
+4
+6
+9
+11
+13
+2009
+2011
+2014
+2016
+2019
+2021
+2024
+k, eigenvalues > λ+
+λ+ × 4 (same axis, rescaled)

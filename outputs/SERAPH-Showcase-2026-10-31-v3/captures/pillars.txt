@@ -1,0 +1,138 @@
+SERAPH
+CURRENT
+RISK MAP
+HISTORICAL
+CONSOLE
+SIGNAL FEED
+PILLARS
+EXPOSURE
+FORECASTS
+EARLY WARNING
+WORKSPACE
+EVALUATION
+HEALTH
+TOOLS
+METHOD
+HISTORICAL + TAGGED PREVIEWS
+REGULATOR
+INSTITUTIONAL
+RETAIL
+ LOCAL CLOCK — 07:52:07 IST
+18 symbols · stored closes
+VIEW BACKTEST
+DEMO
+WORKSPACES
+GLOBAL RISK COMMAND CENTRE
+QUANTITATIVE RESEARCH LAB
+INTELLIGENCE FEED
+additive · the fourteen-view console above is unchanged · Esc returns
+PILLARS
+Historical replay · Data through 30 Apr 2020 · 6.5 years ago · Feeds disconnected
+SYSTEM DETAILS
+NSE CLOSE · 30 OCT 2026
+RELIANCE 1,164.90 ▼ 0.21%
+HDFCBANK 692.80 ▲ 1.39%
+TCS 2,502.60 ▲ 0.99%
+INFY 1,185.00 ▲ 3.36%
+ICICIBANK 1,398.00 ▲ 0.82%
+SBIN 961.85 ▼ 1.03%
+ITC 265.60 ▲ 0.23%
+LT 3,871.70 ▲ 0.90%
+AXISBANK 1,217.00 ▼ 0.65%
+BHARTIARTL 1,973.70 ▲ 0.08%
+KOTAKBANK 461.60 ▲ 0.57%
+HINDUNILVR 1,864.60 ▲ 0.34%
+MARUTI 11,397.00 ▼ 0.25%
+TATASTEEL 167.60 ▼ 1.10%
+NTPC 316.25 ▲ 1.85%
+ONGC 225.39 ▼ 0.18%
+POWERGRID 265.00 ▲ 1.92%
+SUNPHARMA 1,777.70 ▲ 0.95%
+HAWKES
+Source
+verified fitted archive
+Model
+original discrete intraday Hawkes
+Value
+0.1054
+Timestamp
+27 Apr 2020, 15:30
+Score eligible
+Yes
+Branching ratio
+0.0953
+Date
+27 Apr 2020
+Information as of
+27 Apr 2020, 15:30
+Mean time to stabilise
+0.1054
+Ts
+27 Apr 2020, 10:00
+RMT
+Source
+verified fitted archive
+Model
+original cross-sectional RMT
+Value
+0.2415
+Timestamp
+30 Apr 2020, 15:30
+Score eligible
+Yes
+Share above the noise band
+0.0223
+Leading mode share
+0.2415
+Rotation speed
+0.0000
+Spectral concentration
+0.5437
+Collapse velocity
+-0.0001
+HAMILTON
+Source
+causal research archive NOT_PRODUCTION
+Model
+original multivariate TVTP Hamilton
+Value
+Not available
+Timestamp
+30 Apr 2020, 15:30
+Score eligible
+No
+Log spectral distance
+2.00
+Xi1
+0.0000
+Xi2
+0.0000
+Xi3
+1.0000
+UNFILLED DESIGN PREVIEW
+FABRICATED PREVIEW
+Liquidity stress
+1.4200
+Xi tranquil
+0.21
+Xi stressed
+0.46
+Xi crisis
+0.33
+Lsd t
+1.420
+P(stay stressed)
+0.9860
+P(stay crisis)
+0.9945
+Half life stressed
+37.8 d
+Half life crisis
+36.8 d
+Separation
+3.07 σ
+
+Preview values are not used for scoring.
+
+NEWS CHANNEL NOT ATTACHED
+News channel not attached to this view — switch the news layer on to stream eligible events here.

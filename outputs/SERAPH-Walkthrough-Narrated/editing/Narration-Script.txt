@@ -1,0 +1,32 @@
+00:00:00,400  INTRO
+Seraph brings systemic market risk into one research interface.
+
+00:00:05,330  GLOBE
+The command centre maps source geography and coverage, with the archived market reading clearly identified.
+
+00:00:12,197  HISTORY
+Replay the composite score alongside the Nifty five hundred benchmark, with uncertainty and coverage visible.
+
+00:00:19,063  HAWKES
+Hawkes examines how events trigger further events. Inspect the archived parameters, timestamps and availability limits.
+
+00:00:27,297  SPECTRUM
+Random matrix theory compares the observed spectrum with a noise reference, highlighting shared market structure.
+
+00:00:34,163  EVOLUTION
+Spectral evolution tracks shared market variation over time. Rising coupling does not establish predictive skill.
+
+00:00:41,997  CORRELATION
+This grid shows the leading market mode across twenty-two stocks: one contribution, not the full correlation matrix.
+
+00:00:49,397  HAMILTON
+Hamilton's workspace shows absorption ratio and realised volatility. These are observed inputs; regime-history columns remain unpopulated.
+
+00:00:58,697  WARNING
+Compare the forecast's probability, threshold and horizon. Predictive skill remains unvalidated; no warning is not a guarantee.
+
+00:01:07,830  EVIDENCE
+Inspect the registered design and comparison scope. Unavailable evaluation results retain a reason, keeping limitations visible.
+
+00:01:16,463  OUTRO
+Hawkes, random matrix theory, and Hamilton. Three analytical lenses. Seraph: explore, measure, explain.

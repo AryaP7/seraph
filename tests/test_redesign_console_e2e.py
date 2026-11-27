@@ -506,7 +506,15 @@ def test_health_reports_a_failed_news_worker_rather_than_omitting_it():
     acquisition = news_data.acquisition_state(paths["news"])
     worker = acquisition.get("worker") or {}
     state = worker.get("state")
-    if state in (None, "running", "ok", "idle"):
+    # The alive set is read from the producer rather than restated. This list
+    # was ('running', 'ok', 'idle') and omitted `catching_up` and `degraded`,
+    # both of which `NewsStore.ALIVE_STATUSES` declares ALIVE — so a
+    # worker that happened to be catching up when the suite ran was treated
+    # as dead and this test demanded a "nothing is fetching" banner for a
+    # worker that was fetching. Only `stopped` and `failed` are terminal.
+    from seraph.news.acquisition import NewsStore
+
+    if state in (None, "ok", "idle", *NewsStore.ALIVE_STATUSES):
         pytest.skip(f"the acquisition worker is {state!r} here, not stopped")
 
     markup = V.health(data.health_state(), acquisition,
@@ -667,10 +675,14 @@ def test_the_static_banner_does_not_name_removed_panels():
     the first thing on screen described two surfaces that do not exist.
     """
     fork = _component("redesign/console_component")
-    banner = re.search(r'<div id="preview-banner">(.*?)</div>', fork)
-    assert banner, "the fork has no preview banner"
+    # The element now carries a class, so the pattern allows attributes.
+    # It is also empty in the markup: the status strip fills it on first
+    # render, which satisfies this test's point more completely than any
+    # wording could — there is no static text left to go stale.
+    banner = re.search(r'<div id="preview-banner"[^>]*>(.*?)</div>', fork)
+    assert banner, "the fork has no preview banner element"
     text = banner.group(1).upper()
-    for gone in ("COMMODITIES", "WEATHER"):
+    for gone in ("COMMODITIES", "WEATHER", "FABRICATED"):
         assert gone not in text, (
             f"the banner still names {gone}, which this fork removed")
 

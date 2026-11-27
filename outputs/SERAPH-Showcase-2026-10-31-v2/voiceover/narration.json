@@ -1,0 +1,16 @@
+{
+  "voice": "en-US-GuyNeural",
+  "rate": "+2%",
+  "pitch": "+0Hz",
+  "scenes": [
+    {"name":"intro","text":"Seraph. Market risk, made visible."},
+    {"name":"globe","text":"Start with the globe. Explore source locations and coverage, while keeping geographic context separate from measured market risk."},
+    {"name":"history","text":"Replay market history. Read the composite alongside benchmark returns, with its date, uncertainty, and partial model coverage in view."},
+    {"name":"attribution","text":"Three original pillars. Hawkes, R M T, and Hamilton, with unavailable inputs clearly marked."},
+    {"name":"spectrum","text":"Inside the research lab, compare the observed spectrum with its random matrix reference, and inspect the market's dominant shared mode."},
+    {"name":"evolution","text":"Follow that structure across eight hundred and eighty-two historical windows. See how shared market behaviour changes through time."},
+    {"name":"correlation","text":"Zoom into the leading mode and its largest contributors. This view shows one component of correlation, not the full matrix."},
+    {"name":"warning","text":"Read probability, threshold, and horizon together. This saved forecast is stale, and remains unvalidated."},
+    {"name":"outro","text":"Seraph. Measure, explain, explore. Make the evidence visible."}
+  ]
+}

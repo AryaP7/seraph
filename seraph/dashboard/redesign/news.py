@@ -27,8 +27,11 @@ import streamlit as st
 from . import components as C, tokens as T
 
 #: F2's own accents. Deliberately NOT PILLAR_COLOUR — see the module note.
-NEWS_PRIMARY = "#5BD6B0"
-NEWS_SECONDARY = "#D98FC0"
+#: Terracotta and warm grey: still unmistakably a different channel from the
+#: market pillars at a glance, but inside the same warm instrument palette
+#: rather than the mint-and-pink pair that read as a second product.
+NEWS_PRIMARY = "#A8705E"
+NEWS_SECONDARY = "#6E665C"
 
 SEVERITY_TONE = {"severe": "bad", "major": "bad", "moderate": "warn",
                  "minor": "", "none": ""}
@@ -44,7 +47,7 @@ def render(*, role: str, clock: str, state: dict) -> None:
     strict = clock == "historical_decision"
 
     C.html_block(
-        f'<div class="rd-topbar" style="border-color:#24433C">'
+        f'<div class="rd-topbar" style="border-color:#3A2A24">'
         f'<div><p class="rd-eyebrow" style="color:{NEWS_PRIMARY}">'
         f'SERAPH · F2 news intelligence</p>'
         f'<h1>News intelligence</h1>'
@@ -74,8 +77,8 @@ def render(*, role: str, clock: str, state: dict) -> None:
 def _clock_banner(state: dict, strict: bool) -> None:
     if strict:
         C.html_block(
-            f'<div class="rd-panel" style="border-color:#3A3366;'
-            f'background:#15122A"><p class="rd-panel-title" '
+            f'<div class="rd-panel" style="border-color:#3A2A24;'
+            f'background:#140E0B"><p class="rd-panel-title" '
             f'style="color:{T.ACCENT}">HISTORICAL REPLAY</p>'
             f'<p class="rd-reason">Only evidence received by '
             f'<span class="rd-num">{C.esc(state.get("as_of"))}</span> is '

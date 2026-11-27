@@ -1,0 +1,16 @@
+[aist#0:0/pcm_s16le @ 00000232a758d040] Guessed Channel Layout: mono
+Input #0, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Walkthrough-Narrated\qc\voice-unprocessed.wav':
+  Duration: 00:01:26.37, bitrate: 768 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s24le (native))
+Press [q] to stop, [?] for help
+[Parsed_pan_1 @ 00000232a75ba3c0] Pure channel mapping detected: 0 0
+Output #0, wav, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Walkthrough-Narrated\editing\Voiceover.wav':
+  Metadata:
+    ISFT            : Lavf62.12.102
+  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+    Metadata:
+      encoder         : Lavc62.28.101 pcm_s24le
+size=    5120KiB time=00:00:18.79 bitrate=2231.1kbits/s speed=36.1x elapsed=0:00:00.52    size=   10496KiB time=00:00:38.29 bitrate=2245.0kbits/s speed=  37x elapsed=0:00:01.03    size=   15616KiB time=00:00:56.29 bitrate=2272.2kbits/s speed=36.3x elapsed=0:00:01.54    size=   20736KiB time=00:01:13.89 bitrate=2298.6kbits/s speed=35.8x elapsed=0:00:02.06    [out#0/wav @ 00000232a753e900] video:0KiB audio:24291KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000410%
+size=   24291KiB time=00:01:26.40 bitrate=2303.1kbits/s speed=36.1x elapsed=0:00:02.39    

@@ -45,14 +45,14 @@ TICKETS = [
                "dashboard/console_backend.py",
          evidence="tests/test_t01_publication_gating.py; "
                   "docs/evidence/T01-PUBLICATION-2026-10-16.json",
-         blocker="real-feed provenance needs broker credentials"),
+         blocker="DONE 2026-10-26: exercised against the real feed. A live decision carries source_kind=broker_websocket and the gate withheld it truthfully (`may_publish_as_current=False`, age 0.1min at 10:05, then 295.1min at 15:05 labelled stale)"),
     dict(id="T02", finding="R03 bar finality and volume accounting",
          implemented="yes", integrated="yes", real_input="no", recovery="yes",
          science="n/a",
          files="seraph/live/bars.py",
          evidence="tests/test_t02_bar_finality.py; "
                   "docs/evidence/T02-BARS-2026-10-16.json",
-         blocker="real tick stream needs broker credentials"),
+         blocker="DONE 2026-10-26: 152 bars closed from the real Kite websocket in the live store, so finality and volume accounting have now run on a genuine tick stream"),
     dict(id="T03", finding="R05 role buttons do not open role workspaces",
          implemented="yes", integrated="yes", real_input="n/a", recovery="n/a",
          science="n/a",
@@ -109,14 +109,18 @@ TICKETS = [
                   "T06-EQUIVALENCE-1530-2026-10-17.json — 5,361 archive "
                   "sessions under BOTH decision policies, 0 disagreements on "
                   "reconciled state or composite",
-         blocker="NO LIVE PRODUCER IS CONNECTED. The loop invokes the engine "
-                 "on every bar close, but NullProducers emits a structural "
-                 "absence for all three pillars, so a live tick yields no "
-                 "CSRS. Live Hawkes needs T07's warm-started count window; "
-                 "RMT/Hamilton are daily store products. Snapshot/restore "
-                 "exists in memory; durability is T07"),
+         blocker="A LIVE PRODUCER IS NOW CONNECTED (2026-10-26). The loop ran "
+                 "on real bar closes and committed "
+                 "`live_shadow:live:2026-10-26T10:10:00+05:30` with CSRS "
+                 "0.0900 and mask [False, True, False]. What remains is narrower "
+                 "than the old text: no pillar is ESTIMATED from the tick "
+                 "stream itself. RMT arrives as a daily vintage, Hamilton is "
+                 "structurally absent, and native Hawkes is withheld under the "
+                 "owner-accepted NO-GO of 2026-10-26 (96.7%% trend reference, "
+                 "uncalibrated weights). So the live composite is RMT-only by "
+                 "design, not for want of a feed"),
     dict(id="T07", finding="R04 no recoverable scoring state",
-         implemented="yes", integrated="yes", real_input="no", recovery="yes",
+         implemented="yes", integrated="yes", real_input="yes", recovery="yes",
          science="n/a",
          files="seraph/live/store.py (new), live/migrations/001_runtime.sql "
                "(new), live/lifecycle.py (new), live/loop.py (last_closed), "
@@ -129,11 +133,14 @@ TICKETS = [
                   "tests/test_t07_runtime_recovery.py (10) — the real loop, "
                   "service and store across a restart; "
                   "docs/evidence/T07-DURABILITY-2026-10-17.json",
-         blocker="no live feed, so the durable path has never run against a "
-                 "real tick stream. Delivery is at-least-once with a receiver "
-                 "idempotency key and no transport is attached yet (T15)"),
+         blocker="DONE 2026-10-26: the durable path has now run against a real "
+                 "tick stream. `head()` reports stream=live, version=2, "
+                 "checkpoint ck:2f3bb29da4fd749b9282da76, with 152 closed bars "
+                 "and 4 inference checkpoints. Remaining: delivery is still "
+                 "at-least-once with a receiver idempotency key and no transport "
+                 "is attached (T15)"),
     dict(id="T08", finding="R12 UI shows historical runs only",
-         implemented="yes", integrated="yes", real_input="partial",
+         implemented="yes", integrated="yes", real_input="yes",
          recovery="n/a", science="n/a",
          files="seraph/dashboard/current_reader.py (new), prototype_app.py "
                "(LIVE RUNTIME panel, live/replay/demo selector), "
@@ -143,10 +150,13 @@ TICKETS = [
                   "verified in the real browser: a withheld decision shows "
                   "with its id, its own timestamp and the refusal reason; "
                   "demo mode consults no decision at all",
-         blocker="no live feed, so no REAL live decision has ever been "
-                 "committed; the browser check used a synthetic decision in "
-                 "a scratch store. The two-second fragment poll is not wired "
-                 "— revision() and RefreshGate exist and are tested"),
+         blocker="DONE 2026-10-26: two REAL live decisions were committed "
+                 "from a genuine Kite websocket (10:05 and 10:10 IST), so the "
+                 "panel no longer depends on a synthetic decision. The console "
+                 "shows CSRS 0.0900 with its FR29 interval and a `withheld` "
+                 "chip carrying the gate's own reasons. Remaining: the "
+                 "two-second fragment poll is still not wired — revision() "
+                 "and RefreshGate exist and are tested"),
     dict(id="T09", finding="R07 narrow news acquisition",
          implemented="yes", integrated="yes", real_input="yes",
          recovery="partial", science="n/a",

@@ -36,7 +36,7 @@ def render(*, role: str) -> None:
         '<p class="rd-eyebrow">SERAPH · redesigned console</p>'
         '<h1>Evaluation</h1>'
         '<p class="rd-panel-sub" style="margin-top:4px">'
-        'FR35 ablation — what this instrument has been shown to do</p>'
+        'Ablation — what this instrument has been shown to do</p>'
         f'</div><div class="rd-topbar-right">{C.chip("role", role)}</div></div>')
 
     if not surface.get("permitted"):
@@ -201,7 +201,7 @@ def _absences(report: dict) -> None:
             f'<p class="rd-panel-note"><span class="rd-num">{total}</span> '
             f'declared fold(s) produced no AUC. Each is retained in the '
             f'artefact with its reason rather than dropped, which is what '
-            f'makes the ablation falsifiable (FR35/FR36).</p>')
+            f'lets the ablation be checked.</p>')
         if report.get("unpublishable"):
             C.html_block(
                 f'<p class="rd-panel-note">'

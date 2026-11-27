@@ -173,6 +173,10 @@ def tradingview_watchlist_symbols(url: str, *, fetch=None) -> dict:
 
 
 #: Honest status of this integration, surfaced rather than buried.
+#:
+#: Split deliberately into what the URL handling does and what the symbol
+#: extraction does, because on 2026-10-26 those reached *different* levels of
+#: evidence and reporting one number for both would overstate the weaker half.
 VERIFICATION = dict(
     portfolio_url=dict(
         supported=False,
@@ -180,25 +184,169 @@ VERIFICATION = dict(
                  "and no holdings export. Verified against TradingView's own "
                  "support documentation on 2026-10-26.")),
     watchlist_url=dict(
+        supported=True, verified=True,
+        finding=("VERIFIED against live shared watchlists on 2026-10-26. "
+                 "https://www.tradingview.com/watchlists/349293337/ (and two "
+                 "siblings) load unauthenticated, are fetchable by a plain "
+                 "urllib GET with no browser and no API key, and the URL "
+                 "pattern is accepted in all three real forms (www., the "
+                 "`in.` locale, and bare host, with or without a trailing "
+                 "slash) while non-watchlist URLs are refused. Symbols live "
+                 "in the RAW HTML, not in the rendered DOM: the live page "
+                 "yielded 113 exchange-prefixed symbols from source and 0 "
+                 "from visible text, so reading the response body is the "
+                 "correct approach and a visible-text scraper would silently "
+                 "return nothing.")),
+    nse_symbol_extraction=dict(
         supported=True, verified=False,
-        finding=("Shared watchlists exist at tradingview.com/watchlists/<id>/ "
-                 "and the parser is implemented, but it has NOT been verified "
-                 "against a live page: no legitimately accessible real shared "
-                 "watchlist link was available to test with. Treat as "
-                 "unverified until one is supplied.")),
+        finding=("NOT verified against live NSE data. The extraction regex "
+                 "matches `NSE:`/`BSE:` prefixes; the only NSE watchlists "
+                 "found (shared November 2023, in.tradingview.com/watchlists/"
+                 "123274672 and siblings) now return 404 in both a browser "
+                 "and a direct fetch — TradingView revokes a shared link when "
+                 "the owner turns sharing off. The *structure* is confirmed "
+                 "on genuine data: the same `EXCHANGE:SYMBOL` pattern pulled "
+                 "99 distinct symbols out of a live page on US exchanges. "
+                 "Only the exchange token is untested. Supply a live shared "
+                 "NSE watchlist link to close this.")),
+    quantities=dict(
+        supported=False,
+        finding=("A watchlist carries symbols and no quantities, confirmed on "
+                 "the live pages above. It can become a SERAPH watchlist; it "
+                 "cannot become a portfolio without quantities the user "
+                 "supplies.")),
 )
 
 
-def holdings_csv_from_zerodha(*, tokens_path=None) -> dict:
-    """NOT IMPLEMENTED — the Kite client here is market data, not holdings.
+#: Seconds, and bytes. A third-party page we do not control gets a deadline
+#: and a ceiling rather than whatever it decides to send.
+FETCH_TIMEOUT_S = 30.0
+FETCH_MAX_BYTES = 8_000_000
 
-    `ingestion/kite_client.py` authenticates for instrument and bar data. The
-    holdings endpoint is a different scope on the user's own account, and
-    pulling someone's real positions is an action they must authorise
-    explicitly rather than something a dashboard does because it can.
+
+def http_fetch(url: str, *, timeout: float = FETCH_TIMEOUT_S) -> str:
+    """Read a public page, for a caller that has decided to make that read.
+
+    Kept separate from `tradingview_watchlist_symbols`, which still refuses to
+    fetch on its own. The split is the point: the parser is pure and testable
+    with no network, and the decision to reach a third party is taken by
+    whoever calls this — in practice a user pressing Import.
+
+    Read-only: a GET, no cookies, no credentials, nothing sent but the URL.
     """
-    raise ImportUnsupported(
-        "Zerodha holdings import is not implemented. The Kite client in this "
-        "repository authenticates for market data; reading a user's holdings "
-        "is a different scope on their own account and needs their explicit "
-        "authorisation, not a dashboard deciding to")
+    import urllib.request
+
+    if not str(url or "").lower().startswith("https://"):
+        raise ImportUnsupported(
+            "only https URLs are fetched; refusing to read this one")
+
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "SERAPH/1.0 (research; portfolio import)"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            raw = response.read(FETCH_MAX_BYTES + 1)
+    except Exception as exc:                                 # noqa: BLE001
+        raise ImportUnsupported(
+            f"could not read {url} ({type(exc).__name__}: {exc}). A shared "
+            f"TradingView list returns 404 once its owner turns sharing off") \
+            from exc
+
+    if len(raw) > FETCH_MAX_BYTES:
+        raise ImportUnsupported(
+            f"that page is larger than {FETCH_MAX_BYTES} bytes; not read")
+    return raw.decode("utf-8", errors="replace")
+
+
+def holdings_csv_from_zerodha(*, client=None, confirm: bool = False) -> dict:
+    """Read-only holdings from Kite Connect, via the repo's own client.
+
+    **This reads the user's real financial positions.** It therefore refuses
+    unless `confirm=True` is passed explicitly: a dashboard that pulled
+    somebody's book because a page happened to render would be doing
+    something the user did not ask for. The caller must have asked them.
+
+    Read-only by construction: the only endpoint touched is
+    `GET /portfolio/holdings`. Nothing here places, modifies or cancels an
+    order, and the client exposes no method that could.
+
+    `client` is injected for testing; by default the repo's authenticated
+    `KiteClient` is used, with the cached access token that
+    `scripts/kite_login.py` writes.
+
+    Returns `{csv, rows, skipped, note}` — the same shape as the PDF path,
+    so both end at `parse_holdings` and neither gets its own idea of what a
+    valid holding is.
+    """
+    if not confirm:
+        raise ImportUnsupported(
+            "reading your Zerodha holdings needs explicit confirmation: this "
+            "fetches your real positions from your broker account. Call with "
+            "confirm=True once the user has asked for it")
+
+    if client is None:
+        try:
+            from seraph.ingestion.kite_client import KiteClient
+        except ImportError as exc:                       # pragma: no cover
+            raise ImportUnsupported(
+                f"the Kite client is unavailable: {exc}") from exc
+        try:
+            client = KiteClient()
+        except Exception as exc:                         # noqa: BLE001
+            raise ImportUnsupported(
+                f"could not authenticate to Kite ({type(exc).__name__}: "
+                f"{exc}). `python scripts/kite_login.py` mints a token; they "
+                f"expire daily at about 06:00 IST") from exc
+
+    try:
+        payload = client._get("/portfolio/holdings")
+    except Exception as exc:                             # noqa: BLE001
+        raise ImportUnsupported(
+            f"Kite refused the holdings request ({type(exc).__name__}: "
+            f"{exc})") from exc
+
+    data = payload.get("data") if isinstance(payload, dict) else payload
+    if not isinstance(data, list):
+        raise ImportUnsupported(
+            f"unexpected holdings response shape: {type(data).__name__}. "
+            f"Nothing is imported from a response we cannot read")
+
+    rows, skipped = [], []
+    for index, item in enumerate(data):
+        if not isinstance(item, dict):
+            skipped.append(dict(index=index, reason="row is not an object"))
+            continue
+        symbol = str(item.get("tradingsymbol") or "").strip().upper()
+        quantity = item.get("quantity")
+        price = item.get("last_price")
+        if not symbol:
+            skipped.append(dict(index=index, reason="row carries no tradingsymbol"))
+            continue
+        if quantity in (None, "") or price in (None, ""):
+            # Reported, not defaulted: a holding with no quantity or no price
+            # must not reach the analysis valued at zero.
+            skipped.append(dict(
+                index=index, symbol=symbol,
+                reason=("row carries no quantity or no last_price; it is not "
+                        "imported rather than valued at zero")))
+            continue
+        try:
+            value = float(quantity) * float(price)
+        except (TypeError, ValueError):
+            skipped.append(dict(index=index, symbol=symbol,
+                                reason="quantity or last_price is not numeric"))
+            continue
+        rows.append(dict(symbol=symbol, quantity=quantity, value=round(value, 2),
+                         sector="", cost_basis=item.get("average_price") or ""))
+
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=list(COLUMNS))
+    writer.writeheader()
+    for row in rows:
+        writer.writerow({k: row.get(k, "") for k in COLUMNS})
+
+    return dict(
+        csv=buffer.getvalue(), rows=len(rows), skipped=skipped,
+        note=("read-only import from GET /portfolio/holdings. Values are "
+              "quantity x last_price as Kite reported them at fetch time, "
+              "not a SERAPH valuation; Kite carries no sector, so holdings "
+              "arrive unclassified"))

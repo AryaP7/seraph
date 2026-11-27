@@ -1,0 +1,16 @@
+Input #0, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Refined-2026-11-18\assets\mixed-master.wav':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Duration: 00:01:28.30, bitrate: 2304 kb/s
+  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s24le (native) -> pcm_s24le (native))
+Press [q] to stop, [?] for help
+Output #0, wav, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Refined-2026-11-18\assets\final-mix.wav':
+  Metadata:
+    ISFT            : Lavf63.1.102
+  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s24le
+[out#0/wav @ 0000025e911e3200] video:0KiB audio:24834KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000401%
+size=   24834KiB time=00:01:28.30 bitrate=2304.0kbits/s speed= 565x elapsed=0:00:00.15    

@@ -30,6 +30,8 @@ distribution), but it must be stated wherever a standardised value is reported.
 """
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
 from seraph.fusion import ECDF_WINDOW_YEARS, ecdf_transform
@@ -150,3 +152,98 @@ def window_from(
     year = int(as_of[:4]) - years
     lower = f"{year:04d}{as_of[4:]}"
     return [v for ts, v in series if lower <= ts <= as_of]
+
+# --------------------------------------------------------------- DEC-1 (research)
+
+
+def indicator_bandwidth(indicator: "np.typing.ArrayLike") -> int:
+    """Bartlett bandwidth from the data: first non-positive indicator acf lag.
+
+    The n-based Newey-West rule of thumb is inadequate here. At n = 473 it
+    gives L = 5 while the indicator's autocorrelation stays positive to lag 47,
+    which understates the long-run variance by roughly 2.3x. The initial
+    positive sequence is the standard remedy and needs no tuning constant.
+    """
+    x = np.asarray(indicator, dtype=float).ravel()
+    n = x.size
+    if n < 4:
+        return 1
+    centred = x - x.mean()
+    denominator = float(np.dot(centred, centred))
+    if denominator <= 0:
+        return 1
+    for lag in range(1, n):
+        rho = float(np.dot(centred[:n - lag], centred[lag:]) / denominator)
+        if rho <= 0:
+            return max(1, lag)
+    return max(1, n // 4)
+
+
+def rank_sampling_variance(
+    value: float,
+    *,
+    window: "np.typing.ArrayLike",
+    bandwidth: int | None = None,
+) -> dict:
+    """Dependence-aware sampling variance of the ECDF rank. **Not wired in.**
+
+    DEC-1 research implementation, approved for research only: nothing in the
+    pipeline calls this, and `standardise` is unchanged.
+
+    The rank `F_hat(x) = (1/n) sum_s 1{X_s <= x}` is an average of a serially
+    dependent 0/1 sequence, so its variance is the sequence's LONG-RUN
+    variance over n, not `p(1-p)/n`:
+
+        Var(F_hat) = sigma2_LR / n
+        sigma2_LR  = gamma_0 + 2 sum_{k=1..L} (1 - k/(L+1)) gamma_k
+
+    a Bartlett/Newey-West estimate on the indicator, with `L` taken from the
+    data by `indicator_bandwidth`. Everything is computed from the trailing
+    window already held, so it is causal and adds no I/O.
+
+    Returns the variance together with what a reader needs to judge it: the
+    bandwidth used, the effective sample size, and the ratio to the independence
+    assumption. Reduces exactly to `p(1-p)/n` when the indicator is serially
+    uncorrelated, which is the sense in which it generalises rather than
+    replaces the usual formula.
+    """
+    arr = np.asarray(window, dtype=float).ravel()
+    arr = arr[np.isfinite(arr)]
+    n = int(arr.size)
+    if n == 0:
+        return dict(variance=None, n=0, bandwidth=0, p=None,
+                    n_effective=None, iid_variance=None, inflation=None,
+                    note="empty window: no reference distribution exists")
+
+    indicator = (arr <= float(value)).astype(float)
+    p = float(indicator.mean())
+    iid = max(p * (1.0 - p), 0.0) / n
+
+    if n < 4 or p in (0.0, 1.0):
+        # A degenerate indicator carries no autocovariance to estimate. The
+        # independence form is returned, flagged, rather than a fabricated one.
+        return dict(variance=iid, n=n, bandwidth=1, p=p,
+                    n_effective=(float(n) if 0.0 < p < 1.0 else None),
+                    iid_variance=iid, inflation=1.0,
+                    note=("rank is at a boundary of the window, so the "
+                          "indicator is constant and its dependence cannot be "
+                          "estimated; the independence form is returned"))
+
+    lag_max = int(bandwidth) if bandwidth else indicator_bandwidth(indicator)
+    lag_max = max(1, min(lag_max, n - 1))
+    centred = indicator - p
+    long_run = float(np.dot(centred, centred) / n)
+    for lag in range(1, lag_max + 1):
+        weight = 1.0 - lag / (lag_max + 1.0)
+        long_run += 2.0 * weight * float(
+            np.dot(centred[:-lag], centred[lag:]) / n)
+    long_run = max(long_run, 1e-12)
+
+    variance = long_run / n
+    n_eff = (p * (1.0 - p) / variance) if variance > 0 else None
+    return dict(variance=variance, n=n, bandwidth=lag_max, p=p,
+                n_effective=n_eff, iid_variance=iid,
+                inflation=(math.sqrt(variance / iid) if iid > 0 else None),
+                note=("Bartlett long-run variance of the indicator sequence; "
+                      "consistent but not unbiased, and itself estimated from "
+                      "about n_effective independent pieces of information"))

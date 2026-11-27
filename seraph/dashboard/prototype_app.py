@@ -1392,8 +1392,18 @@ def main():
     news_path=paths['news']
     news_store=NewsStore(news_path) if news_path.exists() else None
     news_master=load_master_data()[0] if news_store is not None else None
-    news_mode = st.radio('News clock', ['current_news', 'historical_decision'], horizontal=True,
-        help='Current news updates every 30 seconds with its own clock. Historical news uses only evidence received by the selected market decision.')
+    # `historical_decision` is listed first, so it is the default. Two
+    # measured reasons. `current_news` is deliberately NOT cached --
+    # `news_branch` skips its cache because the mode saves a snapshot --
+    # so every render re-extracted events from ~4,600 documents: 12.8s a
+    # render and a 29-32s role switch, against 0.5s here. It also wrote
+    # one `news_snapshots` row per page view, 4,449 of them, which makes
+    # a deliberate snapshot indistinguishable from an incidental one.
+    # And against a replay point it is the inconsistent pairing: the
+    # banner reads HISTORICAL REPLAY while the news clock is wall-clock.
+    # `current_news` is unchanged and one click away.
+    news_mode = st.radio('News clock', ['historical_decision', 'current_news'], horizontal=True,
+        help='Historical news uses only evidence received by the selected market decision. Current news updates every 30 seconds with its own clock; it is not cached and saves a snapshot each render.')
     news_offset = st.number_input('News page (40 events per page)', min_value=1, value=1, step=1)
     from seraph.dashboard.institution_ui import panel as institution_panel
     institution_decomposition = institution_panel(role, flags=measured['flags'])

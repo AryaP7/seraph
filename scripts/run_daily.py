@@ -18,10 +18,14 @@ seconds: FR17 needs two endpoint windows and FR19 bootstraps each with 1,000
 replications on a 1000x500 matrix.
 
 **Hawkes (FR10-FR15): archived or absent, never computed here.** Its fresh
-estimate needs 5-minute intraday bars. `intraday_bars` is empty, and filling
-it needs a Kite Connect subscription and a daily interactive login
-(`scripts/backfill_intraday.py` is written and checkpointed, and waits on
-that). So `--hawkes archived` reads the persisted research output in
+estimate needs 5-minute intraday bars, which this job does not read. That it
+emits no Hawkes value is therefore a fact about this job and NOT about whether
+a Hawkes score can exist -- the native intraday producer runs separately on a
+five-session cadence and registers its fits in the same store, so the absence
+KIND is decided by `latest_native_fit`, not asserted (A02 / DR-01 section 4).
+(When this was written `intraday_bars` was empty and the Kite backfill was
+still pending; it now holds the recovered corpus, which is why the kind had to
+become data-dependent.) So `--hawkes archived` reads the persisted output in
 `research_data/original_hawkes.parquet` -- a real measurement of an earlier
 run, stamped with ITS OWN as-of and marked `origin='archived'` -- and
 `--hawkes absent` declares a structural absence instead.
@@ -237,6 +241,25 @@ def archived_hawkes(day: str) -> dict | None:
                             measured_at=_stamp(observed)))
 
 
+def latest_native_fit(store, cutoff: str) -> "str | None":
+    """The newest COMPUTED Hawkes fit whose `input_end` is at or before `cutoff`.
+
+    Whether a Hawkes score CAN exist for a period is a property of the STORE,
+    not of this job. This job never estimates Hawkes (see the module
+    docstring), so its own silence says nothing about existence -- the native
+    intraday producer runs in a separate process on a five-session cadence and
+    registers its fits here.
+    """
+    newest = None
+    for row in store.vintage_history("hawkes", limit=100000):
+        if row.get("origin") != "computed" or row.get("value") is None:
+            continue
+        stamp = row["input_end"]
+        if stamp <= cutoff and (newest is None or stamp > newest):
+            newest = stamp
+    return newest
+
+
 def persist_absence(store, pillar, input_end, *, absence, reason, detail):
     """Register the declaration itself, without inventing a fitted model.
 
@@ -311,15 +334,39 @@ def persist(store: LiveStore, day: str, pillars: dict, *,
                 bundle_id="original hawkes (research snapshot)",
                 detail=archived["detail"]))
             return written
-    written.append(persist_absence(store, 'hawkes', _stamp(close),
+    # A02 / DR-01 section 4: the absence KIND is decided from the store, never
+    # asserted. `structural` means a Hawkes score cannot exist for this period
+    # (AGENTS.md section 5). If the native producer has already registered a
+    # fit at or before this session, a score demonstrably CAN exist -- this job
+    # simply does not refresh it -- so the absence is `transient` and D4's
+    # age inflation handles it, which is the mechanism SPEC objective O6 needs.
+    # Declaring `structural` here dropped the pillar out of the D2 mask on
+    # nearly every session, which is exactly the defect A02 named.
+    #
+    # On a store with no native fit this reproduces the previous behaviour
+    # byte for byte, so the archived-era replays do not move.
+    close_stamp = _stamp(close)
+    prior_fit = latest_native_fit(store, close_stamp)
+    written.append(persist_absence(store, 'hawkes', close_stamp,
         # `absence_reason` must be one of PillarObservation's three
         # permitted reasons; it flows into UnavailableEmission.reason, which
         # is a closed Literal. The specific cause goes in `detail` below.
-        absence="structural", reason="no_data_coverage",
-        detail=dict(reason=(
-            "No fresh Hawkes estimate is supplied by this daily job. "
-            "It requires a registered native-intraday producer with sufficient "
-            "history; archived observations are not current estimates."))))
+        absence=("transient" if prior_fit else "structural"),
+        reason=("insufficient_history" if prior_fit else "no_data_coverage"),
+        detail=dict(
+            reason=(
+                "No fresh Hawkes estimate is supplied by this daily job. "
+                "It requires a registered native-intraday producer with "
+                "sufficient history; archived observations are not current "
+                "estimates."),
+            latest_native_fit=prior_fit,
+            absence_kind_basis=(
+                "transient: the native producer has a registered fit at or "
+                "before this session, so a score exists and is merely not "
+                "refreshed here"
+                if prior_fit else
+                "structural: no native fit exists at or before this session, "
+                "so no Hawkes score can exist for this period"))))
     return written
 
 

@@ -389,6 +389,7 @@ def fit(
     k_regimes: int = K_REGIMES,
     restarts: int = 4,
     seed: int = 0,
+    polish: int = 3,
 ):
     """Estimate the filter and return (results, order, warnings).
 
@@ -451,6 +452,7 @@ def fit(
 
     res, best_ll, tried, ok_n = None, -np.inf, 0, 0
     best_unconverged = -np.inf
+    best_unconverged_params = None
     for sp in starts:
         try:
             with warnings.catch_warnings():
@@ -468,11 +470,47 @@ def fit(
         # A non-converged fit can report a HIGHER llf than a converged one and
         # is not a valid optimum — selecting on likelihood alone would pick it.
         if not _converged(cand):
-            best_unconverged = max(best_unconverged, float(cand.llf))
+            if float(cand.llf) > best_unconverged:
+                best_unconverged = float(cand.llf)
+                best_unconverged_params = np.asarray(cand.params, dtype=float)
             continue
         ok_n += 1
         if float(cand.llf) > best_ll:
             best_ll, res = float(cand.llf), cand
+
+    # A BFGS stop without convergence still HOLDS the best point it reached.
+    # When that point sits far above every converged one, the convergence TEST
+    # failed on a flat surface; that is not evidence the point is wrong. Re-run
+    # the same maximisation FROM it -- which resets the inverse-Hessian
+    # approximation -- and take it only if it now converges. Converged-only
+    # selection is unchanged, and so is every threshold.
+    #
+    # This is the documented block-10/block-11 failure of the causal
+    # walk-forward: 1,178 llf discarded silently, after which the returned fit
+    # sat below its own nested intercept-only restriction (LR = -2,322.90),
+    # which is impossible at a true maximum.
+    for _ in range(max(0, int(polish))):
+        if not (np.isfinite(best_unconverged)
+                and best_unconverged > best_ll + 1.0
+                and best_unconverged_params is not None):
+            break
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                cand = model.fit(start_params=best_unconverged_params,
+                                 maxiter=maxiter, disp=False, cov_type="none")
+        except (np.linalg.LinAlgError, ValueError, RuntimeError):
+            break
+        tried += 1
+        if _converged(cand):
+            ok_n += 1
+            if float(cand.llf) > best_ll:
+                best_ll, res = float(cand.llf), cand
+            break
+        if float(cand.llf) <= best_unconverged:
+            break                     # no longer climbing; stop rather than spin
+        best_unconverged = float(cand.llf)
+        best_unconverged_params = np.asarray(cand.params, dtype=float)
     if res is None:                              # nothing converged; fall back
         with warnings.catch_warnings():          # so the caller still gets a
             warnings.simplefilter("ignore")      # result rather than a crash

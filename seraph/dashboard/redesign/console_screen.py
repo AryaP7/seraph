@@ -144,7 +144,7 @@ def render(*, role: str, archive_path, news_path, run_id: str | None,
         '<div class="rd-card rd-card--flat" style="margin-bottom:12px">'
         '<p class="rd-reason">The panel below is the <b>existing</b> console '
         'renderer, embedded rather than rebuilt: the regulator action journal '
-        '(FR49), the shock and policy simulators, ad-hoc portfolio coverage '
+        ', the shock and policy simulators, ad-hoc portfolio coverage '
         'and the news role actions exist only here, and reimplementing them '
         'would create a second copy of workflows the regression suite already '
         'covers. It keeps its own visual language inside the frame because it '

@@ -1,0 +1,164 @@
+SERAPH
+CURRENT
+RISK MAP
+HISTORICAL
+CONSOLE
+SIGNAL FEED
+PILLARS
+EXPOSURE
+FORECASTS
+EARLY WARNING
+WORKSPACE
+EVALUATION
+HEALTH
+TOOLS
+METHOD
+HISTORICAL + TAGGED PREVIEWS
+REGULATOR
+INSTITUTIONAL
+RETAIL
+ LOCAL CLOCK — 07:52:08 IST
+18 symbols · stored closes
+VIEW BACKTEST
+DEMO
+WORKSPACES
+GLOBAL RISK COMMAND CENTRE
+QUANTITATIVE RESEARCH LAB
+INTELLIGENCE FEED
+additive · the fourteen-view console above is unchanged · Esc returns
+WARNING
+Historical replay · Data through 30 Apr 2020 · 6.5 years ago · Feeds disconnected
+SYSTEM DETAILS
+NSE CLOSE · 30 OCT 2026
+RELIANCE 1,164.90 ▼ 0.21%
+HDFCBANK 692.80 ▲ 1.39%
+TCS 2,502.60 ▲ 0.99%
+INFY 1,185.00 ▲ 3.36%
+ICICIBANK 1,398.00 ▲ 0.82%
+SBIN 961.85 ▼ 1.03%
+ITC 265.60 ▲ 0.23%
+LT 3,871.70 ▲ 0.90%
+AXISBANK 1,217.00 ▼ 0.65%
+BHARTIARTL 1,973.70 ▲ 0.08%
+KOTAKBANK 461.60 ▲ 0.57%
+HINDUNILVR 1,864.60 ▲ 0.34%
+MARUTI 11,397.00 ▼ 0.25%
+TATASTEEL 167.60 ▼ 1.10%
+NTPC 316.25 ▲ 1.85%
+ONGC 225.39 ▼ 0.18%
+POWERGRID 265.00 ▲ 1.92%
+SUNPHARMA 1,777.70 ▲ 0.95%
+WARNING
+
+WARNING STATE
+
+a policy decision, not a measurement
+
+NO WARNING
+
+the forecast 0.0727 is below the calibrated threshold 0.1252
+
+THE FORECAST
+
+one probability, one model, point-in-time
+
+PREDICTED PROBABILITY
+
+7.27%
+
+of the loss event
+
+WARNING THRESHOLD
+
+12.52%
+
+calibrated
+
+HORIZON
+
+15
+
+sessions
+
+decision date
+2026-10-30
+model
+combined (EWMA volatility + one feature per pillar family)
+
+UNVALIDATED
+
+No advance-warning skill, calibration or economic effect size has been demonstrated. AMENDMENT-03 measured Pillar 1 at approximately no skill at every intraday horizon and reclassified it as a contagion diagnostic, and the research replay records empirical_acceptance as unvalidated. These are honest limitations of a working instrument, not grounds for treating its output as a validated forecast.
+
+MEASURED — THE THREE PILLARS AT THIS CLOSE
+
+observations and arithmetic, not a forecast
+
+PILLAR	INDICATOR	VALUE
+volatility baseline	ewma_volatility	0.0118
+hawkes	hawkes_daily_intensity	0.0496
+rmt	rmt_fast_leading_share	0.8395
+rmt	rmt_fast_minus_slow	-0.0233
+hamilton	hamilton_daily_next_volatility	0.0145
+
+feature values at the decision date, computed from data available at that close; parameters estimated through t-1
+
+REALISED HISTORY
+
+retrospective replay, not foresight
+
+BRIER
+
+0.0633
+
+lower is better
+
+AUC
+
+0.638
+
+0.5 is chance
+
+BASE RATE
+
+6.83%
+
+of matured labels
+
+FALSE EPISODES/YR
+
+1.01
+
+against budget
+
+retrospective replay over the available history. It shows what the instrument would have produced, which is implementation behaviour rather than demonstrated foresight
+
+CALIBRATION — DID DAYS IT CALLED P TURN OUT P?
+
+the uncertainty this model supports; it yields no interval
+
+PREDICTED RANGE	SESSIONS	MEAN PREDICTED	REALISED RATE
+2%–5%	46	0.0475	0.0000
+5%–10%	2882	0.0754	0.0517
+10%–20%	1292	0.1299	0.0820
+20%–50%	274	0.2890	0.1861
+50%–100%	3	0.5141	0.3333
+
+ALARM EPISODES
+
+contiguous runs of sessions in alarm
+
+START	END
+2020-02-28	2020-03-03
+2020-03-06	2020-05-21
+2020-08-31	2020-09-02
+2020-09-21	2020-09-23
+2020-12-21	2020-12-22
+2020-12-23	2020-12-30
+2021-04-12	2021-04-15
+2022-02-24	2022-03-04
+2024-03-14	2024-03-15
+2024-06-04	2024-06-12
+2026-04-01	2026-04-06
+2026-04-08	2026-04-13
+NEWS CHANNEL NOT ATTACHED
+News channel not attached to this view — switch the news layer on to stream eligible events here.

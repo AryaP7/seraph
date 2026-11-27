@@ -94,8 +94,13 @@ def broker_probe() -> dict:
 
 
 def run_pass(args, evidence: Path) -> dict:
+    # P0: `--once` returns on the FIRST closed batch, which advances the
+    # stream by one five-minute slot per invocation. A scheduled pass has to
+    # catch up to the latest available bar, in order and bounded, and its exit
+    # status has to distinguish a live reading from a backlog.
     command = [str(PYTHON), "-I", str(ROOT / "scripts" / "run_live.py"),
-               "--once", "--once-timeout", str(args.once_timeout),
+               "--catch-up", "--max-batches", str(args.max_batches),
+               "--once-timeout", str(args.once_timeout),
                "--store", str(args.store)]
     if args.hawkes_config:
         command += ["--hawkes-config", str(args.hawkes_config)]
@@ -153,6 +158,12 @@ def post_state(store: Path) -> dict:
                       else payload["csrs"].get("csrs")),
                 publication_reasons=publication.get("reasons")
                 or publication.get("why_not") or publication.get("reason"),
+                # P0: how old the bar this decision scored actually was. The
+                # engine records it; without carrying it here the wrapper
+                # cannot tell a live reading from a backlog, and it called a
+                # 295-minute-stale decision "live_decision_committed".
+                recency=payload.get("recency") or {},
+                bar_end=payload.get("bar_end"),
             )
     finally:
         con.close()
@@ -165,6 +176,38 @@ def warmup() -> dict:
     return warmup_progress(LiveStore(ROOT / "prototype_runs" / "live.sqlite"))
 
 
+def classify_outcome(decision) -> "tuple[str, int, dict]":
+    """Name what a pass actually achieved, from the decision's own recency.
+
+    P0. A committed decision is not automatically a LIVE one. The engine
+    records how old the bar it scored was; this reads that rather than
+    asserting currency because a row exists. On 2026-10-26 the 15:05 pass
+    committed a decision the engine had marked `stale`, age 295.1 minutes, and
+    the wrapper reported `live_decision_committed` with exit 0.
+
+    Returns `(outcome, exit_code, fields)`.
+    """
+    recency = dict((decision or {}).get("recency") or {})
+    fields = dict(data_recency=recency,
+                  lag_minutes=recency.get("age_minutes"),
+                  newest_observation=recency.get("newest_observation"),
+                  is_current_data=bool(recency.get("state") == "live"))
+    if decision is None:
+        return "no_live_decision_committed", 4, fields
+    # A decision that exists but carries no recency is NOT evidence of
+    # currency. Unknown fails toward "not current", never toward "live".
+    if fields["is_current_data"]:
+        return "live_decision_committed", 0, fields
+    age = recency.get("age_minutes")
+    fields["outcome_note"] = (
+        f"a decision was committed, but the bar it scored is "
+        f"{recency.get('state')!r}"
+        + (f" and {age:.1f} minutes old" if isinstance(age, (int, float)) else "")
+        + ". The system is working through a backlog and this is NOT a current "
+          "market reading.")
+    return "stale_decision_committed", 5, fields
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--store", type=Path,
@@ -173,6 +216,9 @@ def main() -> int:
                         default=ROOT / "prototype_runs/live.native-hawkes.json")
     parser.add_argument("--calendar", type=Path)
     parser.add_argument("--once-timeout", type=int, default=1200)
+    parser.add_argument("--max-batches", type=int, default=400,
+                        dest="max_batches",
+                        help="bound on batches the inner catch-up processes")
     parser.add_argument("--evidence-dir", type=Path,
                         default=ROOT / "prototype_runs/live-passes")
     parser.add_argument("--allow-closed", action="store_true",
@@ -219,14 +265,20 @@ def main() -> int:
     report["post"] = post_state(args.store)
 
     decision = report["post"].get("live_decision")
-    report["outcome"] = ("live_decision_committed" if decision
-                         else "no_live_decision_committed")
+    # P0: a committed decision is not automatically a LIVE one. The engine
+    # already records how old the bar it scored was; read that rather than
+    # asserting currency because a row exists. The 15:05 pass on 2026-10-26
+    # committed a decision the engine itself marked `stale`, age 295.1 min,
+    # and this wrapper called it `live_decision_committed`.
+    outcome, code, fields = classify_outcome(decision)
+    report.update(fields)
+    report["outcome"] = outcome
     report["finished_at"] = stamp()
     write_json(evidence / "pass.json", report)
     write_json(args.evidence_dir / "latest.json", report)
     print(json.dumps({k: v for k, v in report.items() if k != "pass"},
                      indent=2, default=str))
-    return 0 if decision else 4
+    return code
 
 
 if __name__ == "__main__":

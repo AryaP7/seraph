@@ -140,7 +140,7 @@ def composite_dial(*, value=None, ci_lower=None, ci_upper=None,
         if _is_number(ci_lower) and _is_number(ci_upper):
             legend.append(_legend_item(
                 colour,
-                f"FR29 95% interval {_fmt(ci_lower, 3)} – {_fmt(ci_upper, 3)}",
+                f"95% interval {_fmt(ci_lower, 3)} – {_fmt(ci_upper, 3)}",
                 opacity=".42"))
     legend.append(_legend_item(T.UNAVAILABLE_TRACK, "unfilled scale (0–1)",
                                track=True))
@@ -266,13 +266,26 @@ def contribution_tracks(rows, *, unit: str, width: int = 520) -> str:
             f'align-items:start">'
             f'<div>{"".join(out)}</div><div>{"".join(labels)}</div></div>'
             f'{notes}'
-            f'<p class="rd-panel-note">Axis is symmetric about zero and scaled to '
-            f'the largest absolute contribution ({_fmt(scale, 4) if scale else "n/a"}). '
-            f'These are signed contributions in {html.escape(unit)} — they are '
-            f'<b>not</b> shares of a total and do not sum to 100%. A dashed '
-            f'track is a pillar the D2 mask excluded: its contribution is 0 '
-            f'because it was not consulted, which is a different statement '
-            f'from a measured contribution of 0.</p>')
+            # One plain sentence first, then the detail behind a control.
+            # The previous caption put four technical qualifications in
+            # front of the reader before they could look at the chart, and
+            # named an internal decision (`D2`) they cannot act on.
+            f'<p class="rd-panel-note">How to read this: each bar is how '
+            f'much that model input moved the final score. A dashed, empty '
+            f'track is an input that was <b>not used</b> for this '
+            f'observation.</p>'
+            f'<details class="rd-method"><summary>About this chart</summary>'
+            f'<p>Bars are <b>signed contributions</b> in '
+            f'{html.escape(unit)}. They are not shares of a total and do '
+            f'not sum to 100%; the weights chart beside this one is the '
+            f'normalised allocation. The axis is symmetric about zero and '
+            f'scaled to the largest absolute contribution '
+            f'({_fmt(scale, 4) if scale else "n/a"}).</p>'
+            f'<p>A contribution of 0 on a dashed track means the input was '
+            f'never consulted. That is a different statement from a '
+            f'measured contribution that happened to be 0, and the chart '
+            f'keeps them visually distinct for that reason.</p>'
+            f'</details>')
 
 
 # --------------------------------------------------------------------------

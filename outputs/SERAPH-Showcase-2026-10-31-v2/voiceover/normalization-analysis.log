@@ -1,0 +1,35 @@
+Input #0, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v2\voiceover\mixed-master.wav':
+  Metadata:
+    comment         : Actual application captures with editorial close-ups. Historical and unvalidated research labelled.
+    title           : SERAPH | Visual Showcase v2
+    encoder         : Lavf63.1.102
+  Duration: 00:01:13.10, bitrate: 2304 kb/s
+  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s24le (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    comment         : Actual application captures with editorial close-ups. Historical and unvalidated research labelled.
+    title           : SERAPH | Visual Showcase v2
+    encoder         : Lavf63.1.102
+  Stream #0:0: Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s16le
+size=N/A time=00:00:23.90 bitrate=N/A speed=47.2x elapsed=0:00:00.50    
+size=N/A time=00:00:51.00 bitrate=N/A speed=50.6x elapsed=0:00:01.00    
+[Parsed_loudnorm_0 @ 0000019f067b83c0] 
+{
+	"input_i" : "-19.08",
+	"input_tp" : "-5.16",
+	"input_lra" : "3.00",
+	"input_thresh" : "-29.22",
+	"output_i" : "-16.03",
+	"output_tp" : "-1.88",
+	"output_lra" : "3.00",
+	"output_thresh" : "-26.14",
+	"normalization_type" : "dynamic",
+	"target_offset" : "0.03"
+}
+[out#0/null @ 0000019f048f2480] video:0KiB audio:54825KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:01:13.10 bitrate=N/A speed=  52x elapsed=0:00:01.40    

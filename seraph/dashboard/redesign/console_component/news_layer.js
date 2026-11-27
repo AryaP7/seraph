@@ -193,7 +193,7 @@
   function banner(p) {
     if (p.status === 'absent') {
       return 'NEWS CHANNEL NOT CONNECTED · illustrative map only ' +
-             '(FABRICATED PREVIEW)';
+             '(illustrative locations \u2014 no measured status)';
     }
     var bits = [];
     bits.push(p.markers.length + ' evidenced node' +
@@ -204,7 +204,7 @@
     if (p.hiddenEdges) bits.push(p.hiddenEdges + ' hidden');
     var text = bits.join(' · ');
     if (p.previewVisible) {
-      text += ' · shown together with the FABRICATED illustrative layer';
+      text += ' · shown beside the illustrative location layer';
     }
     return text;
   }

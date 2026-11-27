@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,937
+Hawkes examines self-excitation: how events can trigger further events.
+
+2
+00:00:04,887 --> 00:00:09,112
+The archived fit includes its timestamp and availability limits.
+

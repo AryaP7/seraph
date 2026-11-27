@@ -1,0 +1,49 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v2\SERAPH-Showcase-v2.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : SERAPH | Visual Showcase v2
+    encoder         : Lavf63.1.102
+    comment         : Actual application captures with editorial close-ups. Historical and unvalidated research labelled.
+  Duration: 00:01:13.10, start: 0.000000, bitrate: 594 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 325 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 259 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Input #1, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v2\voiceover\mixed-master.wav':
+  Metadata:
+    comment         : Actual application captures with editorial close-ups. Historical and unvalidated research labelled.
+    title           : SERAPH | Visual Showcase v2
+    encoder         : Lavf63.1.102
+  Duration: 00:01:13.10, bitrate: 2304 kb/s
+  Stream #1:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (copy)
+  Stream #1:0 -> #0:1 (pcm_s24le (native) -> aac (native))
+Press [q] to stop, [?] for help
+Output #0, mp4, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v2\SERAPH-Showcase-v2-Narrated.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : SERAPH | Narrated Showcase
+    comment         : AI-generated narration; actual SERAPH UI captures; historical and unvalidated outputs labelled.
+    encoder         : Lavf63.1.102
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, q=2-31, 325 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 256 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 aac
+frame=  768 fps=0.0 q=-1.0 size=    2560KiB time=00:00:25.53 bitrate= 821.4kbits/s speed=50.2x elapsed=0:00:00.50    
+frame= 1507 fps=1490 q=-1.0 size=    3840KiB time=00:00:50.16 bitrate= 627.1kbits/s speed=49.6x elapsed=0:00:01.01    
+frame= 2169 fps=1432 q=-1.0 size=    5120KiB time=00:01:12.23 bitrate= 580.7kbits/s speed=47.7x elapsed=0:00:01.51    
+[mp4 @ 000002c7946c1240] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 000002c794624380] video:2901KiB audio:2313KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.538630%
+frame= 2193 fps=1422 q=-1.0 Lsize=    5294KiB time=00:01:13.10 bitrate= 593.3kbits/s speed=47.4x elapsed=0:00:01.54    
+[aac @ 000002c794696f80] Qavg: 1566.642

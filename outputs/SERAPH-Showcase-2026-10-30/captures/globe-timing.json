@@ -1,0 +1,730 @@
+[
+  {
+    "file": "globe-sequence/frame-00000.png",
+    "ms": 0
+  },
+  {
+    "file": "globe-sequence/frame-00001.png",
+    "ms": 111
+  },
+  {
+    "file": "globe-sequence/frame-00002.png",
+    "ms": 177
+  },
+  {
+    "file": "globe-sequence/frame-00003.png",
+    "ms": 232
+  },
+  {
+    "file": "globe-sequence/frame-00004.png",
+    "ms": 299
+  },
+  {
+    "file": "globe-sequence/frame-00005.png",
+    "ms": 354
+  },
+  {
+    "file": "globe-sequence/frame-00006.png",
+    "ms": 422
+  },
+  {
+    "file": "globe-sequence/frame-00007.png",
+    "ms": 478
+  },
+  {
+    "file": "globe-sequence/frame-00008.png",
+    "ms": 545
+  },
+  {
+    "file": "globe-sequence/frame-00009.png",
+    "ms": 600
+  },
+  {
+    "file": "globe-sequence/frame-00010.png",
+    "ms": 663
+  },
+  {
+    "file": "globe-sequence/frame-00011.png",
+    "ms": 725
+  },
+  {
+    "file": "globe-sequence/frame-00012.png",
+    "ms": 790
+  },
+  {
+    "file": "globe-sequence/frame-00013.png",
+    "ms": 855
+  },
+  {
+    "file": "globe-sequence/frame-00014.png",
+    "ms": 903
+  },
+  {
+    "file": "globe-sequence/frame-00015.png",
+    "ms": 965
+  },
+  {
+    "file": "globe-sequence/frame-00016.png",
+    "ms": 1024
+  },
+  {
+    "file": "globe-sequence/frame-00017.png",
+    "ms": 1100
+  },
+  {
+    "file": "globe-sequence/frame-00018.png",
+    "ms": 1166
+  },
+  {
+    "file": "globe-sequence/frame-00019.png",
+    "ms": 1231
+  },
+  {
+    "file": "globe-sequence/frame-00020.png",
+    "ms": 1292
+  },
+  {
+    "file": "globe-sequence/frame-00021.png",
+    "ms": 1353
+  },
+  {
+    "file": "globe-sequence/frame-00022.png",
+    "ms": 1416
+  },
+  {
+    "file": "globe-sequence/frame-00023.png",
+    "ms": 1463
+  },
+  {
+    "file": "globe-sequence/frame-00024.png",
+    "ms": 1521
+  },
+  {
+    "file": "globe-sequence/frame-00025.png",
+    "ms": 1582
+  },
+  {
+    "file": "globe-sequence/frame-00026.png",
+    "ms": 1662
+  },
+  {
+    "file": "globe-sequence/frame-00027.png",
+    "ms": 1722
+  },
+  {
+    "file": "globe-sequence/frame-00028.png",
+    "ms": 1785
+  },
+  {
+    "file": "globe-sequence/frame-00029.png",
+    "ms": 1843
+  },
+  {
+    "file": "globe-sequence/frame-00030.png",
+    "ms": 1886
+  },
+  {
+    "file": "globe-sequence/frame-00031.png",
+    "ms": 1949
+  },
+  {
+    "file": "globe-sequence/frame-00032.png",
+    "ms": 2009
+  },
+  {
+    "file": "globe-sequence/frame-00033.png",
+    "ms": 2049
+  },
+  {
+    "file": "globe-sequence/frame-00034.png",
+    "ms": 2097
+  },
+  {
+    "file": "globe-sequence/frame-00035.png",
+    "ms": 2166
+  },
+  {
+    "file": "globe-sequence/frame-00036.png",
+    "ms": 2225
+  },
+  {
+    "file": "globe-sequence/frame-00037.png",
+    "ms": 2288
+  },
+  {
+    "file": "globe-sequence/frame-00038.png",
+    "ms": 2351
+  },
+  {
+    "file": "globe-sequence/frame-00039.png",
+    "ms": 2396
+  },
+  {
+    "file": "globe-sequence/frame-00040.png",
+    "ms": 2458
+  },
+  {
+    "file": "globe-sequence/frame-00041.png",
+    "ms": 2508
+  },
+  {
+    "file": "globe-sequence/frame-00042.png",
+    "ms": 2572
+  },
+  {
+    "file": "globe-sequence/frame-00043.png",
+    "ms": 2624
+  },
+  {
+    "file": "globe-sequence/frame-00044.png",
+    "ms": 2682
+  },
+  {
+    "file": "globe-sequence/frame-00045.png",
+    "ms": 2727
+  },
+  {
+    "file": "globe-sequence/frame-00046.png",
+    "ms": 2799
+  },
+  {
+    "file": "globe-sequence/frame-00047.png",
+    "ms": 2866
+  },
+  {
+    "file": "globe-sequence/frame-00048.png",
+    "ms": 2924
+  },
+  {
+    "file": "globe-sequence/frame-00049.png",
+    "ms": 2977
+  },
+  {
+    "file": "globe-sequence/frame-00050.png",
+    "ms": 3022
+  },
+  {
+    "file": "globe-sequence/frame-00051.png",
+    "ms": 3068
+  },
+  {
+    "file": "globe-sequence/frame-00052.png",
+    "ms": 3117
+  },
+  {
+    "file": "globe-sequence/frame-00053.png",
+    "ms": 3179
+  },
+  {
+    "file": "globe-sequence/frame-00054.png",
+    "ms": 3240
+  },
+  {
+    "file": "globe-sequence/frame-00055.png",
+    "ms": 3283
+  },
+  {
+    "file": "globe-sequence/frame-00056.png",
+    "ms": 3335
+  },
+  {
+    "file": "globe-sequence/frame-00057.png",
+    "ms": 3378
+  },
+  {
+    "file": "globe-sequence/frame-00058.png",
+    "ms": 3443
+  },
+  {
+    "file": "globe-sequence/frame-00059.png",
+    "ms": 3491
+  },
+  {
+    "file": "globe-sequence/frame-00060.png",
+    "ms": 3551
+  },
+  {
+    "file": "globe-sequence/frame-00061.png",
+    "ms": 3596
+  },
+  {
+    "file": "globe-sequence/frame-00062.png",
+    "ms": 3643
+  },
+  {
+    "file": "globe-sequence/frame-00063.png",
+    "ms": 3688
+  },
+  {
+    "file": "globe-sequence/frame-00064.png",
+    "ms": 3750
+  },
+  {
+    "file": "globe-sequence/frame-00065.png",
+    "ms": 3797
+  },
+  {
+    "file": "globe-sequence/frame-00066.png",
+    "ms": 3842
+  },
+  {
+    "file": "globe-sequence/frame-00067.png",
+    "ms": 3889
+  },
+  {
+    "file": "globe-sequence/frame-00068.png",
+    "ms": 3954
+  },
+  {
+    "file": "globe-sequence/frame-00069.png",
+    "ms": 4013
+  },
+  {
+    "file": "globe-sequence/frame-00070.png",
+    "ms": 4061
+  },
+  {
+    "file": "globe-sequence/frame-00071.png",
+    "ms": 4107
+  },
+  {
+    "file": "globe-sequence/frame-00072.png",
+    "ms": 4155
+  },
+  {
+    "file": "globe-sequence/frame-00073.png",
+    "ms": 4200
+  },
+  {
+    "file": "globe-sequence/frame-00074.png",
+    "ms": 4264
+  },
+  {
+    "file": "globe-sequence/frame-00075.png",
+    "ms": 4331
+  },
+  {
+    "file": "globe-sequence/frame-00076.png",
+    "ms": 4390
+  },
+  {
+    "file": "globe-sequence/frame-00077.png",
+    "ms": 4438
+  },
+  {
+    "file": "globe-sequence/frame-00078.png",
+    "ms": 4490
+  },
+  {
+    "file": "globe-sequence/frame-00079.png",
+    "ms": 4537
+  },
+  {
+    "file": "globe-sequence/frame-00080.png",
+    "ms": 4578
+  },
+  {
+    "file": "globe-sequence/frame-00081.png",
+    "ms": 4626
+  },
+  {
+    "file": "globe-sequence/frame-00082.png",
+    "ms": 4690
+  },
+  {
+    "file": "globe-sequence/frame-00083.png",
+    "ms": 4754
+  },
+  {
+    "file": "globe-sequence/frame-00084.png",
+    "ms": 4817
+  },
+  {
+    "file": "globe-sequence/frame-00085.png",
+    "ms": 4859
+  },
+  {
+    "file": "globe-sequence/frame-00086.png",
+    "ms": 4908
+  },
+  {
+    "file": "globe-sequence/frame-00087.png",
+    "ms": 4956
+  },
+  {
+    "file": "globe-sequence/frame-00088.png",
+    "ms": 5006
+  },
+  {
+    "file": "globe-sequence/frame-00089.png",
+    "ms": 5061
+  },
+  {
+    "file": "globe-sequence/frame-00090.png",
+    "ms": 5113
+  },
+  {
+    "file": "globe-sequence/frame-00091.png",
+    "ms": 5154
+  },
+  {
+    "file": "globe-sequence/frame-00092.png",
+    "ms": 5204
+  },
+  {
+    "file": "globe-sequence/frame-00093.png",
+    "ms": 5250
+  },
+  {
+    "file": "globe-sequence/frame-00094.png",
+    "ms": 5312
+  },
+  {
+    "file": "globe-sequence/frame-00095.png",
+    "ms": 5385
+  },
+  {
+    "file": "globe-sequence/frame-00096.png",
+    "ms": 5439
+  },
+  {
+    "file": "globe-sequence/frame-00097.png",
+    "ms": 5485
+  },
+  {
+    "file": "globe-sequence/frame-00098.png",
+    "ms": 5534
+  },
+  {
+    "file": "globe-sequence/frame-00099.png",
+    "ms": 5575
+  },
+  {
+    "file": "globe-sequence/frame-00100.png",
+    "ms": 5625
+  },
+  {
+    "file": "globe-sequence/frame-00101.png",
+    "ms": 5690
+  },
+  {
+    "file": "globe-sequence/frame-00102.png",
+    "ms": 5753
+  },
+  {
+    "file": "globe-sequence/frame-00103.png",
+    "ms": 5797
+  },
+  {
+    "file": "globe-sequence/frame-00104.png",
+    "ms": 5844
+  },
+  {
+    "file": "globe-sequence/frame-00105.png",
+    "ms": 5891
+  },
+  {
+    "file": "globe-sequence/frame-00106.png",
+    "ms": 5937
+  },
+  {
+    "file": "globe-sequence/frame-00107.png",
+    "ms": 6000
+  },
+  {
+    "file": "globe-sequence/frame-00108.png",
+    "ms": 6056
+  },
+  {
+    "file": "globe-sequence/frame-00109.png",
+    "ms": 6102
+  },
+  {
+    "file": "globe-sequence/frame-00110.png",
+    "ms": 6153
+  },
+  {
+    "file": "globe-sequence/frame-00111.png",
+    "ms": 6217
+  },
+  {
+    "file": "globe-sequence/frame-00112.png",
+    "ms": 6271
+  },
+  {
+    "file": "globe-sequence/frame-00113.png",
+    "ms": 6324
+  },
+  {
+    "file": "globe-sequence/frame-00114.png",
+    "ms": 6367
+  },
+  {
+    "file": "globe-sequence/frame-00115.png",
+    "ms": 6417
+  },
+  {
+    "file": "globe-sequence/frame-00116.png",
+    "ms": 6478
+  },
+  {
+    "file": "globe-sequence/frame-00117.png",
+    "ms": 6546
+  },
+  {
+    "file": "globe-sequence/frame-00118.png",
+    "ms": 6609
+  },
+  {
+    "file": "globe-sequence/frame-00119.png",
+    "ms": 6669
+  },
+  {
+    "file": "globe-sequence/frame-00120.png",
+    "ms": 6713
+  },
+  {
+    "file": "globe-sequence/frame-00121.png",
+    "ms": 6761
+  },
+  {
+    "file": "globe-sequence/frame-00122.png",
+    "ms": 6825
+  },
+  {
+    "file": "globe-sequence/frame-00123.png",
+    "ms": 6875
+  },
+  {
+    "file": "globe-sequence/frame-00124.png",
+    "ms": 6937
+  },
+  {
+    "file": "globe-sequence/frame-00125.png",
+    "ms": 6988
+  },
+  {
+    "file": "globe-sequence/frame-00126.png",
+    "ms": 7043
+  },
+  {
+    "file": "globe-sequence/frame-00127.png",
+    "ms": 7091
+  },
+  {
+    "file": "globe-sequence/frame-00128.png",
+    "ms": 7138
+  },
+  {
+    "file": "globe-sequence/frame-00129.png",
+    "ms": 7198
+  },
+  {
+    "file": "globe-sequence/frame-00130.png",
+    "ms": 7250
+  },
+  {
+    "file": "globe-sequence/frame-00131.png",
+    "ms": 7312
+  },
+  {
+    "file": "globe-sequence/frame-00132.png",
+    "ms": 7354
+  },
+  {
+    "file": "globe-sequence/frame-00133.png",
+    "ms": 7400
+  },
+  {
+    "file": "globe-sequence/frame-00134.png",
+    "ms": 7455
+  },
+  {
+    "file": "globe-sequence/frame-00135.png",
+    "ms": 7514
+  },
+  {
+    "file": "globe-sequence/frame-00136.png",
+    "ms": 7565
+  },
+  {
+    "file": "globe-sequence/frame-00137.png",
+    "ms": 7621
+  },
+  {
+    "file": "globe-sequence/frame-00138.png",
+    "ms": 7667
+  },
+  {
+    "file": "globe-sequence/frame-00139.png",
+    "ms": 7720
+  },
+  {
+    "file": "globe-sequence/frame-00140.png",
+    "ms": 7765
+  },
+  {
+    "file": "globe-sequence/frame-00141.png",
+    "ms": 7829
+  },
+  {
+    "file": "globe-sequence/frame-00142.png",
+    "ms": 7887
+  },
+  {
+    "file": "globe-sequence/frame-00143.png",
+    "ms": 7967
+  },
+  {
+    "file": "globe-sequence/frame-00144.png",
+    "ms": 8014
+  },
+  {
+    "file": "globe-sequence/frame-00145.png",
+    "ms": 8059
+  },
+  {
+    "file": "globe-sequence/frame-00146.png",
+    "ms": 8120
+  },
+  {
+    "file": "globe-sequence/frame-00147.png",
+    "ms": 8186
+  },
+  {
+    "file": "globe-sequence/frame-00148.png",
+    "ms": 8247
+  },
+  {
+    "file": "globe-sequence/frame-00149.png",
+    "ms": 8299
+  },
+  {
+    "file": "globe-sequence/frame-00150.png",
+    "ms": 8360
+  },
+  {
+    "file": "globe-sequence/frame-00151.png",
+    "ms": 8404
+  },
+  {
+    "file": "globe-sequence/frame-00152.png",
+    "ms": 8471
+  },
+  {
+    "file": "globe-sequence/frame-00153.png",
+    "ms": 8525
+  },
+  {
+    "file": "globe-sequence/frame-00154.png",
+    "ms": 8570
+  },
+  {
+    "file": "globe-sequence/frame-00155.png",
+    "ms": 8615
+  },
+  {
+    "file": "globe-sequence/frame-00156.png",
+    "ms": 8665
+  },
+  {
+    "file": "globe-sequence/frame-00157.png",
+    "ms": 8727
+  },
+  {
+    "file": "globe-sequence/frame-00158.png",
+    "ms": 8781
+  },
+  {
+    "file": "globe-sequence/frame-00159.png",
+    "ms": 8829
+  },
+  {
+    "file": "globe-sequence/frame-00160.png",
+    "ms": 8891
+  },
+  {
+    "file": "globe-sequence/frame-00161.png",
+    "ms": 8944
+  },
+  {
+    "file": "globe-sequence/frame-00162.png",
+    "ms": 8994
+  },
+  {
+    "file": "globe-sequence/frame-00163.png",
+    "ms": 9039
+  },
+  {
+    "file": "globe-sequence/frame-00164.png",
+    "ms": 9089
+  },
+  {
+    "file": "globe-sequence/frame-00165.png",
+    "ms": 9153
+  },
+  {
+    "file": "globe-sequence/frame-00166.png",
+    "ms": 9218
+  },
+  {
+    "file": "globe-sequence/frame-00167.png",
+    "ms": 9277
+  },
+  {
+    "file": "globe-sequence/frame-00168.png",
+    "ms": 9334
+  },
+  {
+    "file": "globe-sequence/frame-00169.png",
+    "ms": 9384
+  },
+  {
+    "file": "globe-sequence/frame-00170.png",
+    "ms": 9445
+  },
+  {
+    "file": "globe-sequence/frame-00171.png",
+    "ms": 9496
+  },
+  {
+    "file": "globe-sequence/frame-00172.png",
+    "ms": 9540
+  },
+  {
+    "file": "globe-sequence/frame-00173.png",
+    "ms": 9587
+  },
+  {
+    "file": "globe-sequence/frame-00174.png",
+    "ms": 9633
+  },
+  {
+    "file": "globe-sequence/frame-00175.png",
+    "ms": 9679
+  },
+  {
+    "file": "globe-sequence/frame-00176.png",
+    "ms": 9742
+  },
+  {
+    "file": "globe-sequence/frame-00177.png",
+    "ms": 9778
+  },
+  {
+    "file": "globe-sequence/frame-00178.png",
+    "ms": 9842
+  },
+  {
+    "file": "globe-sequence/frame-00179.png",
+    "ms": 9901
+  },
+  {
+    "file": "globe-sequence/frame-00180.png",
+    "ms": 9949
+  },
+  {
+    "file": "globe-sequence/frame-00181.png",
+    "ms": 9993
+  }
+]

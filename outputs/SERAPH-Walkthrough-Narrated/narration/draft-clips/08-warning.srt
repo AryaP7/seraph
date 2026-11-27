@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:05,312
+The forecast presents its probability, warning threshold and horizon together.
+
+2
+00:00:05,262 --> 00:00:10,400
+Predictive skill remains unvalidated, and no warning is no guarantee.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:05,112
+Hamilton's workspace displays absorption ratio and realised volatility.
+
+2
+00:00:05,062 --> 00:00:10,262
+These are observed inputs; the regime-history columns here remain unpopulated.
+

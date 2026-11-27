@@ -523,6 +523,9 @@ WORKFLOW_ROLES = {
     'ws_snapshots': ('retail', 'institutional', 'regulator'),
     'ws_watchlist_save': ('retail', 'institutional', 'regulator'),
     'ws_watchlists': ('retail', 'institutional', 'regulator'),
+    # external imports — any role may import their own book
+    'ws_tradingview': ('retail', 'institutional', 'regulator'),
+    'ws_zerodha': ('retail', 'institutional', 'regulator'),
     # scenarios — an institutional/regulator tool, as ScenarioStore enforces
     'sc_list': ('institutional', 'regulator'),
     'sc_save': ('institutional', 'regulator'),
@@ -567,6 +570,55 @@ def _workflow(point, role, event, *, store=None):
     def ok(kind, value, **extra):
         return dict(kind=kind, value=value, identity=identity, **extra)
 
+    def holdings_body(event) -> str:
+        """The uploaded file as holdings CSV, whatever carried it.
+
+        A PDF arrives as a `data:application/pdf;base64,…` URL because a PDF
+        is bytes and `readAsText` would mangle it. It is decoded and run
+        through the statement reader here, in ONE place, so that preview and
+        commit convert identically — `commit_import` re-parses the original
+        and compares hashes, and two different conversions would fail that
+        check for a file that never changed.
+        """
+        body = event.get('body')
+        if not isinstance(body, str) or not body.strip():
+            raise ValueError('Paste or upload CSV/JSON/PDF holdings first')
+        if len(body) > 4_000_000:
+            raise ValueError('That upload is larger than this release supports')
+        if not body.startswith('data:application/pdf;base64,'):
+            return body
+        import base64
+        from seraph.decision_support.portfolio_import import (
+            ImportUnsupported, holdings_csv_from_pdf)
+        try:
+            raw = base64.b64decode(body.split(',', 1)[1], validate=True)
+        except Exception as exc:                             # noqa: BLE001
+            raise ValueError(f'that PDF could not be decoded: {exc}') from exc
+        try:
+            read = holdings_csv_from_pdf(raw)
+        except ImportUnsupported as exc:
+            # The PDF library's own wording reaches here ("PdfStreamError:
+            # Stream has ended unexpectedly"), which tells a user nothing
+            # about what to do. Keep it — it is the real cause — but say
+            # what it means for their import.
+            raise ValueError(
+                f'that file could not be read as a PDF ({exc}). Nothing was '
+                f'imported') from exc
+        except Exception as exc:                             # noqa: BLE001
+            # A damaged or non-PDF file raises out of the PDF library, and
+            # those exceptions are not in the set the console catches — an
+            # unreadable upload would take the whole page down rather than
+            # report itself. Named, not swallowed.
+            raise ValueError(
+                f'that file could not be read as a PDF '
+                f'({type(exc).__name__}: {exc}). Nothing was imported') from exc
+        if not read.get('rows'):
+            raise ValueError(
+                'no holding lines were recognised in that PDF. The reader '
+                'accepts lines of SYMBOL followed by numbers; a scanned '
+                'statement has no text layer and cannot be read at all')
+        return read['csv']
+
     # ---------------------------------------------------- T05 portfolios
     if op == 'ws_portfolios':
         return ok('ws_portfolios', workspace.portfolios(principal))
@@ -576,19 +628,15 @@ def _workflow(point, role, event, *, store=None):
             raise ValueError('A portfolio needs a name of 1-120 characters')
         return ok('ws_create', workspace.create_portfolio(principal, name=name))
     if op == 'ws_preview':
-        body = event.get('body')
-        if not isinstance(body, str) or not body.strip():
-            raise ValueError('Paste or upload CSV/JSON holdings first')
-        if len(body) > 4_000_000:
-            raise ValueError('That upload is larger than this release supports')
+        body = holdings_body(event)
         preview = workspace.preview_import(
             principal, _require(event, 'portfolio_id'), body,
             source_name=str(event.get('source_name') or 'pasted.csv'))
         return ok('ws_preview', preview.describe())
     if op == 'ws_commit':
-        body = event.get('body')
-        if not isinstance(body, str) or not body.strip():
-            raise ValueError('Nothing to commit; preview an import first')
+        # Converted by the SAME helper the preview used, so the hash the
+        # commit checks is a hash of the same converted CSV.
+        body = holdings_body(event)
         portfolio_id = _require(event, 'portfolio_id')
         # Re-parsed server side from the ORIGINAL bytes, never from the
         # preview the browser echoes back: a mutated preview must not be
@@ -620,6 +668,42 @@ def _workflow(point, role, event, *, store=None):
                                            [str(i).upper()[:32] for i in items]))
     if op == 'ws_watchlists':
         return ok('ws_watchlists', workspace.watchlists(principal))
+
+    # ------------------------------------------------- external imports
+    if op == 'ws_tradingview':
+        # Reads a PUBLIC page the user named. Returns symbols for a
+        # WATCHLIST and never holdings: a TradingView watchlist carries no
+        # quantities, so calling it a portfolio would mean inventing them.
+        from seraph.decision_support.portfolio_import import (
+            ImportUnsupported, VERIFICATION, http_fetch,
+            tradingview_watchlist_symbols)
+        url = str(event.get('url') or '').strip()
+        if not url:
+            raise ValueError('Paste a shared TradingView watchlist URL')
+        try:
+            found = tradingview_watchlist_symbols(url, fetch=http_fetch)
+        except ImportUnsupported as exc:
+            raise ValueError(str(exc)) from exc
+        return ok('ws_tradingview', dict(
+            found, verification=VERIFICATION['nse_symbol_extraction']))
+
+    if op == 'ws_zerodha':
+        # Reads the user's REAL broker positions. Two independent gates: the
+        # event must carry confirm=True (the tick box), and the import itself
+        # refuses without it. Nothing is written to a portfolio here — this
+        # returns CSV for the ordinary preview/commit path, so a broker
+        # import gets the same row-level scrutiny as an uploaded file.
+        from seraph.decision_support.portfolio_import import (
+            ImportUnsupported, holdings_csv_from_zerodha)
+        if event.get('confirm') is not True:
+            raise ValueError(
+                'Reading your Zerodha holdings needs explicit confirmation: '
+                'it fetches your real positions from your broker account. '
+                'Tick the box and press Import again')
+        try:
+            return ok('ws_zerodha', holdings_csv_from_zerodha(confirm=True))
+        except ImportUnsupported as exc:
+            raise ValueError(str(exc)) from exc
 
     # ----------------------------------------------------- T08 scenarios
     if op == 'sc_list':

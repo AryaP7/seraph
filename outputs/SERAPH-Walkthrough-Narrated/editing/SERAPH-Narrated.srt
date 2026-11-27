@@ -1,0 +1,76 @@
+1
+00:00:00,494 --> 00:00:04,569
+Seraph brings systemic market risk into one research interface.
+
+2
+00:00:05,424 --> 00:00:11,039
+The command centre maps source geography and coverage, with the archived
+market reading clearly identified.
+
+3
+00:00:12,291 --> 00:00:18,154
+Replay the composite score alongside the Nifty five hundred benchmark,
+with uncertainty and coverage visible.
+
+4
+00:00:19,158 --> 00:00:22,190
+Hawkes examines how events trigger further events.
+
+5
+00:00:22,200 --> 00:00:26,538
+Inspect the archived parameters, timestamps and availability limits.
+
+6
+00:00:27,391 --> 00:00:33,322
+Random matrix theory compares the observed spectrum with a noise
+reference, highlighting shared market structure.
+
+7
+00:00:34,258 --> 00:00:38,098
+Spectral evolution tracks shared market variation over time.
+
+8
+00:00:38,108 --> 00:00:41,230
+Rising coupling does not establish predictive skill.
+
+9
+00:00:42,091 --> 00:00:48,633
+This grid shows the leading market mode across twenty-two stocks: one
+contribution, not the full correlation matrix.
+
+10
+00:00:49,491 --> 00:00:53,659
+Hamilton's workspace shows absorption ratio and realised volatility.
+
+11
+00:00:53,669 --> 00:00:57,935
+These are observed inputs; regime-history columns remain unpopulated.
+
+12
+00:00:58,791 --> 00:01:02,675
+Compare the forecast's probability, threshold and horizon.
+
+13
+00:01:02,685 --> 00:01:07,055
+Predictive skill remains unvalidated; no warning is not a guarantee.
+
+14
+00:01:07,924 --> 00:01:11,055
+Inspect the registered design and comparison scope.
+
+15
+00:01:11,065 --> 00:01:15,712
+Unavailable evaluation results retain a reason, keeping limitations
+visible.
+
+16
+00:01:16,558 --> 00:01:19,939
+Hawkes, random matrix theory, and Hamilton.
+
+17
+00:01:19,949 --> 00:01:22,090
+Three analytical lenses.
+
+18
+00:01:22,100 --> 00:01:25,501
+Seraph: explore, measure, explain.

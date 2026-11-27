@@ -1,0 +1,15 @@
+[aist#0:0/pcm_s16le @ 000001703c295e40] Guessed Channel Layout: mono
+Input #0, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v2\voiceover\segments\04-spectrum-trimmed.wav':
+  Duration: 00:00:06.81, bitrate: 768 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, wav, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v2\voiceover\segments\04-spectrum-mix.wav':
+  Metadata:
+    ISFT            : Lavf63.1.102
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s16le
+[out#0/wav @ 000001703c241d00] video:0KiB audio:638KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.011937%
+size=     638KiB time=00:00:06.90 bitrate= 757.7kbits/s speed=87.4x elapsed=0:00:00.07    

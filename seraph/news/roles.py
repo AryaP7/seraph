@@ -317,13 +317,15 @@ def regulator_view(channel, store=None) -> RoleView:
         except Exception:                       # noqa: BLE001 - optional
             pass
 
+    # Same two facts, said in the length a reader will actually read. The
+    # previous wording ran to three lines of qualification before the feed
+    # itself and shouted one word in capitals.
     view.notes.append(
-        "every number here is a statement about COVERAGE, not about the "
-        "market. An empty map with uncovered sources is missing data, not a "
-        "quiet day")
+        "These counts describe source coverage, they are not about the "
+        "market. Missing sources mean incomplete coverage, not a quiet "
+        "day.")
     view.notes.append(
-        "each event links to the document it came from; an inference links "
-        "to the documented relationship it used")
+        "Open an event to see the document it came from.")
     return view
 
 

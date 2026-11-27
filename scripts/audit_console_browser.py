@@ -75,7 +75,10 @@ class CDP:
 
     def component(self):
         for _ in range(100):
-            self.evaluate("document.readyState")
+            try:
+                self.evaluate("document.readyState")
+            except RuntimeError:
+                pass
             for context in list(self.contexts):
                 try:
                     if self.evaluate("Boolean(document.getElementById('roles') && document.getElementById('preview-banner')?.textContent.includes('RUN '))", context):
@@ -84,6 +87,27 @@ class CDP:
                     pass
             time.sleep(0.2)
         raise RuntimeError("Canonical component did not render a run")
+
+    def resilient(self, expression):
+        """Evaluate in whichever context currently holds the console.
+
+        Clicking a role re-runs the Streamlit script, which replaces the
+        custom component's iframe and destroys the execution context. Any id
+        captured beforehand then fails with "Cannot find context with
+        specified id", and that is what made this audit unable to finish: it
+        held one context across every role switch. Re-acquiring per call is
+        the only thing that survives a re-render.
+        """
+        last = None
+        for _ in range(4):
+            try:
+                return self.evaluate(expression, self.component())
+            except RuntimeError as exc:
+                last = exc
+                if "Cannot find context" not in str(exc):
+                    raise
+                time.sleep(0.3)
+        raise RuntimeError(f"the console context kept disappearing: {last}")
 
 
 SNAPSHOT = """JSON.parse(JSON.stringify({
@@ -136,29 +160,32 @@ def main():
                     cdp.call("Page.enable")
                     cdp.call("Runtime.enable")
                     cdp.call("Page.navigate", url=f"http://127.0.0.1:{app_port}")
-                    context = cdp.component()
-                    observations = {"initial": cdp.evaluate(SNAPSHOT, context)}
-                    for role in ("institutional", "regulator", "retail"):
-                        cdp.evaluate(f"document.querySelector('#roles button[data-role={role}]').click()", context)
-                        for _ in range(50):
+                    observations = {"initial": cdp.resilient(SNAPSHOT)}
+
+                    def switch_to(role):
+                        """Click a role and wait for the console to report it.
+
+                        75 polls rather than 50: the wait spans a full
+                        Streamlit rerun, and a measured switch takes 1-3s
+                        with the cached news clock and up to 32s without it.
+                        """
+                        cdp.resilient(f"document.querySelector('#roles button[data-role={role}]').click()")
+                        state = None
+                        for _ in range(75):
                             time.sleep(0.2)
-                            state = cdp.evaluate(SNAPSHOT, context)
-                            if state["role"] == role:
+                            state = cdp.resilient(SNAPSHOT)
+                            if state and state["role"] == role:
                                 break
-                        observations[f"after_{role}_click"] = state
-                    cdp.evaluate("document.querySelector('#roles button[data-role=retail]').click()", context)
-                    time.sleep(1)
-                    cdp.evaluate("document.querySelector('nav a[data-view=tools]').click()", context)
+                        return state
+
+                    for role in ("institutional", "regulator", "retail"):
+                        observations[f"after_{role}_click"] = switch_to(role)
+                    switch_to("retail")
+                    cdp.resilient("document.querySelector('nav a[data-view=tools]').click()")
                     time.sleep(16)
-                    observations["same_role_timeout_in_tools"] = cdp.evaluate(SNAPSHOT, context)
-                    cdp.evaluate("document.getElementById('req-cancel')?.click()", context)
-                    cdp.evaluate("document.querySelector('#roles button[data-role=regulator]').click()", context)
-                    for _ in range(50):
-                        time.sleep(0.2)
-                        state = cdp.evaluate(SNAPSHOT, context)
-                        if state["role"] == "regulator":
-                            break
-                    observations["regulator_tools"] = state
+                    observations["same_role_timeout_in_tools"] = cdp.resilient(SNAPSHOT)
+                    cdp.resilient("document.getElementById('req-cancel')?.click()")
+                    observations["regulator_tools"] = switch_to("regulator")
                     screenshot = cdp.call("Page.captureScreenshot", format="png")
                     image_path = out.with_suffix(".png")
                     image_path.write_bytes(base64.b64decode(screenshot["data"]))

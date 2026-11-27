@@ -41,11 +41,19 @@ param(
     [string]$NewsStore = "$PSScriptRoot/prototype_runs/news-intelligence-pilot.sqlite",
     [string]$LiveStore = "$PSScriptRoot/prototype_runs/live.sqlite",
     [int]$Port = 8520,
+    [ValidateSet('retail','institutional','regulator')]
+    [string]$Role = $env:SERAPH_REDESIGN_ROLE,
     [switch]$NoNewsWorker,
     [switch]$WithMarketJobs,
     [switch]$WithLiveRuntime
 )
 $ErrorActionPreference = 'Stop'
+
+# The role the console OPENS in. A reload starts a fresh Streamlit session,
+# so without this a demo that reloads lands in retail, where PILLARS,
+# FORECASTS and EVALUATION withhold their contents by design. Unset leaves
+# the existing retail default exactly as it was.
+if ($Role) { $env:SERAPH_REDESIGN_ROLE = $Role }
 
 # An unset -Store leaves SERAPH_PROTOTYPE_STORE exactly as the machine has it,
 # so both frontends resolve the same archive. `store_paths()` is imported from
@@ -82,8 +90,19 @@ try {
     }
     Write-Host "[seraph/redesign] redesigned console on http://127.0.0.1:$Port"
     Write-Host '[seraph/redesign] Classic is unchanged: .\launch_prototype.ps1 (port 8512).'
+    # Streamlit's own chrome -- the run spinner, any widget accent -- defaults
+    # to its blue. These flags hand it the console palette instead, so the
+    # bits Streamlit draws stop announcing themselves against the instrument
+    # theme. Passed on the command line rather than written to a config file
+    # on purpose: a config.toml would apply to Classic as well, and Classic is
+    # the unchanged fallback. Values mirror seraph/dashboard/redesign/tokens.py.
     & $Python -m streamlit run "$PSScriptRoot/seraph/dashboard/redesign/app.py" `
-        --server.address 127.0.0.1 --server.port $Port --server.headless true
+        --server.address 127.0.0.1 --server.port $Port --server.headless true `
+        --theme.base dark `
+        --theme.backgroundColor '#030304' `
+        --theme.secondaryBackgroundColor '#0A0A0B' `
+        --theme.primaryColor '#C9A63A' `
+        --theme.textColor '#CFCDC8'
 } finally {
     # Only the processes this script started.
     if ($Live -and -not $Live.HasExited) { & taskkill /PID $Live.Id /T /F | Out-Null }

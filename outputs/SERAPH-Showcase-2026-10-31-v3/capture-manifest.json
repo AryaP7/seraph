@@ -1,0 +1,277 @@
+[
+  {
+    "name": "spectrum-full",
+    "sha256": "ef3fbac895cb3d2c333da9fa8974e2dc96f4694a417f052aa3c6e0942401f621",
+    "time_utc": "2026-10-31T02:22:00Z",
+    "box": {
+      "x": 186,
+      "y": 87.59375,
+      "width": 1094,
+      "height": 1955.640625
+    }
+  },
+  {
+    "name": "spectrum-panel-0",
+    "sha256": "31af8aca75144e74ff055de5d864fafd9e1f88bc541e4476461a029efb925bbc",
+    "time_utc": "2026-10-31T02:22:00Z",
+    "box": {
+      "x": 186,
+      "y": 359.828125,
+      "width": 546.5,
+      "height": 401.125
+    }
+  },
+  {
+    "name": "spectrum-panel-1",
+    "sha256": "1b481ce106393ee3e337f9db31020624289105ed88b6c97f2dca911858799018",
+    "time_utc": "2026-10-31T02:22:01Z",
+    "box": {
+      "x": 733.5,
+      "y": 359.828125,
+      "width": 546.5,
+      "height": 401.125
+    }
+  },
+  {
+    "name": "spectrum-panel-2",
+    "sha256": "0dacd8b8fb4cef18958df548932808b600b09d4e1a2dda4d434440d7cab8a965",
+    "time_utc": "2026-10-31T02:22:01Z",
+    "box": {
+      "x": 186,
+      "y": 203.953125,
+      "width": 546.5,
+      "height": 705.796875
+    }
+  },
+  {
+    "name": "spectrum-panel-3",
+    "sha256": "f91e2c7b6249ac5b48f4409f9d293095b0a071e3b2712f2ab4782cb2ba8eca46",
+    "time_utc": "2026-10-31T02:22:01Z",
+    "box": {
+      "x": 733.5,
+      "y": 203.953125,
+      "width": 546.5,
+      "height": 705.796875
+    }
+  },
+  {
+    "name": "evolution-full",
+    "sha256": "9a58d17c9165aec907e8fb5748c3b1b5213a076e0cd8ce8287be8e3341cdf2ff",
+    "time_utc": "2026-10-31T02:22:02Z",
+    "box": {
+      "x": 186,
+      "y": 87.59375,
+      "width": 1094,
+      "height": 822.40625
+    }
+  },
+  {
+    "name": "evolution-panel-0",
+    "sha256": "3a7eae53d2785c805af023a16783751ce671924d4626c627746b9fa03b5092c5",
+    "time_utc": "2026-10-31T02:22:02Z",
+    "box": {
+      "x": 186,
+      "y": 219.40625,
+      "width": 1094,
+      "height": 451.75
+    }
+  },
+  {
+    "name": "evolution-panel-1",
+    "sha256": "c2de354c9fbbcbe731905ee695f0bbc276550020ba931647771e37d5d2d58273",
+    "time_utc": "2026-10-31T02:22:02Z",
+    "box": {
+      "x": 186,
+      "y": 671.15625,
+      "width": 546.5,
+      "height": 233.4375
+    }
+  },
+  {
+    "name": "evolution-panel-2",
+    "sha256": "852e6297e60883970903810c5c75d811d8b6f15d45c86e01e3bce2d32a63b951",
+    "time_utc": "2026-10-31T02:22:02Z",
+    "box": {
+      "x": 733.5,
+      "y": 671.15625,
+      "width": 546.5,
+      "height": 233.4375
+    }
+  },
+  {
+    "name": "correlation-full",
+    "sha256": "8a83d7a3a8f818822e1cf5c0d0da85db1d4498ab326a8c84a15598532f85cc6b",
+    "time_utc": "2026-10-31T02:22:03Z",
+    "box": {
+      "x": 186,
+      "y": 87.59375,
+      "width": 1094,
+      "height": 822.40625
+    }
+  },
+  {
+    "name": "correlation-panel-0",
+    "sha256": "4f627dae46a15fd291fdf509b8c625f0b02075d15fd723e6e7ad55f1cc3e40ee",
+    "time_utc": "2026-10-31T02:22:03Z",
+    "box": {
+      "x": 186,
+      "y": 143.59375,
+      "width": 546.5,
+      "height": 675.796875
+    }
+  },
+  {
+    "name": "correlation-panel-1",
+    "sha256": "ffcf849f713fcb978d98c05fb83ae6c9d27f6679f0dc33b477dbe77f8eef5903",
+    "time_utc": "2026-10-31T02:22:03Z",
+    "box": {
+      "x": 733.5,
+      "y": 143.59375,
+      "width": 546.5,
+      "height": 675.796875
+    }
+  },
+  {
+    "name": "hamilton-full",
+    "sha256": "37237173e40c103765e7f8de85ac67e1fb387730bb34bce8dc5df9aef9c878b0",
+    "time_utc": "2026-10-31T02:22:04Z",
+    "box": {
+      "x": 186,
+      "y": 87.59375,
+      "width": 1094,
+      "height": 1979.46875
+    }
+  },
+  {
+    "name": "hamilton-panel-0",
+    "sha256": "d8aa14d5f63d4451b9f3f2f7dd51894b0cc0aebab7632de32fb92e166bbffeda",
+    "time_utc": "2026-10-31T02:22:04Z",
+    "box": {
+      "x": 210,
+      "y": 368.640625,
+      "width": 522.5,
+      "height": 454.546875
+    }
+  },
+  {
+    "name": "hamilton-panel-1",
+    "sha256": "9237b898f87e3e011db45c7b7931f78cbb49770661a3747f07cbeeebcf973c86",
+    "time_utc": "2026-10-31T02:22:04Z",
+    "box": {
+      "x": 733.5,
+      "y": 368.640625,
+      "width": 522.5,
+      "height": 454.546875
+    }
+  },
+  {
+    "name": "hamilton-panel-2",
+    "sha256": "b05accb777d52e316887f4842a804d75303cb6923adb00b102170cfe5383306d",
+    "time_utc": "2026-10-31T02:22:04Z",
+    "box": {
+      "x": 210,
+      "y": 322.109375,
+      "width": 1046,
+      "height": 352.796875
+    }
+  },
+  {
+    "name": "hamilton-panel-3",
+    "sha256": "60814d3f897a10f25c77b7e15c139c64bd06deb85def7be65ecf8bd0da4f11d5",
+    "time_utc": "2026-10-31T02:22:05Z",
+    "box": {
+      "x": 210,
+      "y": 594.90625,
+      "width": 1046,
+      "height": 315.546875
+    }
+  },
+  {
+    "name": "hawkes-full",
+    "sha256": "8288d5d977ed907ab1f037449cb7a3ab193a7973f357229c500a4a843e6920df",
+    "time_utc": "2026-10-31T02:22:05Z",
+    "box": {
+      "x": 186,
+      "y": 87.59375,
+      "width": 1094,
+      "height": 822.40625
+    }
+  },
+  {
+    "name": "hawkes-panel-0",
+    "sha256": "66dd207ff8a5716ecea2c6b9c2c61397b56efce815ad1e556dbcbc3745f8fbb2",
+    "time_utc": "2026-10-31T02:22:06Z",
+    "box": {
+      "x": 210,
+      "y": 271.671875,
+      "width": 522.5,
+      "height": 552.953125
+    }
+  },
+  {
+    "name": "hawkes-panel-1",
+    "sha256": "a04c741d2248440d94860efff4ca32dcc04ab8e01267fa3e34da62a8783a703b",
+    "time_utc": "2026-10-31T02:22:06Z",
+    "box": {
+      "x": 733.5,
+      "y": 271.671875,
+      "width": 522.5,
+      "height": 552.953125
+    }
+  },
+  {
+    "name": "overview",
+    "sha256": "90b60b2c128d0491d25c7bced3532606085d7da91606be87e5c40088f079798a",
+    "time_utc": "2026-10-31T02:22:07Z",
+    "box": {
+      "x": 11,
+      "y": 212.5,
+      "width": 1258,
+      "height": 2250.265625
+    }
+  },
+  {
+    "name": "pillars",
+    "sha256": "0b105ce1b71c1050061eaaa95accd9b2b9b8d5eddef57b15869c44735d1766a8",
+    "time_utc": "2026-10-31T02:22:08Z",
+    "box": {
+      "x": 0,
+      "y": 212.5,
+      "width": 1280,
+      "height": 634.5
+    }
+  },
+  {
+    "name": "warning",
+    "sha256": "2ab52a9d30d202130d7c81bd707e0ffc527fd9c536a9d1893074d4acfa9088a2",
+    "time_utc": "2026-10-31T02:22:09Z",
+    "box": {
+      "x": 11,
+      "y": 212.5,
+      "width": 1258,
+      "height": 1335.59375
+    }
+  },
+  {
+    "name": "evaluation",
+    "sha256": "26509c388642f7271969632e01dc0b12f1a9dc81a413282c6b14b62025d26d6a",
+    "time_utc": "2026-10-31T02:22:09Z",
+    "box": {
+      "x": 11,
+      "y": 212.5,
+      "width": 1258,
+      "height": 2140.1875
+    }
+  },
+  {
+    "name": "globe",
+    "sha256": "1e80e46088d00e52c5e42207dfa9ad7f6ee3306f26774d2edab28a18b87f3999",
+    "time_utc": "2026-10-31T02:22:11Z",
+    "box": {
+      "x": 0,
+      "y": -2,
+      "width": 1280,
+      "height": 894
+    }
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "name": "intro",
+    "raw_seconds": 4.272,
+    "speech_seconds": 3.3323958333333334,
+    "available_seconds": 3.9666666666666663,
+    "required_speed": 1
+  },
+  {
+    "name": "globe",
+    "raw_seconds": 8.448,
+    "speech_seconds": 7.555458333333333,
+    "available_seconds": 8.533333333333333,
+    "required_speed": 1
+  },
+  {
+    "name": "history",
+    "raw_seconds": 9.192,
+    "speech_seconds": 8.303833333333333,
+    "available_seconds": 8.533333333333333,
+    "required_speed": 1
+  },
+  {
+    "name": "attribution",
+    "raw_seconds": 7.56,
+    "speech_seconds": 6.616145833333333,
+    "available_seconds": 6.2666666666666675,
+    "required_speed": 1.0557679521276595
+  },
+  {
+    "name": "spectrum",
+    "raw_seconds": 7.68,
+    "speech_seconds": 6.808145833333334,
+    "available_seconds": 8.533333333333337,
+    "required_speed": 1
+  },
+  {
+    "name": "evolution",
+    "raw_seconds": 8.232,
+    "speech_seconds": 7.3150208333333335,
+    "available_seconds": 8.533333333333333,
+    "required_speed": 1
+  },
+  {
+    "name": "correlation",
+    "raw_seconds": 8.28,
+    "speech_seconds": 7.4311875,
+    "available_seconds": 8.533333333333333,
+    "required_speed": 1
+  },
+  {
+    "name": "warning",
+    "raw_seconds": 8.088,
+    "speech_seconds": 7.193979166666667,
+    "available_seconds": 8.533333333333333,
+    "required_speed": 1
+  },
+  {
+    "name": "outro",
+    "raw_seconds": 6.792,
+    "speech_seconds": 5.851708333333334,
+    "available_seconds": 6.26666666666666,
+    "required_speed": 1
+  }
+]

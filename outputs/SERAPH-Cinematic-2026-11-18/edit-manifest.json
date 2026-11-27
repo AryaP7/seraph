@@ -1,0 +1,98 @@
+{
+  "duration_seconds": 82.3,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "capture_date": "2026-11-18",
+  "sources": "New browser captures and exported SVGs from the running UI; no old screenshots used.",
+  "visual_treatment": "Editorial camera moves, title reveals, chapter shutters and match cuts. Measured chart geometry is preserved.",
+  "music": "Close Up \u2014 Michael Ramir C. / Mixkit",
+  "scenes": [
+    {
+      "name": "hook",
+      "start": 0.0,
+      "end": 3.433333333333333,
+      "frames": 103
+    },
+    {
+      "name": "brand",
+      "start": 3.433333333333333,
+      "end": 6.866666666666666,
+      "frames": 103
+    },
+    {
+      "name": "globe",
+      "start": 6.866666666666666,
+      "end": 16.0,
+      "frames": 274
+    },
+    {
+      "name": "graph",
+      "start": 16.0,
+      "end": 22.866666666666667,
+      "frames": 206
+    },
+    {
+      "name": "history",
+      "start": 22.866666666666667,
+      "end": 30.866666666666667,
+      "frames": 240
+    },
+    {
+      "name": "pillars",
+      "start": 30.866666666666667,
+      "end": 36.56666666666667,
+      "frames": 171
+    },
+    {
+      "name": "spectrum",
+      "start": 36.56666666666667,
+      "end": 43.43333333333333,
+      "frames": 206
+    },
+    {
+      "name": "evolution",
+      "start": 43.43333333333333,
+      "end": 50.3,
+      "frames": 206
+    },
+    {
+      "name": "correlation",
+      "start": 50.3,
+      "end": 57.13333333333333,
+      "frames": 205
+    },
+    {
+      "name": "hamilton",
+      "start": 57.13333333333333,
+      "end": 62.86666666666667,
+      "frames": 172
+    },
+    {
+      "name": "warning",
+      "start": 62.86666666666667,
+      "end": 69.7,
+      "frames": 205
+    },
+    {
+      "name": "evidence",
+      "start": 69.7,
+      "end": 74.3,
+      "frames": 138
+    },
+    {
+      "name": "montage",
+      "start": 74.3,
+      "end": 76.56666666666666,
+      "frames": 68
+    },
+    {
+      "name": "outro",
+      "start": 76.56666666666666,
+      "end": 82.3,
+      "frames": 172
+    }
+  ]
+}

@@ -36,9 +36,20 @@ const ROLE_LABEL={retail:'RETAIL HOME',institutional:'INSTITUTIONAL HOME',
 /* The in-flight request: {id, op, args, sentAt, timer, context} or null. */
 let inflight=null, lastStatus={state:'idle'}, drafts={};
 const REQUEST_TIMEOUT_MS=15000;
+//: Adaptive pacing for the background news refresh; set in clearInflight.
+let lastNewsMs=0,newsStartedAt=0,nextNewsAt=0;
+/* Rebuilding the news channel is not a 15-second operation. Measured on this
+   installation it ran 11.5s against a 2,248-event corpus and 74s against a
+   3,792-event one, so a fixed 15s deadline reported NO RESPONSE for work that
+   was proceeding normally -- and because the deadline cleared `inflight`, the
+   30s timer then fired a SECOND rebuild on top of the first. */
+const NEWS_TIMEOUT_MS=180000;
 const q=id=>document.getElementById(id), esc=x=>String(x??'Unavailable').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=x=>typeof x==='number'&&Number.isFinite(x)?x.toFixed(4):'Unavailable';
-const tag='<span class="fabricated">FABRICATED PREVIEW</span>';
+/* The illustrative layer draws real facilities at real coordinates and
+   carries no measured status. 'FABRICATED PREVIEW' overstated that
+   once the invented statuses and regulatory claims were removed. */
+const tag='<span class="fabricated">ILLUSTRATIVE · NO MEASURED STATUS</span>';
 /* A portfolio weight is a share of a portfolio, not a measurement: eight
    decimal places on it suggest a precision the number does not have, and
    the retail panel was printing whatever float arrived. Two decimals, and
@@ -63,8 +74,30 @@ function scenarioHTML(s){
 }
 
 
-const kv=(k,v)=>'<div class="ckv"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>';
-const json=x=>'<pre>'+esc(JSON.stringify(x,null,2))+'</pre>';
+/* LANGUAGE: every key/value row in the console renders here, so this
+   is where snake_case field names, enum values, ISO timestamps, file
+   paths and 64-character run hashes become readable. Falls back to
+   the old behaviour if format.js did not load. */
+const F=()=>window.SERAPH_FMT;
+const kv=(k,v)=>{const f=F();
+ const key=f?f.label(k):k;
+ let val=f?f.value(v,k):v;
+ if(val===null)return '<div class="ckv"><span>'+esc(key)+'</span><b>'
+   +(f?f.details(v):esc(JSON.stringify(v)))+'</b></div>';
+ const title=(typeof v==='string'&&String(v)!==String(val))
+   ?' title="'+esc(v)+'"':'';
+ return '<div class="ckv"><span>'+esc(key)+'</span><b'+title+'>'
+   +esc(val)+'</b></div>';};
+/* LANGUAGE: raw JSON was the default way this console showed any
+   structured value -- the defensive playbook, the action log, pillar
+   internals, benchmark representativeness, institution exposures.
+   It renders as a definition list now. The original object stays
+   reachable through `jsonRaw` for the technical-details panels that
+   genuinely want it. */
+const jsonRaw=x=>'<pre>'+esc(JSON.stringify(x,null,2))+'</pre>';
+const json=x=>{const f=F();return f?f.details(x):jsonRaw(x);};
+const jsonTech=x=>'<details class="tech"><summary>Technical detail'
+  +'</summary>'+jsonRaw(x)+'</details>';
 const card=(title,body)=>'<div class="ccard"><h4>'+esc(title)+'</h4><div class="cbody">'+body+'</div></div>';
 const send=(type,extra={})=>parent.postMessage({isStreamlitMessage:true,type,...extra},'*');
 
@@ -96,26 +129,81 @@ function renderStatusInto(n){if(!n)return;
  const cancelBtn=n.querySelector('[id$="req-cancel"],#req-cancel');
  if(retryBtn)retryBtn.onclick=()=>retry();
  if(cancelBtn)cancelBtn.onclick=()=>{clearInflight();setStatus('idle','request cancelled; nothing was discarded server side');};}
-function clearInflight(){if(inflight&&inflight.timer)clearTimeout(inflight.timer);inflight=null;}
+function clearInflight(){
+ /* Learn what a background rebuild actually costs on this installation and
+    hold the next one off until twice that, floor 30s. Every completion path
+    runs through here -- the as_of change, the request-id acknowledgement and
+    the deadline alike -- so the measurement cannot be missed by one of them.
+    Nothing is skipped: the refresh waits for the machine instead of queueing
+    on top of itself. */
+ if(inflight&&BACKGROUND_OPS[inflight.op]&&newsStartedAt){
+  lastNewsMs=Date.now()-newsStartedAt;newsStartedAt=0;
+  nextNewsAt=Date.now()+Math.max(30000,lastNewsMs*2);}
+ if(inflight&&inflight.timer)clearTimeout(inflight.timer);inflight=null;}
 function transmit(){captureDrafts();
  send('streamlit:setComponentValue',{value:{...inflight.args,op:inflight.op,id:inflight.id,
    run_id:inflight.context.run_id,date:inflight.context.date},dataType:'json'});
+ const deadline=BACKGROUND_OPS[inflight.op]?NEWS_TIMEOUT_MS:REQUEST_TIMEOUT_MS;
  inflight.timer=setTimeout(()=>{if(inflight)setStatus('timed_out',
-   'no response in '+(REQUEST_TIMEOUT_MS/1000)+'s. Retry sends the same request id, so a '
-   +'request that did arrive cannot be applied twice.');},REQUEST_TIMEOUT_MS);
+   'no response in '+(deadline/1000)+'s. Retry sends the same request id, so a '
+   +'request that did arrive cannot be applied twice.');},deadline);
  setStatus('pending',inflight.op);}
+/* Ops nobody asked for: the display timer's own re-projection. They are pure
+   reads of stored data -- they write nothing, journal nothing and acquire
+   nothing -- so abandoning one costs nothing and the timer fires again in
+   30s. Acquisition (`news_acquire`) is NOT here: the user asked for it. */
+const BACKGROUND_OPS={news_project:true};
 function request(op,args={}){if(!data)return;
- if(inflight){setStatus('pending','a '+inflight.op+' request is already in flight; wait or retry it');return;}
+ if(inflight){
+  /* A click must not lose to a background refresh. Rebuilding the news
+     channel takes seconds, and while it held the single component-value
+     slot every Workspace action was refused outright -- an import button
+     that answers "already in flight" reads as broken. A user action now
+     supersedes a background re-projection; everything else still queues
+     behind a real request, because those DO write. */
+  if(BACKGROUND_OPS[inflight.op]&&!BACKGROUND_OPS[op]){clearInflight();}
+  else{setStatus('pending','a '+inflight.op+' request is already in flight; wait or retry it');return;}}
  inflight={id:crypto.randomUUID(),op,args,sentAt:Date.now(),timer:null,
    context:{run_id:data.run_id,date:data.date,role:data.role}};
  transmit();}
 /* Retry reuses the same idempotency id: Python deduplicates on it, so a lost
    response can be recovered without risking a second journal event. */
 function retry(){if(!inflight)return;if(inflight.timer)clearTimeout(inflight.timer);transmit();}
-// Label original preserved previews at panel level, including drill-downs.
-document.querySelectorAll('main .card h3').forEach(n=>n.insertAdjacentHTML('beforeend',tag));
-q('ticker').insertAdjacentHTML('afterbegin',tag);q('online').textContent='1,019 desks · FABRICATED';
-q('beaconKey').insertAdjacentHTML('afterbegin',tag);
+/* The three rail panels carry real content or an explicit
+   not-attached state, written by redesign_views.js. The FABRICATED
+   chip stamped on their headers labelled content that no longer
+   exists. */
+/* MARKET TAPE. The ticker was a hardcoded array in index.html —
+   `["NIFTY 50","24,812.30",-0.34]` and five more — stamped FABRICATED
+   PREVIEW and shown on every page of the application. `daily_prices` holds
+   genuine adjusted closes for recognisable NSE names, so the tape is real
+   now and carries the session it is from. Where the artefact has not been
+   built the tape is emptied and says so, rather than falling back to the
+   invented numbers. */
+function renderTape(){
+ const n=q('ticker'); if(!n)return;
+ const t=(data&&data.workspaces&&data.workspaces.tape)||null;
+ const f=F();
+ if(!t||!t.available){
+  n.innerHTML='<span class="tape-note">Market tape unavailable — '
+   +esc((t&&t.reason)||'no stored closes')+'</span>';
+  const o=q('online'); if(o)o.textContent='tape not built';
+  return;
+ }
+ n.innerHTML='<span class="tape-as-of">NSE close · '
+  +esc(f?f.when(t.as_of,'date'):t.as_of)+'</span>'
+  +t.rows.map(r=>{
+    const up=(r.change_pct||0)>=0;
+    return '<span class="tape-row"><b>'+esc(r.symbol)+'</b> '
+     +esc(Number(r.close).toLocaleString(undefined,
+        {minimumFractionDigits:2,maximumFractionDigits:2}))
+     +' <i class="'+(up?'up':'down')+'">'+(up?'▲':'▼')+' '
+     +esc(Math.abs(r.change_pct).toFixed(2))+'%</i></span>';
+  }).join('');
+ const o=q('online');
+ if(o)o.textContent=t.rows.length+' symbols · stored closes';
+}
+
 /* The detail panel holds EITHER sourced news evidence or the original
    illustrative preview, and `showNewsDetail` says which by setting
    data-evidenced. Stamping FABRICATED on everything, as this did before,
@@ -215,7 +303,12 @@ function renderConsole(){const v=data.view;
  q('c_fill').style.left=((v.ciLower||0)*100)+'%';q('c_fill').style.width=(((v.ciUpper||0)-(v.ciLower||0))*100)+'%';q('c_tick').style.left=((v.csrs||0)*100)+'%';
  q('c_sigcount').textContent='SAVED RUN';q('c_signals').innerHTML=kv('Decision',data.timestamp)+kv('Coverage',v.maskDegraded?'DEGRADED':'COMPLETE')+kv('Warning',data.warning_status);
  q('c_trends').innerHTML='<div style="width:100%">'+spark(data.history)+kv('Through',data.date)+'</div>';
- q('c_mask').innerHTML=data.mask?['hawkes','rmt','hamilton'].map((n,i)=>kv(n,data.mask[i]?'IN FUSION':'EXCLUDED')).join(''):'Detailed mask withheld for this role; degraded coverage shown above.';
+ /* LANGUAGE: "IN FUSION" / "EXCLUDED" are the mask's internal states. A
+    reader needs to know whether the input counted towards this score. */
+ q('c_mask').innerHTML=data.mask
+  ?['hawkes','rmt','hamilton'].map((n,i)=>kv(n,data.mask[i]
+     ?'Included in this score':'Not available for this observation')).join('')
+  :'Which inputs were used is not shown at this role; overall coverage is above.';
  q('c_shapley').innerHTML=v.shapley?Object.entries(v.shapley).map(([k,x])=>kv(k,num(x))).join(''):'Not supplied to this role.';
  const xi=v.regimeProbabilities;
  q('c_stack').innerHTML=xi?xi.map((x,i)=>'<div style="width:'+x*100+'%;background:'+['#4f9e6a','#c9a63a','#b7362a'][i]+'"></div>').join(''):'';
@@ -223,7 +316,13 @@ function renderConsole(){const v=data.view;
  q('c_fields').textContent=Object.keys(v).length+' FIELDS';q('c_access').textContent=data.role.toUpperCase()+' · server-projected payload. Local role switching is not authentication.';
  document.querySelectorAll('[data-field]').forEach(n=>{const field={shapley:'shapley',mask:'pillarScores',xi_src:'regimeProbabilities',mode:'reconciliationMode',ci:'ciLower'}[n.dataset.field];n.classList.toggle('locked',field&&!(field in v));});
 }
-function renderPillars(){['hawkes','rmt','hamilton'].forEach(name=>{const item=data.pillars?.[name];const preview=PREVIEW_PILLARS[name];q('p_'+name).innerHTML=card(name.toUpperCase(),item?kv('Source',item.origin)+kv('Model',item.model)+kv('Value',num(item.value))+kv('Timestamp',item.information_timestamp)+kv('Score eligible',item.score_eligible)+json(item.detail||{}):'Model internals are not supplied to this role.')+(item&&item.value==null?card('Unfilled design preview',tag+kv(preview.label,num(preview.val))+preview.rows.map(([k,v])=>kv(k,v)).join('')+'<p>Preview values are not used for scoring.</p>'):'');});}
+/* A pillar that produced no value shows the engine's own reason and
+   nothing else. It used to show invented internals beneath it under
+   the heading "Unfilled design preview" -- a fabricated branching
+   ratio, eigenvalue and regime split filling the exact gap the
+   absence was reporting. No source exists for those numbers, so the
+   gap stands. */
+function renderPillars(){['hawkes','rmt','hamilton'].forEach(name=>{const item=data.pillars?.[name];q('p_'+name).innerHTML=card(name.toUpperCase(),item?kv('Source',item.origin)+kv('Model',item.model)+kv('Value',num(item.value))+kv('Timestamp',item.information_timestamp)+kv('Score eligible',item.score_eligible)+json(item.detail||{}):'Model internals are not supplied to this role.')});}
 /* F01. These were three fabricated numbers -- `FII net (example) -1200`,
    `DII net (example) 900`, `Residual share (example) 0.72` -- sitting where a
    measurement belongs. `console_backend.market_flow` has read real published
@@ -258,9 +357,44 @@ function flowHTML(){
 function num2(x){return x==null?'unavailable':(Math.round(x*100)/100).toString();}
 
 function renderMethod(){q('m_flow').innerHTML=kv('Run',data.run_id)+kv('Decision',data.timestamp)+kv('Cutoff',data.cutoff)+kv('Mode',data.mode);q('m_std').textContent='Existing causal standardisation, reconciliation and CSRS pipeline. News estimates are a separate subsystem, not a source of these pillar scores.';q('m_status').innerHTML=kv('Engineering','Historical persisted integration')+kv('Predictive validation','Not established')+kv('News ingestion / estimator',newsConnectionLine())+kv('Authentication','Local role demo only');q('m_limits').innerHTML=json(data.limitations||['Experimental warnings; predictive skill unvalidated.'])+(data.manifest?json(data.manifest):'');}
-function table(rows){if(!rows?.length)return 'No saved outputs.';const keys=Object.keys(rows[0]);return '<table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+keys.map(k=>'<td>'+esc(typeof r[k]==='object'?JSON.stringify(r[k]):r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';}
+/* LANGUAGE: the last renderer that bypassed the vocabulary. FORECASTS
+   went through here and put raw database output on screen — column names
+   like `fit_status` and `train_end`, enum values like `loss10_15`, and
+   probabilities to sixteen decimal places. Headers and cells both pass
+   through the formatter now, and a number is rounded rather than dumped. */
+function table(rows){
+ if(!rows?.length)return 'No saved outputs.';
+ const f=F();
+ const keys=Object.keys(rows[0]);
+ const head=keys.map(k=>'<th>'+esc(f?f.label(k):k)+'</th>').join('');
+ const body=rows.map(r=>'<tr>'+keys.map(k=>{
+   const v=r[k];
+   if(v!==null&&typeof v==='object'){
+    return '<td>'+(f?f.details(v):esc(JSON.stringify(v)))+'</td>';
+   }
+   /* A probability of 0.2667876670685985 is not more truthful at sixteen
+      decimals than at four; it is only less readable. */
+   if(typeof v==='number'&&!Number.isInteger(v)){
+    return '<td class="n">'+esc(f?f.num(v,4):v.toFixed(4))+'</td>';
+   }
+   return '<td>'+esc(f?f.value(v,k):v)+'</td>';
+  }).join('')+'</tr>').join('');
+ return '<table><thead><tr>'+head+'</tr></thead><tbody>'+body
+  +'</tbody></table>';}
 function resultView(result){if(!result)return 'No operation submitted for this run/date/role.';if(Array.isArray(result.value)&&(result.kind==='shock'||result.kind==='policy'))return '<p>'+esc(result.basis)+'</p>'+table(result.value.map((r,i)=>({step:i+1,csrs:num(r.csrs),warning:r.alert_level,conditional_lower:num(r.ci_lower),conditional_upper:num(r.ci_upper)})))+'<details><summary>Scenario metadata</summary>'+json(result)+'</details>';return json(result);}
-function tools(){const professional=data.role!=='retail',reg=data.role==='regulator';let html=card('Portfolio holdings','<p>Enter current holdings as JSON: symbol, value, sector, optional quantity. Real exposure calculation uses no fabricated news flags.</p><textarea id="holdings" placeholder="Paste your holdings JSON list"></textarea><button id="portfolio-go">Calculate coverage</button>');
+/* TOOLS: the rebuilt workspace renders this view when it is loaded.
+   `toolsLegacy()` below is the original page, unchanged, and is what
+   runs if tools_ui.js is removed. */
+function tools(){
+ if(window.SERAPH_TOOLS){
+  try{return SERAPH_TOOLS.render(data,{flowHTML:flowHTML,
+    discardedView:discardedView,resultView:resultView,
+    rerender:()=>{show('tools');}});}
+  catch(e){try{console.error('[seraph-tools]',e);}catch(_){}}
+ }
+ return toolsLegacy();
+}
+function toolsLegacy(){const professional=data.role!=='retail',reg=data.role==='regulator';let html=card('Portfolio holdings','<p>Enter current holdings as JSON: symbol, value, sector, optional quantity. Real exposure calculation uses no fabricated news flags.</p><textarea id="holdings" placeholder="Paste your holdings JSON list"></textarea><button id="portfolio-go">Calculate coverage</button>');
  if(professional)html+=card('Pillar shock simulator · C11 / C9','<p>Hypothetical ECDF-rank shock; excluded pillars remain excluded.</p><select id="shock-pillar"><option>hawkes</option><option>rmt</option><option>hamilton</option></select><input id="magnitude" type="number" min="-1" max="1" step="0.05" value="0.1" aria-label="Shock magnitude"><input id="horizon" type="number" min="1" max="60" value="5" aria-label="Horizon"><button id="shock-go">Run shock</button>')+card('Defensive playbook',json(data.view.playbook)+'<p>Open MY WORKSPACE to run a saved defensive comparison with supplied historical prices and costs. Guidance here remains distinct from that evaluated result.</p>')+card('Institutional / residual flow',flowHTML());
  if(reg)html+=card('Counterfactual policy simulator','<p>Open MY WORKSPACE to select a fitted macro or policy artifact and enter named covariate paths. This control runs an explicit hypothetical regime path; equal or excluded weights may give an unchanged score.</p><textarea id="xi-path">[[0.8,0.15,0.05],[0.2,0.5,0.3]]</textarea><button id="policy-go">Run regime-path scenario</button>')+card('Regulator action journal','<p>Annotations for this historical alert; no real trading or circuit breaker execution.</p><select id="action-op"><option>create</option><option>update</option><option>delete</option></select><select id="action-value"><option>none</option><option>soft_warning</option><option>circuit_breaker</option></select><button id="action-go">Record action</button>'+json(data.action_log))+card('Institution exposures',data.view.institutionDecomposition?json(data.view.institutionDecomposition):'<p>No eligible institution submission is attached at this cutoff. Use INSTITUTION EXPOSURES to preview and accept submissions.</p>')+card('Directed sector contagion',data.view.contagionNetwork?json(data.view.contagionNetwork):'<p>No supported measured network artifact is attached at this cutoff.</p>');
  html+=card('Last operation','<div id="req-status"></div>'+discardedView()+resultView(data.result));return html;}
@@ -268,12 +402,31 @@ function discardedView(){const d=data.discarded_result;if(!d)return '';
  return '<p class="fabricated">RESULT DISCARDED</p><p>'+esc(d.reason)+'</p>'
   +(d.produced_for?kv('Produced for',JSON.stringify(d.produced_for)):'');}
 function bindTools(){
+ /* TOOLS: bind the rebuilt workspace's own controls first. The op
+    bindings below are shared by both versions, because the element
+    ids and therefore the operations are the same. */
+ if(window.SERAPH_TOOLS){
+  try{SERAPH_TOOLS.bind(data,{flowHTML:flowHTML,
+    discardedView:discardedView,resultView:resultView,
+    rerender:()=>{show('tools');}});}
+  catch(e){try{console.error('[seraph-tools]',e);}catch(_){}}
+ }
  /* Inputs are restored before binding, and every keystroke is kept, so a
     render triggered by an arriving result cannot destroy a draft. */
  restoreDrafts();
  for(const id of DRAFT_FIELDS){const n=q(id);if(n){n.oninput=captureDrafts;n.onchange=captureDrafts;}}
  const bind=(id,op,args)=>{if(q(id))q(id).onclick=()=>{captureDrafts();try{request(op,args());}catch(e){setStatus('failed','input rejected: '+e.message);q('extra-content').insertAdjacentHTML('afterbegin',card('Input error',esc(e.message)));}}};
- bind('portfolio-go','portfolio',()=>({holdings:JSON.parse(q('holdings').value)}));bind('shock-go','shock',()=>({pillar:q('shock-pillar').value,magnitude:Number(q('magnitude').value),horizon:Number(q('horizon').value)}));bind('policy-go','policy',()=>({xi_path:JSON.parse(q('xi-path').value)}));bind('action-go','action',()=>({operation:q('action-op').value,action:q('action-value').value}));
+ bind('portfolio-go','portfolio',()=>{
+  /* TOOLS: the same list, from the table rather than from a pasted
+     JSON string. The textarea remains under Advanced import and
+     loads INTO the table, so there is one source of truth. */
+  if(window.SERAPH_TOOLS){
+   const rows=SERAPH_TOOLS.holdings();
+   if(!rows.length)throw new Error('Add at least one holding with a symbol and a positive market value.');
+   return {holdings:rows};
+  }
+  return {holdings:JSON.parse(q('holdings').value)};
+ });bind('shock-go','shock',()=>({pillar:q('shock-pillar').value,magnitude:Number(q('magnitude').value),horizon:Number(q('horizon').value)}));bind('policy-go','policy',()=>({xi_path:JSON.parse(q('xi-path').value)}));bind('action-go','action',()=>({operation:q('action-op').value,action:q('action-value').value}));
  renderStatus();}
 /* T13 (audit findings R07/R08). The console used to carry one flat claim —
    "MAP / NEWS / SECTOR / TICKER / WEATHER: FABRICATED PREVIEWS" — for every
@@ -320,8 +473,24 @@ function stalenessNote(){
    retained" as a constant, so it went on saying so after the channel was
    connected and nobody reading the method page learned otherwise. It is
    derived from the same payload the banner reads. */
+function newsNotBuilt(){
+ const n=data&&data.news;
+ return !!(n&&n.status==='not_built');
+}
+/* Ask for the branch, once, and only from a surface that shows it. The
+   host builds it on the NEXT rerun; until then the surface shows its own
+   in-place loading state rather than an overlay across the whole app. */
+function ensureNews(){
+ if(inflight||!data)return;
+ if(!newsNotBuilt())return;
+ newsStartedAt=Date.now();
+ request('news_project',{});
+}
+window.SERAPH_NEWS_ENSURE=ensureNews;
 function newsConnectionLine(){
  const news=data&&data.news;
+ if(news&&news.status==='not_built')
+  return 'Loading on demand \u2014 open SIGNAL FEED to build the channel';
  if(!news||news.status==='absent')
   return 'Not connected — fabricated previews retained'
    +((news&&news.reason)?' ('+esc(news.reason)+')':'');
@@ -342,8 +511,10 @@ function newsConnectionLine(){
 
 function newsStatusLine(){
  const news=data&&data.news;
+ if(news&&news.status==='not_built')
+  return 'NEWS CHANNEL: not built yet \u2014 opens on demand';
  if(!news||news.status==='absent')
-  return 'MAP / NEWS / SECTOR: FABRICATED PREVIEWS \u2014 '
+  return 'MAP / NEWS / SECTOR: illustrative layer \u2014 '
    +esc((news&&news.reason)||'news channel not connected');
  const connected=news.connected_surfaces||[],preview=news.preview_surfaces||[];
  const parts=[];
@@ -355,7 +526,7 @@ function newsStatusLine(){
  const coverage=news.source_coverage||{};
  parts.push((coverage.covered||0)+'/'+(coverage.total||0)+' feeds fresh');
  if(connected.length)parts.push('CONNECTED: '+connected.join(', ').toUpperCase());
- if(preview.length)parts.push('FABRICATED PREVIEW: '+preview.join(', ').toUpperCase());
+ if(preview.length)parts.push('ILLUSTRATIVE: '+preview.join(', ').toUpperCase());
  const globe=news.globe||{};
  if(globe.nodes)parts.push(globe.nodes.length+' evidenced map node(s)');
  if((globe.review_queue||{}).count)
@@ -509,7 +680,17 @@ function reviewHTML(view){
 }
 
 function roleNewsHTML(view){
- if(!view)return '<p>Role news view unavailable.</p>';
+ /* LANGUAGE: an absence carries a label AND a reason, like every other
+    absence in this console. A bare "unavailable." on its own line reads
+    as a fault in the page rather than as a channel that has not been
+    asked for yet. */
+ if(!view)return '<div class="rd-unavail">'
+  +'<p class="rd-unavail-label">no news view for this role</p>'
+  +'<p class="rd-reason">'+(newsNotBuilt()
+   ? 'the news channel loads on demand and has not been built for this '
+     +'session yet — open SIGNAL FEED to build it'
+   : 'the news channel is connected but carries no projection for this '
+     +'role. Nothing is substituted in its place')+'</p></div>';
  const openEvents=ids=>ids.length?'<button class="role-news-evidence" data-events="'+esc(ids.join(' '))+'">Open source events</button>':'';
  const links=rows=>(rows||[]).filter(r=>/^https?:\/\//i.test(r.url||'')).map(r=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">'+esc(r.source_id||'Source document')+'</a>').join(' · ');
  let body=(view.notes||[]).map(n=>'<p>'+esc(n)+'</p>').join('');
@@ -586,7 +767,7 @@ function renderNewsPanels(){
     +'</div></details>').join('')
   +'<p>'+esc((cov.uncovered||[]).join('; ')||'Registered sources currently covered')+'</p>'
   +'<p>'+esc((cov.coverage_gaps||[]).join('; '))+'</p>'
-  +'<details><summary>FABRICATED illustrative signals</summary>'+originalNewsPanels.signals+'</details>';
+  ;
  const rows=(((surfaces.sector_stress||{}).news||{}).rows)||[];
  const covered=page.aggregates_cover||page.total||0;
  q('stress').innerHTML='<p>NEWS \u00b7 inferred mechanisms</p>'
@@ -598,7 +779,7 @@ function renderNewsPanels(){
   +(rows.length?'':'<p>No documented sector exposure is reachable from the '
     +'events eligible at this decision time. That is missing exposure '
     +'mapping, not an absence of risk.</p>')
-  +'<details><summary>FABRICATED sector preview</summary>'+originalNewsPanels.stress+'</details>';
+  ;
  q('stress').querySelectorAll('.srow[data-event-ids]').forEach(row=>{
   row.onclick=()=>revealEvents((row.dataset.eventIds||'').split(' ').filter(Boolean));});
  q('signals').querySelectorAll('.role-news-evidence').forEach(button=>{
@@ -651,23 +832,52 @@ function bindRoleActions(root){
 /* Plain words for what the row actually claims. "ambiguous" alone reads as a
    failure; it is a finding — opposing mechanisms, or a target role the
    evidence does not establish. */
-const DIRECTION_TEXT={favourable:'favourable for this sector',
- adverse:'adverse for this sector',ambiguous:'direction unknown \u2014 opposing or unestablished mechanisms',
- mixed:'mixed across targets',neutral:'no directional effect established',
- unknown:'direction unknown'};
+/* A direction is a short label plus, at most, one clause saying why it is
+   not established. The old map folded the explanation into the label, so a
+   row read "direction unknown \u2014 opposing or unestablished mechanisms" and
+   then ran straight into the next <small> with no separator, producing
+   "...mechanismsseverity minor \u00b7 evidence medium". */
+const DIRECTION_LABEL={favourable:'Favourable',adverse:'Adverse',
+ ambiguous:'Not established',mixed:'Mixed across targets',
+ neutral:'None established',unknown:'Not established'};
+const DIRECTION_WHY={ambiguous:'opposing mechanisms',
+ unknown:'no target role established',
+ neutral:'no directional effect established'};
+
 function sectorRow(r){
- const dirs=(r.direction||[]).map(d=>DIRECTION_TEXT[d]||d);
+ const f=window.SERAPH_FMT;
+ const nice=v=>f?f.value(v):v;
+ const dirs=(r.direction||[]);
+ const labels=[...new Set(dirs.map(d=>DIRECTION_LABEL[d]||nice(d)))];
+ /* Said once, however many directions carried the same caveat. */
+ const whys=[...new Set(dirs.map(d=>DIRECTION_WHY[d]).filter(Boolean))];
  const sized=r.exposure_magnitude==null
-  ?'size unknown'+((r.unsized_relationships||0)?' \u00b7 '+esc(r.unsized_relationships)+' unsized relationship(s)':'')
-  :esc(r.exposure_magnitude)+' '+esc(r.exposure_unit);
+  ? 'Not established'
+  : esc(r.exposure_magnitude)+' '+esc(nice(r.exposure_unit));
+ const unsized=(r.exposure_magnitude==null&&(r.unsized_relationships||0))
+  ? esc(r.unsized_relationships)+' relationship'
+    +(r.unsized_relationships==1?'':'s')+' carry no size'
+  : '';
+ const mech=(r.mechanisms||[]).map(m=>esc(nice(m))).join(', ');
+ const field=(k,v)=>'<div class="sf"><span>'+k+'</span><b>'+v+'</b></div>';
  return '<div class="srow" data-event-ids="'+esc((r.event_ids||[]).join(' '))+'"'
-  +' title="Show the events behind this inference">'
-  +'<b>'+esc(r.sector)+'</b>'
-  +'<p>'+esc((r.mechanisms||[]).join(', ')||'mechanism unrecorded')+'</p>'
-  +'<small>'+esc(dirs.join('; '))+'</small>'
-  +'<small>severity '+esc(r.severity)+' \u00b7 evidence '+esc(r.evidence_confidence)
-  +' \u00b7 '+sized+'</small>'
-  +'<small>'+esc(r.events)+' event(s) \u2014 click for the documents</small></div>';
+  +' title="Show the documents behind this inference">'
+  +'<div class="shead"><b>'+esc(nice(r.sector))+'</b>'
+  +'<span class="sev sev-'+esc(String(r.severity||'').toLowerCase())+'">'
+  +esc(nice(r.severity))+'</span></div>'
+  +'<p class="smech">Identified exposure: '+(mech||'Not recorded')+'</p>'
+  +'<div class="sfields">'
+  +field('Potential impact',labels.join(', ')||'Not established')
+  +field('Severity',esc(nice(r.severity)))
+  +field('Evidence strength',esc(nice(r.evidence_confidence)))
+  +field('Exposure size',sized)
+  +field('Related events',esc(r.events))
+  +'</div>'
+  +(whys.length?'<p class="snote">Direction not established: '
+    +esc(whys.join('; '))+'.</p>':'')
+  +(unsized?'<p class="snote">'+unsized+'.</p>':'')
+  +'<p class="slink">Open the '+esc(r.events)+' supporting document'
+  +(r.events==1?'':'s')+'</p></div>';
 }
 
 /* Clickable evidence: open the rail entries this inference came from. An
@@ -701,9 +911,37 @@ function newsEvidence(it){
    fired `news_refresh` every 30s, which forced all eleven sources, in the
    web process, once per open browser tab. Acquisition is asked for
    explicitly by `news_acquire` and served by the worker. */
+/* How long the last re-projection actually took. The 30s interval was set
+   when a rebuild cost a couple of seconds; on a larger corpus it can cost
+   more than the interval itself, and a timer that fires faster than the work
+   completes leaves the console permanently rebuilding -- every view dimmed as
+   stale, every click queued behind an F2 refresh nobody asked for. The
+   channel still refreshes; it refreshes at a cadence this machine can
+   actually sustain, which is the honest interval rather than an aspirational
+   one. */
 if(typeof window.setInterval==='function') window.setInterval(()=>{
- if(!inflight&&data&&data.news&&data.news.mode==='current_news')
-  request('news_project',{});
+ if(inflight||!data||!data.news||data.news.mode!=='current_news')return;
+ /* Not while the guided demo is running: a rerun dims the page for seconds
+    and on a projector that reads as a fault rather than a refresh. The poll
+    resumes on the next tick after the demo stops; nothing is skipped
+    permanently and no freshness claim changes. */
+ if(demoAt>=0)return;
+ /* LIFECYCLE: the refresh belongs to the one surface that displays the
+    branch -- the console's SIGNAL FEED. Polling from a pillar view rebuilt
+    something nothing on screen was showing and re-rendered the component
+    to do it; polling behind an open workspace overlay did the same while
+    the user could not even see the result. The Intelligence Feed workspace
+    is excluded on purpose: it reads the news store directly through its
+    own adapter and does not consume this branch at all.
+    The poll resumes on the next tick; nothing is skipped permanently and
+    no freshness claim changes. */
+ let newsSurfaceVisible=active==='feed';
+ try{if(window.SERAPH_WS&&SERAPH_WS.isOpen())newsSurfaceVisible=false;}
+ catch(e){}
+ if(!newsSurfaceVisible)return;
+ if(Date.now()<nextNewsAt)return;
+ newsStartedAt=Date.now();
+ request('news_project',{});
 },30000);
 
 /* Asking for acquisition. Returns immediately -- the request is queued and
@@ -714,7 +952,113 @@ function requestAcquisition(){
 }
 window.SERAPH_REQUEST_ACQUISITION=requestAcquisition;
 
+/* VIEWPORT: the host iframe must be as tall as the BROWSER viewport,
+   not a hardcoded 1050px. Streamlit serves this component from the
+   app's own origin, so `window.parent.innerHeight` is readable; where
+   a deployment blocks it we fall back to the component's own height
+   and finally to the old constant, which is no worse than before.
+   Only a CHANGED value is sent: setting the height resizes the frame,
+   which fires our own resize handler, and resending unconditionally
+   would be a loop. */
+let lastFrameH=0;
+function viewportHeight(){
+ let h=0;
+ try{h=(window.parent&&window.parent.innerHeight)||0;}catch(e){h=0;}
+ if(!h)h=window.innerHeight||0;
+ /* 560 keeps the console usable if a pane is dragged very small. */
+ return Math.max(560,Math.round(h)-6);
+}
+function sizeFrame(){
+ const h=viewportHeight();
+ if(h===lastFrameH)return;
+ lastFrameH=h;
+ send('streamlit:setFrameHeight',{height:h});
+}
+window.addEventListener('resize',sizeFrame);
+/* The parent's resize is the one that matters and the component's own
+   resize does not always follow it, so poll cheaply as well. The
+   guard above means a steady viewport sends nothing. */
+if(typeof window.setInterval==='function')window.setInterval(sizeFrame,1500);
+
+/* ---------- the status strip ----------
+   This replaced a red banner that ran to three wrapped lines and ~170px of
+   every viewport. It carried a run hash, two full ISO timestamps, the
+   trading-calendar state, the feed string, the worker heartbeat age and a
+   paragraph explaining what a replay is -- on every page, permanently.
+
+   None of that is removed: it moves behind SYSTEM DETAILS, one click away,
+   inside the scrolling region. What stays on screen is the sentence a
+   viewer needs to read the rest of the page correctly, which is whether
+   this is a live reading or a replay and how old the data is.
+
+   The honest wording is derived from `liveness`, never asserted: when the
+   feed really is connected and publishable the strip says so. */
+function statusParts(){
+ const live=data.liveness||{};
+ const f=F();
+ const replay=!live.publishable_as_current;
+ const bits=[];
+ bits.push(replay?'Historical replay':'Live reading');
+ if(live.observed_at){
+  bits.push('Data through '+(f?f.when(live.observed_at,'date')
+    :live.observed_at));
+ }
+ if(replay&&live.observed_at&&f){
+  const age=f.ago(live.observed_at);
+  if(age)bits.push(age);
+ }
+ const feed=String(live.feed||'');
+ if(feed)bits.push(/not connected/i.test(feed)?'Feeds disconnected'
+   :'Feed connected');
+ return {replay:replay,text:bits.join('  \u00b7  ')};
+}
+
+function statusDetailRows(){
+ const live=data.liveness||{};
+ const rows=[];
+ rows.push(['Session type',live.publishable_as_current
+   ?'Live reading':'Historical replay of a stored observation']);
+ if(live.headline)rows.push(['Assessment',live.headline]);
+ if(live.note)rows.push(['Why',live.note]);
+ rows.push(['Observation timestamp',live.observed_at]);
+ rows.push(['Market',live.market_state]);
+ rows.push(['Data feed',live.feed]);
+ rows.push(['Run reference',data.run_id]);
+ rows.push(['Selected date',data.date]);
+ rows.push(['Role',data.role]);
+ rows.push(['News channel',newsStatusLine()]);
+ return rows.filter(r=>r[1]!=null&&r[1]!=='');
+}
+
+let statusOpen=false;
+function renderStatusStrip(){
+ const n=q('preview-banner');
+ if(!n)return;
+ const p=statusParts();
+ n.className=p.replay?'status-strip replay':'status-strip live';
+ n.innerHTML='<span class="sdot"></span><span class="stext">'+esc(p.text)
+  +'</span><button class="smore" id="status-more" aria-expanded="'
+  +(statusOpen?'true':'false')+'">'
+  +(statusOpen?'Hide details':'System details')+'</button>';
+ const btn=q('status-more');
+ if(btn)btn.onclick=()=>{statusOpen=!statusOpen;renderStatusStrip();
+   renderStatusPanel();};
+ renderStatusPanel();
+}
+
+function renderStatusPanel(){
+ let panel=q('status-panel');
+ if(!statusOpen){if(panel)panel.remove();return;}
+ if(!panel){panel=document.createElement('div');panel.id='status-panel';
+  const strip=q('preview-banner');
+  if(strip&&strip.parentNode)strip.parentNode.insertBefore(panel,
+    strip.nextSibling);}
+ panel.innerHTML='<div class="sp-inner">'
+  +statusDetailRows().map(r=>kv(r[0],r[1])).join('')+'</div>';
+}
+
 function show(view){active=view;if(!data)return;
+ if(view==='map')ensureNews();
  const home=ROLE_HOME[data.role]||'console';
  document.querySelector('main').style.display=view==='map'?'':'none';document.querySelectorAll('.vw').forEach(n=>n.classList.remove('show'));
  document.querySelectorAll('nav a').forEach(n=>n.classList.toggle('on',n.dataset.view===view));
@@ -731,15 +1075,20 @@ function show(view){active=view;if(!data)return;
   +view.toUpperCase()+(view===home?'  (landing route for this role)':'');
  if(view==='console'){q('viewConsole').classList.add('show');renderConsole();}else if(view==='pillars'){q('viewPillars').classList.add('show');renderPillars();}else if(view==='method'){q('viewMethod').classList.add('show');renderMethod();}else if(view!=='map'){
  q('viewExtra').classList.add('show');q('extra-title').textContent=view.toUpperCase();let html='';
- if(view==='feed'){const items=((data.news||{}).surfaces||{}).signals;
+ if(view==='feed'){ensureNews();const items=((data.news||{}).surfaces||{}).signals;
   html=card('SERAPH alert · persisted',esc(data.view.explanation))
    +((items&&items.status==='observed'&&items.items&&items.items.length)
      ?card('News feed · received sources',items.items.map(it=>
        kv(esc(it.event_type||'event'),esc(it.headline))
        +'<div class="ckv"><span>first seen</span><b>'+esc(it.first_seen_at)
        +'</b></div>'+newsEvidence(it)).join(''))
-     :card('News feed · separate subsystem',tag+q('signals').innerHTML));}
- if(view==='exposure')html=card('Current supplied portfolio',data.portfolio?json(data.portfolio):'No holdings supplied. Use TOOLS to calculate coverage.')+card('Original design preview',tag+q('exposure').innerHTML);
+     /* #signals carries either real acquired events or the explicit
+        not-attached message redesign_views.js writes. Neither is
+        fabricated, so neither is labelled as such. */
+     :card('News feed',q('signals').innerHTML));}
+ /* No fabricated example beneath the real answer: a reader comparing
+    an empty portfolio against an invented one learns nothing true. */
+ if(view==='exposure')html=card('Current supplied portfolio',data.portfolio?json(data.portfolio):'No holdings supplied. Open TOOLS to enter a portfolio and calculate its exposure.');
  if(view==='forecasts')html=data.role==='retail'?'Detailed model forecasts are available in the institutional and regulator views. See CONSOLE for the simplified warning.':table(data.predictions);
  if(view==='backtest')html='<p>Retrospective saved-run comparison; not a new fit or evidence of general predictive edge.</p>'+(data.report?table(data.report.retrospective_comparison):'Comparison details not available to this role.')+spark(data.history);
  if(view==='tools')html=tools();
@@ -758,8 +1107,100 @@ function show(view){active=view;if(!data)return;
  bindRoleActions(rolePanel);
  rolePanel.querySelectorAll('.role-news-evidence').forEach(button=>{
   button.onclick=()=>revealEvents((button.dataset.events||'').split(' ').filter(Boolean));});
- window.dispatchEvent(new Event('resize'));send('streamlit:setFrameHeight',{height:1050});}
- document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.view);});
+ window.dispatchEvent(new Event('resize'));sizeFrame();}
+/* ---------- the demonstrable path ----------
+   The navigation carried fourteen entries, several of which showed what
+   another entry already showed. Measured overlap, as a share of the
+   smaller view's own vocabulary:
+
+     EXPOSURE  93% inside WORKSPACE      PILLARS   62% inside HISTORICAL
+     FORECASTS 58% inside EARLY WARNING  CONSOLE   55% inside HISTORICAL
+
+   FORECASTS had 26 distinct words in it, EXPOSURE 40, PILLARS 42.
+
+   These six are hidden from the nav, NOT removed: every section, renderer
+   and test is untouched, and `show('pillars')` still works. Emptying this
+   set restores all fourteen buttons. */
+const FOLDED_VIEWS={
+ console:'HISTORICAL',          // same composite, same decomposition
+ pillars:'QUANTITATIVE RESEARCH LAB',
+ feed:'INTELLIGENCE FEED',      // same news store, the workspace is richer
+ exposure:'WORKSPACE',          // 93% of it is already there
+ forecasts:'EARLY WARNING',     // same forecast, with its threshold
+ method:'QUANTITATIVE RESEARCH LAB'};   // its Provenance section
+ document.querySelectorAll('nav a').forEach(a=>{
+  if(FOLDED_VIEWS[a.dataset.view]){a.hidden=true;a.style.display='none';return;}
+  a.onclick=e=>{e.preventDefault();demoStop();show(a.dataset.view);};});
+
+/* ---------- guided demo ----------
+   Walks the console hands-free so the operator can talk instead of click.
+   It drives the SAME show() the nav does, so a demo cannot reach a state a
+   visitor could not: there is no demo-only rendering path, no substituted
+   data and no bypassed gate. Stopping leaves the console on whatever view
+   it had reached, exactly as if it had been clicked there. */
+/* The walk visits only views that still have a button, so a viewer can
+   reach everything it showed them. CONSOLE, PILLARS, FEED and METHOD were
+   dropped from the sequence when they were folded into HISTORICAL, the
+   Research Lab and the Intelligence Feed. */
+const DEMO_STEPS=[
+ ['current',8000,'The live composite, and why it is withheld'],
+ ['map',9000,'Risk map over real NSE geography \u2014 four layers'],
+ ['overview',8000,'The archived decision, and how it was formed'],
+ ['warning',8000,'Forecast against its calibrated threshold'],
+ ['evaluation',8000,'Pre-registered design, and the ablation'],
+ ['tools',7000,'Portfolio exposure and the stress test'],
+ ['health',6000,'What is stale and what is broken']];
+let demoAt=-1,demoTimer=null,demoTick=null;
+function demoNode(id,tag){let n=q(id);if(!n){n=document.createElement(tag||'div');n.id=id;
+ document.body.appendChild(n);}return n;}
+function demoStop(){
+ if(demoAt<0)return;
+ demoAt=-1;clearTimeout(demoTimer);clearInterval(demoTick);demoTimer=demoTick=null;
+ const b=q('demo-btn');if(b){b.classList.remove('on');b.textContent='DEMO';}
+ const rail=q('demo-rail');if(rail)rail.style.width='0';
+ /* The crumb is rewritten by the next show(); nothing to restore. */}
+function demoDecorate(){
+ const step=DEMO_STEPS[demoAt];if(!step)return;
+ const crumb=q('route-crumb');if(!crumb)return;
+ crumb.innerHTML='<span style="color:var(--amber)">DEMO '+
+  String(demoAt+1).padStart(2,'0')+'/'+String(DEMO_STEPS.length).padStart(2,'0')+
+  '</span>  '+esc(crumb.textContent)+'  &middot;  '+esc(step[2])+
+  '  <span style="color:#4d4b46">(Esc to stop)</span>';}
+function demoShow(){
+ const step=DEMO_STEPS[demoAt];if(!step)return demoStop();
+ const [view,hold,caption]=step;
+ show(view);
+ /* The caption goes in the breadcrumb rather than a floating panel. The
+    component sets its own frame height (1050px), so anything anchored to the
+    bottom of this document sits below the fold on a normal window -- which
+    is exactly where a demo caption must never be. The crumb is already on
+    screen, and show() has just rewritten it, so this appends after. */
+ demoDecorate();
+ /* The rail reports elapsed time in THIS step, so a long step does not look
+    like a stall. Width is recomputed rather than animated once, because a
+    view swap can drop a CSS transition mid-flight. */
+ const rail=demoNode('demo-rail');const started=Date.now();
+ rail.style.width='0';
+ clearInterval(demoTick);
+ demoTick=setInterval(()=>{
+  const done=Math.min(1,(Date.now()-started)/hold);
+  rail.style.width=(done*100).toFixed(1)+'vw';},120);
+ demoTimer=setTimeout(()=>{
+  demoAt=(demoAt+1)%DEMO_STEPS.length;demoShow();},hold);}
+function demoStart(){
+ if(!data)return;
+ demoAt=0;
+ const b=q('demo-btn');if(b){b.classList.add('on');b.textContent='STOP';}
+ demoShow();}
+(function bindDemo(){
+ const b=q('demo-btn');
+ if(b)b.onclick=()=>{demoAt<0?demoStart():demoStop();};
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')return demoStop();
+  /* 'd' only when the operator is not typing into the holdings box. */
+  const t=e.target&&e.target.tagName;
+  if((e.key==='d'||e.key==='D')&&t!=='INPUT'&&t!=='TEXTAREA')
+   demoAt<0?demoStart():demoStop();});})();
  document.querySelector('.cta').textContent='VIEW BACKTEST';document.querySelector('.cta').onclick=()=>show('backtest');
  /* T03: a same-role click never waits for role inequality. It acknowledges
     at once and navigates to that role's landing route. */
@@ -786,7 +1227,8 @@ function show(view){active=view;if(!data)return;
    &&data.result.context.request_id===inflight.id;
  const contextMoved=inflight&&(inflight.context.run_id!==ctx.run_id
    ||inflight.context.date!==ctx.date||inflight.context.role!==ctx.role);
- if(inflight&&(inflight.op==='news_project'||inflight.op==='news_refresh'||inflight.op==='news_acquire')&&data.news&&data.news.as_of!==(previous&&previous.news&&previous.news.as_of)){clearInflight();setStatus('idle');}
+ if(inflight&&(inflight.op==='news_project'||inflight.op==='news_refresh'||inflight.op==='news_acquire')&&data.news&&data.news.as_of!==(previous&&previous.news&&previous.news.as_of)){
+  clearInflight();setStatus('idle');}
  /* The ERROR check comes first. A refused operation comes back with an
     `error` and no `kind`, and it carries the same `context.request_id` as
     a successful one -- so testing `answered` first reported a refusal as
@@ -823,25 +1265,27 @@ function show(view){active=view;if(!data)return;
  /* The liveness banner. CSRS is specified as a CURRENT market risk score, and
     every score this system can produce today comes from an archive. That has
     to be on screen, not in a caption. */
- const live=data.liveness;
- if(live){const n=q('preview-banner');
-  n.style.background=live.publishable_as_current?'#12301c':'#3a1518';
-  n.style.color=live.publishable_as_current?'#9ad8ae':'#ffb3ae';
-  n.innerHTML='<b>'+esc(live.headline)+'</b> — '+esc(live.note)
-   +' | observed '+esc(live.observed_at)+' · now '+esc(live.now)
-   +' · market '+esc(live.market_state)+' · feed: '+esc(live.feed)
-   +'<br>RUN '+esc(data.run_id.slice(0,16))+' · '+esc(data.date)+' · '
-   +esc(data.role.toUpperCase())
-   +' | '+newsStatusLine()+' | MARKET '+data.timestamp;}
- else q('preview-banner').textContent='RUN '+data.run_id.slice(0,16)+' · '+data.date+' · '+data.role.toUpperCase()+' | '+newsStatusLine()+' | MARKET '+data.timestamp;
+ renderStatusStrip();
+ renderTape();
  // Published for the detail card in index.html, which has its own single
  // writer and must not reach into `data` itself.
  try{window.SERAPH_NEWS_FRESHNESS=(data.news&&data.news.freshness)||null;}catch(e){}
  applyNewsLayer();
- if(data.news&&data.news.status!=='absent')renderNewsPanels();
+ if(data.news&&data.news.status!=='absent'&&!newsNotBuilt())renderNewsPanels();
  show(active);
+ if(demoAt>=0)demoDecorate();
+ /* ADDED WORKSPACES: the one call the console makes into them. They
+    read this payload and never write it, and a throw here is swallowed
+    so that a defect in an added workspace cannot take down the
+    fourteen views that have just finished rendering above. */
+ try{if(window.SERAPH_WS)SERAPH_WS.data(data);}
+ catch(e){try{console.error('[seraph-ws] payload hand-off',e);}catch(_){}}
+ /* RISK MAP's SOURCES mode is drawn by ws_command.js, which lives outside
+    this closure and needs the same payload. Published rather than passed
+    because the mode can be entered at any time, not only on render. */
+ try{window.SERAPH_LAST_PAYLOAD=data;}catch(e){}
  try{offerExportDownload(data.result);}catch(e){}});
- send('streamlit:componentReady',{apiVersion:1});send('streamlit:setFrameHeight',{height:1050});
+ send('streamlit:componentReady',{apiVersion:1});sizeFrame();
  /* Test seam. Inert in the browser: the harness must pre-declare the hook,
     so nothing is exposed unless a test asked for it. Used by
     tests/js/bridge_harness.mjs to drive the real request lifecycle rather

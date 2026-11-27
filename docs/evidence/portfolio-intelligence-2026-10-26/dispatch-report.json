@@ -1,0 +1,1332 @@
+{
+ "market_date": "2026-10-26",
+ "steps": {
+  "01_market_data": {
+   "ok": true,
+   "value": {
+    "latest_session": "2026-10-26",
+    "symbols_priced": 12,
+    "symbols_in_session": 2709,
+    "unpriced": [],
+    "prices": {
+     "AXISBANK": 1220.0,
+     "HDFCBANK": 688.05,
+     "ICICIBANK": 1403.0,
+     "INFY": 1166.0,
+     "ITC": 260.5,
+     "LT": 3680.0,
+     "MARUTI": 11220.0,
+     "RELIANCE": 1201.8,
+     "SBIN": 960.8,
+     "SUNPHARMA": 1740.0,
+     "TATASTEEL": 169.94,
+     "TCS": 2535.0
+    },
+    "source": "daily_prices (acquired corpus)"
+   }
+  },
+  "02_import_csv": {
+   "ok": true,
+   "value": {
+    "portfolio_id": "pf_3585b14a8e8d4a09",
+    "accepted": 12,
+    "rejected": 0,
+    "total_value": 6143921.0,
+    "snapshot": "snp_030c61cbcc314688",
+    "holdings": {
+     "positions": [
+      [
+       "AXISBANK",
+       488000.0,
+       400
+      ],
+      [
+       "HDFCBANK",
+       825660.0,
+       1200
+      ],
+      [
+       "ICICIBANK",
+       841800.0,
+       600
+      ],
+      [
+       "INFY",
+       408100.0,
+       350
+      ],
+      [
+       "ITC",
+       521000.0,
+       2000
+      ],
+      [
+       "LT",
+       441600.0,
+       120
+      ],
+      [
+       "MARUTI",
+       448800.0,
+       40
+      ],
+      [
+       "RELIANCE",
+       300450.0,
+       250
+      ],
+      [
+       "SBIN",
+       864720.0,
+       900
+      ],
+      [
+       "SUNPHARMA",
+       522000.0,
+       300
+      ],
+      [
+       "TATASTEEL",
+       25491.0,
+       150
+      ],
+      [
+       "TCS",
+       456300.0,
+       180
+      ]
+     ],
+     "with_sector": [
+      [
+       "AXISBANK",
+       488000.0,
+       400,
+       "FINANCIAL SERVICES"
+      ],
+      [
+       "HDFCBANK",
+       825660.0,
+       1200,
+       "FINANCIAL SERVICES"
+      ],
+      [
+       "ICICIBANK",
+       841800.0,
+       600,
+       "FINANCIAL SERVICES"
+      ],
+      [
+       "INFY",
+       408100.0,
+       350,
+       "INFORMATION TECHNOLOGY"
+      ],
+      [
+       "ITC",
+       521000.0,
+       2000,
+       "FAST MOVING CONSUMER GOODS"
+      ],
+      [
+       "LT",
+       441600.0,
+       120,
+       "CAPITAL GOODS"
+      ],
+      [
+       "MARUTI",
+       448800.0,
+       40,
+       "AUTOMOBILE AND AUTO COMPONENTS"
+      ],
+      [
+       "RELIANCE",
+       300450.0,
+       250,
+       "OIL GAS & CONSUMABLE FUELS"
+      ],
+      [
+       "SBIN",
+       864720.0,
+       900,
+       "FINANCIAL SERVICES"
+      ],
+      [
+       "SUNPHARMA",
+       522000.0,
+       300,
+       "HEALTHCARE"
+      ],
+      [
+       "TATASTEEL",
+       25491.0,
+       150,
+       "METALS & MINING"
+      ],
+      [
+       "TCS",
+       456300.0,
+       180,
+       "INFORMATION TECHNOLOGY"
+      ]
+     ]
+    }
+   }
+  },
+  "03_import_pdf": {
+   "ok": true,
+   "value": {
+    "portfolio_id": "pf_2ca9746dbb914c4a",
+    "pdf_bytes": 1367,
+    "accepted": 12,
+    "rejected": 0,
+    "total_value": 6143921.0,
+    "snapshot": "snp_9eb7b97ca45448bc",
+    "holdings": {
+     "positions": [
+      [
+       "AXISBANK",
+       488000.0,
+       400
+      ],
+      [
+       "HDFCBANK",
+       825660.0,
+       1200
+      ],
+      [
+       "ICICIBANK",
+       841800.0,
+       600
+      ],
+      [
+       "INFY",
+       408100.0,
+       350
+      ],
+      [
+       "ITC",
+       521000.0,
+       2000
+      ],
+      [
+       "LT",
+       441600.0,
+       120
+      ],
+      [
+       "MARUTI",
+       448800.0,
+       40
+      ],
+      [
+       "RELIANCE",
+       300450.0,
+       250
+      ],
+      [
+       "SBIN",
+       864720.0,
+       900
+      ],
+      [
+       "SUNPHARMA",
+       522000.0,
+       300
+      ],
+      [
+       "TATASTEEL",
+       25491.0,
+       150
+      ],
+      [
+       "TCS",
+       456300.0,
+       180
+      ]
+     ],
+     "with_sector": [
+      [
+       "AXISBANK",
+       488000.0,
+       400,
+       "Financial Services"
+      ],
+      [
+       "HDFCBANK",
+       825660.0,
+       1200,
+       "Financial Services"
+      ],
+      [
+       "ICICIBANK",
+       841800.0,
+       600,
+       "Financial Services"
+      ],
+      [
+       "INFY",
+       408100.0,
+       350,
+       "Information Technology"
+      ],
+      [
+       "ITC",
+       521000.0,
+       2000,
+       "Fast Moving Consumer Goods"
+      ],
+      [
+       "LT",
+       441600.0,
+       120,
+       "Construction"
+      ],
+      [
+       "MARUTI",
+       448800.0,
+       40,
+       "Automobile and Auto Components"
+      ],
+      [
+       "RELIANCE",
+       300450.0,
+       250,
+       "Oil Gas & Consumable Fuels"
+      ],
+      [
+       "SBIN",
+       864720.0,
+       900,
+       "Financial Services"
+      ],
+      [
+       "SUNPHARMA",
+       522000.0,
+       300,
+       "Healthcare"
+      ],
+      [
+       "TATASTEEL",
+       25491.0,
+       150,
+       "Metals & Mining"
+      ],
+      [
+       "TCS",
+       456300.0,
+       180,
+       "Information Technology"
+      ]
+     ]
+    }
+   }
+  },
+  "04_import_json": {
+   "ok": true,
+   "value": {
+    "portfolio_id": "pf_9ed206ac04a64eb8",
+    "accepted": 12,
+    "holdings": {
+     "positions": [
+      [
+       "AXISBANK",
+       488000.0,
+       400
+      ],
+      [
+       "HDFCBANK",
+       825660.0,
+       1200
+      ],
+      [
+       "ICICIBANK",
+       841800.0,
+       600
+      ],
+      [
+       "INFY",
+       408100.0,
+       350
+      ],
+      [
+       "ITC",
+       521000.0,
+       2000
+      ],
+      [
+       "LT",
+       441600.0,
+       120
+      ],
+      [
+       "MARUTI",
+       448800.0,
+       40
+      ],
+      [
+       "RELIANCE",
+       300450.0,
+       250
+      ],
+      [
+       "SBIN",
+       864720.0,
+       900
+      ],
+      [
+       "SUNPHARMA",
+       522000.0,
+       300
+      ],
+      [
+       "TATASTEEL",
+       25491.0,
+       150
+      ],
+      [
+       "TCS",
+       456300.0,
+       180
+      ]
+     ],
+     "with_sector": [
+      [
+       "AXISBANK",
+       488000.0,
+       400,
+       "FINANCIAL SERVICES"
+      ],
+      [
+       "HDFCBANK",
+       825660.0,
+       1200,
+       "FINANCIAL SERVICES"
+      ],
+      [
+       "ICICIBANK",
+       841800.0,
+       600,
+       "FINANCIAL SERVICES"
+      ],
+      [
+       "INFY",
+       408100.0,
+       350,
+       "INFORMATION TECHNOLOGY"
+      ],
+      [
+       "ITC",
+       521000.0,
+       2000,
+       "FAST MOVING CONSUMER GOODS"
+      ],
+      [
+       "LT",
+       441600.0,
+       120,
+       "CAPITAL GOODS"
+      ],
+      [
+       "MARUTI",
+       448800.0,
+       40,
+       "AUTOMOBILE AND AUTO COMPONENTS"
+      ],
+      [
+       "RELIANCE",
+       300450.0,
+       250,
+       "OIL GAS & CONSUMABLE FUELS"
+      ],
+      [
+       "SBIN",
+       864720.0,
+       900,
+       "FINANCIAL SERVICES"
+      ],
+      [
+       "SUNPHARMA",
+       522000.0,
+       300,
+       "HEALTHCARE"
+      ],
+      [
+       "TATASTEEL",
+       25491.0,
+       150,
+       "METALS & MINING"
+      ],
+      [
+       "TCS",
+       456300.0,
+       180,
+       "INFORMATION TECHNOLOGY"
+      ]
+     ]
+    }
+   }
+  },
+  "05_import_manual": {
+   "ok": true,
+   "value": {
+    "portfolio_id": "pf_22e6e59f0560419e",
+    "entries": 12,
+    "accepted": 12,
+    "holdings": {
+     "positions": [
+      [
+       "AXISBANK",
+       488000.0,
+       400
+      ],
+      [
+       "HDFCBANK",
+       825660.0,
+       1200
+      ],
+      [
+       "ICICIBANK",
+       841800.0,
+       600
+      ],
+      [
+       "INFY",
+       408100.0,
+       350
+      ],
+      [
+       "ITC",
+       521000.0,
+       2000
+      ],
+      [
+       "LT",
+       441600.0,
+       120
+      ],
+      [
+       "MARUTI",
+       448800.0,
+       40
+      ],
+      [
+       "RELIANCE",
+       300450.0,
+       250
+      ],
+      [
+       "SBIN",
+       864720.0,
+       900
+      ],
+      [
+       "SUNPHARMA",
+       522000.0,
+       300
+      ],
+      [
+       "TATASTEEL",
+       25491.0,
+       150
+      ],
+      [
+       "TCS",
+       456300.0,
+       180
+      ]
+     ],
+     "with_sector": [
+      [
+       "AXISBANK",
+       488000.0,
+       400,
+       "FINANCIAL SERVICES"
+      ],
+      [
+       "HDFCBANK",
+       825660.0,
+       1200,
+       "FINANCIAL SERVICES"
+      ],
+      [
+       "ICICIBANK",
+       841800.0,
+       600,
+       "FINANCIAL SERVICES"
+      ],
+      [
+       "INFY",
+       408100.0,
+       350,
+       "INFORMATION TECHNOLOGY"
+      ],
+      [
+       "ITC",
+       521000.0,
+       2000,
+       "FAST MOVING CONSUMER GOODS"
+      ],
+      [
+       "LT",
+       441600.0,
+       120,
+       "CAPITAL GOODS"
+      ],
+      [
+       "MARUTI",
+       448800.0,
+       40,
+       "AUTOMOBILE AND AUTO COMPONENTS"
+      ],
+      [
+       "RELIANCE",
+       300450.0,
+       250,
+       "OIL GAS & CONSUMABLE FUELS"
+      ],
+      [
+       "SBIN",
+       864720.0,
+       900,
+       "FINANCIAL SERVICES"
+      ],
+      [
+       "SUNPHARMA",
+       522000.0,
+       300,
+       "HEALTHCARE"
+      ],
+      [
+       "TATASTEEL",
+       25491.0,
+       150,
+       "METALS & MINING"
+      ],
+      [
+       "TCS",
+       456300.0,
+       180,
+       "INFORMATION TECHNOLOGY"
+      ]
+     ]
+    }
+   }
+  },
+  "06_methods_agree": {
+   "ok": true,
+   "value": {
+    "methods": [
+     "csv",
+     "json",
+     "manual",
+     "pdf"
+    ],
+    "positions_identical": {
+     "csv": true,
+     "json": true,
+     "manual": true,
+     "pdf": true
+    },
+    "all_positions_identical": true,
+    "sectors_identical": {
+     "csv": true,
+     "json": true,
+     "manual": true,
+     "pdf": false
+    },
+    "sectors_present": {
+     "csv": [
+      "AUTOMOBILE AND AUTO COMPONENTS",
+      "CAPITAL GOODS",
+      "FAST MOVING CONSUMER GOODS",
+      "FINANCIAL SERVICES",
+      "HEALTHCARE",
+      "INFORMATION TECHNOLOGY",
+      "METALS & MINING",
+      "OIL GAS & CONSUMABLE FUELS"
+     ],
+     "json": [
+      "AUTOMOBILE AND AUTO COMPONENTS",
+      "CAPITAL GOODS",
+      "FAST MOVING CONSUMER GOODS",
+      "FINANCIAL SERVICES",
+      "HEALTHCARE",
+      "INFORMATION TECHNOLOGY",
+      "METALS & MINING",
+      "OIL GAS & CONSUMABLE FUELS"
+     ],
+     "manual": [
+      "AUTOMOBILE AND AUTO COMPONENTS",
+      "CAPITAL GOODS",
+      "FAST MOVING CONSUMER GOODS",
+      "FINANCIAL SERVICES",
+      "HEALTHCARE",
+      "INFORMATION TECHNOLOGY",
+      "METALS & MINING",
+      "OIL GAS & CONSUMABLE FUELS"
+     ],
+     "pdf": [
+      "Automobile and Auto Components",
+      "Construction",
+      "Fast Moving Consumer Goods",
+      "Financial Services",
+      "Healthcare",
+      "Information Technology",
+      "Metals & Mining",
+      "Oil Gas & Consumable Fuels"
+     ]
+    },
+    "rows": 12,
+    "note": "symbol/quantity/value must match across every carrier; sector is compared separately because a PDF statement carries no sector column"
+   }
+  },
+  "07_sector_flags": {
+   "ok": true,
+   "value": {
+    "available": false,
+    "reason": null,
+    "sectors": [
+     {
+      "baseline_count": null,
+      "baseline_rate": null,
+      "baseline_sessions": 0,
+      "contributors": [],
+      "covered": false,
+      "declared_members": [
+       "HINDALCO",
+       "HINDZINC",
+       "NATIONALUM"
+      ],
+      "excluded_members": [
+       "HINDALCO",
+       "HINDZINC",
+       "NATIONALUM"
+      ],
+      "flag": null,
+      "manifests": [],
+      "observed_count": null,
+      "observed_sessions": 0,
+      "ratio": null,
+      "reason": "No complete common bar coverage or positive baseline",
+      "sector": "aluminium"
+     },
+     {
+      "baseline_count": null,
+      "baseline_rate": null,
+      "baseline_sessions": 0,
+      "contributors": [],
+      "covered": false,
+      "declared_members": [
+       "BHARATFORG",
+       "BOSCHLTD",
+       "EXIDEIND",
+       "MOTHERSON",
+       "SUNDRMFAST"
+      ],
+      "excluded_members": [
+       "BHARATFORG",
+       "BOSCHLTD",
+       "EXIDEIND",
+       "MOTHERSON",
+       "SUNDRMFAST"
+      ],
+      "flag": null,
+      "manifests": [],
+      "observed_count": null,
+      "observed_sessions": 0,
+      "ratio": null,
+      "reason": "No complete common bar coverage or positive baseline",
+      "sector": "auto_components"
+     },
+     {
+      "baseline_count": null,
+      "baseline_rate": null,
+      "baseline_sessions": 0,
+      "contributors": [],
+      "covered": false,
+      "declared_members": [
+       "AUROPHARMA",
+       "CIPLA",
+       "DRREDDY",
+       "LUPIN",
+       "SUNPHARMA",
+       "TORNTPHARM"
+      ],
+      "excluded_members": [
+       "AUROPHARMA",
+       "CIPLA",
+       "DRREDDY",
+       "LUPIN",
+       "SUNPHARMA",
+       "TORNTPHARM"
+      ],
+      "flag": null,
+      "manifests": [],
+      "observed_count": null,
+      "observed_sessions": 0,
+      "ratio": null,
+      "reason": "No complete common bar coverage or positive baseline",
+      "sector": "pharmaceuticals"
+     },
+     {
+      "baseline_count": null,
+      "baseline_rate": null,
+      "baseline_sessions": 0,
+      "contributors": [],
+      "covered": false,
+      "declared_members": [
+       "BORORENEW",
+       "INOXWIND",
+       "SUZLON",
+       "WEBELSOLAR"
+      ],
+      "excluded_members": [
+       "BORORENEW",
+       "INOXWIND",
+       "SUZLON",
+       "WEBELSOLAR"
+      ],
+      "flag": null,
+      "manifests": [],
+      "observed_count": null,
+      "observed_sessions": 0,
+      "ratio": null,
+      "reason": "No complete common bar coverage or positive baseline",
+      "sector": "solar"
+     },
+     {
+      "baseline_count": null,
+      "baseline_rate": null,
+      "baseline_sessions": 0,
+      "contributors": [],
+      "covered": false,
+      "declared_members": [
+       "JINDALSTEL",
+       "JSWSTEEL",
+       "SAIL",
+       "TATASTEEL"
+      ],
+      "excluded_members": [
+       "JINDALSTEL",
+       "JSWSTEEL",
+       "SAIL",
+       "TATASTEEL"
+      ],
+      "flag": null,
+      "manifests": [],
+      "observed_count": null,
+      "observed_sessions": 0,
+      "ratio": null,
+      "reason": "No complete common bar coverage or positive baseline",
+      "sector": "steel"
+     }
+    ],
+    "flags": {},
+    "mode": "decision_time"
+   }
+  },
+  "08_analysis_engine": {
+   "ok": true,
+   "value": {
+    "portfolio_id": "pf_3585b14a8e8d4a09",
+    "context": {
+     "portfolio_id": "pf_3585b14a8e8d4a09",
+     "snapshot_id": "snp_030c61cbcc314688",
+     "basis": "current",
+     "effective_at": "2026-10-26T10:00:00+05:30"
+    },
+    "exposedPct": 0.0,
+    "coveredPct": 0.0,
+    "uncoveredPct": 100.0,
+    "totalValue": 6143921.0,
+    "bySector": [
+     {
+      "sectorId": "FINANCIAL SERVICES",
+      "pct": 49.157207587792875,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "sectorId": "INFORMATION TECHNOLOGY",
+      "pct": 14.069191319354529,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "sectorId": "HEALTHCARE",
+      "pct": 8.496202994797622,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "sectorId": "FAST MOVING CONSUMER GOODS",
+      "pct": 8.479926743849735,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "sectorId": "AUTOMOBILE AND AUTO COMPONENTS",
+      "pct": 7.304781425412208,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "sectorId": "CAPITAL GOODS",
+      "pct": 7.187592418587413,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "sectorId": "OIL GAS & CONSUMABLE FUELS",
+      "pct": 4.890199597292999,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "sectorId": "METALS & MINING",
+      "pct": 0.4148979129126172,
+      "flag": "none",
+      "covered": false
+     }
+    ],
+    "byHolding": [
+     {
+      "symbol": "SBIN",
+      "sectorId": "FINANCIAL SERVICES",
+      "exposurePct": 14.074399719657853,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "symbol": "ICICIBANK",
+      "sectorId": "FINANCIAL SERVICES",
+      "exposurePct": 13.701348047932257,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "symbol": "HDFCBANK",
+      "sectorId": "FINANCIAL SERVICES",
+      "exposurePct": 13.438649357633341,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "symbol": "SUNPHARMA",
+      "sectorId": "HEALTHCARE",
+      "exposurePct": 8.496202994797622,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "symbol": "ITC",
+      "sectorId": "FAST MOVING CONSUMER GOODS",
+      "exposurePct": 8.479926743849735,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "symbol": "AXISBANK",
+      "sectorId": "FINANCIAL SERVICES",
+      "exposurePct": 7.942810462569424,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "symbol": "TCS",
+      "sectorId": "INFORMATION TECHNOLOGY",
+      "exposurePct": 7.42685330752137,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "symbol": "MARUTI",
+      "sectorId": "AUTOMOBILE AND AUTO COMPONENTS",
+      "exposurePct": 7.304781425412208,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "symbol": "LT",
+      "sectorId": "CAPITAL GOODS",
+      "exposurePct": 7.187592418587413,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "symbol": "INFY",
+      "sectorId": "INFORMATION TECHNOLOGY",
+      "exposurePct": 6.64233801183316,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "symbol": "RELIANCE",
+      "sectorId": "OIL GAS & CONSUMABLE FUELS",
+      "exposurePct": 4.890199597292999,
+      "flag": "none",
+      "covered": false
+     },
+     {
+      "symbol": "TATASTEEL",
+      "sectorId": "METALS & MINING",
+      "exposurePct": 0.4148979129126172,
+      "flag": "none",
+      "covered": false
+     }
+    ],
+    "exposure_state": {
+     "state": "no_coverage",
+     "headline": "not measured \u2014 the FR14 detectors do not cover any holding in this portfolio, so no exposure figure exists. This is not an exposure of zero",
+     "display": null,
+     "exposedPct_raw": 0.0,
+     "uncoveredPct": 100.0,
+     "measurable": false
+    },
+    "concentration": {
+     "available": true,
+     "positions": 12,
+     "topHoldingSymbol": "SBIN",
+     "topHoldingPct": 14.0744,
+     "top3Pct": 41.2144,
+     "top5Pct": 58.1905,
+     "hhi": 0.100198,
+     "effectivePositions": 9.98,
+     "sectors": 8,
+     "topSectorId": "FINANCIAL SERVICES",
+     "topSectorPct": 49.1572,
+     "basis": "value shares of the supplied holdings at the stated market date; descriptive, with no threshold applied and no flag consulted"
+    },
+    "warnings": [
+     {
+      "code": "PARTIAL_COVERAGE",
+      "message": "100.0% of portfolio value sits in sectors with no FR14 micro-flag available \u2014 that share is neither flagged nor cleared",
+      "context": {
+       "uncoveredPct": 100.0,
+       "sectors": "AUTOMOBILE AND AUTO COMPONENTS,CAPITAL GOODS,FAST MOVING CONSUMER GOODS,FINANCIAL SERVICES,HEALTHCARE,INFORMATION TECHNOLOGY,METALS & MINING,OIL GAS & CONSUMABLE FUELS"
+      }
+     }
+    ]
+   }
+  },
+  "09_quality_and_warnings": {
+   "ok": true,
+   "value": {
+    "summary": [],
+    "findings": {
+     "unpriced": [],
+     "unknown": [],
+     "zero_valued": [],
+     "unclassified": [],
+     "checked_symbols": true,
+     "notes": []
+    },
+    "unsupported_security": {
+     "findings": {
+      "unpriced": [],
+      "unknown": [
+       "NOTAREALSYMBOL"
+      ],
+      "zero_valued": [],
+      "unclassified": [
+       "NOTAREALSYMBOL"
+      ],
+      "checked_symbols": true,
+      "notes": []
+     },
+     "summary": [
+      "1 symbol(s) are not in the price corpus \u2014 NOTAREALSYMBOL. They were accepted at the value supplied in the file; nothing verified that they exist",
+      "1 holding(s) carry no sector and group under UNCLASSIFIED, so no sector flag can reach them"
+     ]
+    },
+    "coverage": {
+     "portfolio_sectors": [
+      "AUTOMOBILE AND AUTO COMPONENTS",
+      "CAPITAL GOODS",
+      "FAST MOVING CONSUMER GOODS",
+      "FINANCIAL SERVICES",
+      "HEALTHCARE",
+      "INFORMATION TECHNOLOGY",
+      "METALS & MINING",
+      "OIL GAS & CONSUMABLE FUELS"
+     ],
+     "flag_sectors": [],
+     "overlap": [],
+     "addressable": false,
+     "flags_present": false,
+     "reason": "no FR14 flags were available at this decision, so nothing could be flagged"
+    },
+    "analysable": 12,
+    "withheld": [],
+    "accepted": 12,
+    "corpus_checked": true,
+    "corpus_symbols": 2709
+   }
+  },
+  "10_change_reruns": {
+   "ok": true,
+   "value": {
+    "backdated_commit_ignored": {
+     "total": 6143921.0,
+     "holdings": 12,
+     "unchanged": true,
+     "why": "committed at 09:00 IST while the 10:00 IST snapshot was already in force; current_holdings takes the latest effective_at that is not in the future"
+    },
+    "before": {
+     "total": 6143921.0,
+     "exposedPct": 0.0,
+     "holdings": 12,
+     "sectors": {
+      "FINANCIAL SERVICES": 49.1572,
+      "INFORMATION TECHNOLOGY": 14.0692,
+      "HEALTHCARE": 8.4962,
+      "FAST MOVING CONSUMER GOODS": 8.4799,
+      "AUTOMOBILE AND AUTO COMPONENTS": 7.3048,
+      "CAPITAL GOODS": 7.1876,
+      "OIL GAS & CONSUMABLE FUELS": 4.8902,
+      "METALS & MINING": 0.4149
+     }
+    },
+    "after": {
+     "total": 9357461.0,
+     "exposedPct": 0.0,
+     "holdings": 11,
+     "sectors": {
+      "AUTOMOBILE AND AUTO COMPONENTS": 47.9617,
+      "FINANCIAL SERVICES": 23.4521,
+      "INFORMATION TECHNOLOGY": 9.2375,
+      "HEALTHCARE": 5.5784,
+      "FAST MOVING CONSUMER GOODS": 5.5677,
+      "CAPITAL GOODS": 4.7192,
+      "OIL GAS & CONSUMABLE FUELS": 3.2108,
+      "METALS & MINING": 0.2724
+     }
+    },
+    "changed": {
+     "total": true,
+     "holding_count": true,
+     "sector_mix": true
+    },
+    "concentration_before": {
+     "available": true,
+     "positions": 12,
+     "topHoldingSymbol": "SBIN",
+     "topHoldingPct": 14.0744,
+     "top3Pct": 41.2144,
+     "top5Pct": 58.1905,
+     "hhi": 0.100198,
+     "effectivePositions": 9.98,
+     "sectors": 8,
+     "topSectorId": "FINANCIAL SERVICES",
+     "topSectorPct": 49.1572,
+     "basis": "value shares of the supplied holdings at the stated market date; descriptive, with no threshold applied and no flag consulted"
+    },
+    "concentration_after": {
+     "available": true,
+     "positions": 11,
+     "topHoldingSymbol": "MARUTI",
+     "topHoldingPct": 47.9617,
+     "top3Pct": 66.1987,
+     "top5Pct": 77.3449,
+     "hhi": 0.263142,
+     "effectivePositions": 3.8,
+     "sectors": 8,
+     "topSectorId": "AUTOMOBILE AND AUTO COMPONENTS",
+     "topSectorPct": 47.9617,
+     "basis": "value shares of the supplied holdings at the stated market date; descriptive, with no threshold applied and no flag consulted"
+    },
+    "snapshots": [
+     {
+      "snapshot_id": "snp_0ec16ac9d5de4784",
+      "effective_at": "2026-10-26T09:00:00+05:30",
+      "created_at": "2026-10-26T21:52:17+05:30",
+      "import_id": "imp_26db35f6e85f47af",
+      "note": "E2E mutation back-dated: must NOT become current"
+     },
+     {
+      "snapshot_id": "snp_030c61cbcc314688",
+      "effective_at": "2026-10-26T10:00:00+05:30",
+      "created_at": "2026-10-26T21:52:15+05:30",
+      "import_id": "imp_04c15966c38d4390",
+      "note": null
+     },
+     {
+      "snapshot_id": "snp_082c8cf4b02c4327",
+      "effective_at": "2026-10-26T15:45:00+05:30",
+      "created_at": "2026-10-26T21:52:17+05:30",
+      "import_id": "imp_d2383d274fb64b42",
+      "note": "E2E mutation: HDFCBANK sold, MARUTI 40->400"
+     }
+    ]
+   }
+  },
+  "11_failure_cases": {
+   "ok": true,
+   "value": {
+    "missing_price": {
+     "raised": false,
+     "value": "{'kind': 'ws_preview', 'value': {'import_id': 'imp_06d553d2b2c246e8', 'source_name': 'nopx.csv', 'raw_hash': '4a74edaca99fb69dd8c0944381f20fd498477df6e5a18c3febe1fec05015508b', 'base_currency': 'INR', 'accepted': 1, 'rejected': 0, 'total_value': 0.0, 'duplicates_merged': [], 'rejected_rows': [], 'warnings': ['1 holding(s) have no value and no price (RELIANCE): they contribute 0 to the total and wi"
+    },
+    "unsupported_security": {
+     "raised": false,
+     "value": "{'kind': 'ws_preview', 'value': {'import_id': 'imp_f039462dc39047a8', 'source_name': 'unknown.csv', 'raw_hash': 'e382394d0d3d464de8670ad097c0b1049b7f30af340c07d7eed6074f9441e8d9', 'base_currency': 'INR', 'accepted': 1, 'rejected': 0, 'total_value': 1000.0, 'duplicates_merged': [], 'rejected_rows': [], 'warnings': [], 'asset_scope': 'long_only_equity_and_cash'}, 'identity': {'identity': 'local-demo"
+    },
+    "malformed_csv": {
+     "raised": false,
+     "value": "{'kind': 'ws_preview', 'value': {'import_id': 'imp_3b67ed2fa449458f', 'source_name': 'junk.csv', 'raw_hash': 'de067e728d790828f7ceb406251f154353775b2f6d03524048577351d128288e', 'base_currency': 'INR', 'accepted': 0, 'rejected': 0, 'total_value': 0, 'duplicates_merged': [], 'rejected_rows': [], 'warnings': ['no row was accepted; nothing would be saved'], 'asset_scope': 'long_only_equity_and_cash'},"
+    },
+    "corrupt_pdf": {
+     "raised": true,
+     "error": "ValueError: that file could not be read as a PDF (PdfStreamError: Stream has ended unexpectedly). Nothing was imported"
+    },
+    "scanned_pdf_no_text": {
+     "raised": true,
+     "error": "ValueError: no holding lines were recognised in that PDF. The reader accepts lines of SYMBOL followed by numbers; a scanned statement has no text layer and cannot be read at all"
+    },
+    "empty_upload": {
+     "raised": true,
+     "error": "ValueError: Paste or upload CSV/JSON/PDF holdings first"
+    },
+    "oversized_upload": {
+     "raised": true,
+     "error": "ValueError: That upload is larger than this release supports"
+    },
+    "permission_other_role": {
+     "raised": true,
+     "error": "ValueError: The active portfolio belongs to another role"
+    },
+    "stale_request": {
+     "raised": true,
+     "error": "ValueError: Stale request: select the current run/date and retry"
+    },
+    "duplicate_snapshot_time": {
+     "raised": true,
+     "error": "ValueError: a snapshot already exists at 2026-10-26T10:00:00+05:30; snapshots are append-only, so record a different effective time"
+    },
+    "zerodha_unconfirmed": {
+     "raised": true,
+     "error": "ValueError: Reading your Zerodha holdings needs explicit confirmation: it fetches your real positions from your broker account. Tick the box and press Import again"
+    },
+    "tradingview_portfolio_url": {
+     "raised": true,
+     "error": "ValueError: not a TradingView watchlist URL. Expected https://www.tradingview.com/watchlists/<id>/ . Note that TradingView PORTFOLIOS cannot be shared by URL at all; only watchlists can, and a watchlist carries no quantities"
+    }
+   }
+  },
+  "12_tradingview_live": {
+   "ok": true,
+   "value": {
+    "url": "https://www.tradingview.com/watchlists/349293337/",
+    "reachable": true,
+    "symbols": 0,
+    "first": [],
+    "portfolio_ready": false,
+    "reason": "a TradingView watchlist carries symbols and no quantities, so it cannot by itself be a portfolio. Supply quantities for these symbols to make one",
+    "verification": {
+     "supported": true,
+     "verified": false,
+     "finding": "NOT verified against live NSE data. The extraction regex matches `NSE:`/`BSE:` prefixes; the only NSE watchlists found (shared November 2023, in.tradingview.com/watchlists/123274672 and siblings) now return 404 in both a browser and a direct fetch \u2014 TradingView revokes a shared link when the owner turns sharing off. The *structure* is confirmed on genuine data: the same `EXCHANGE:SYMBOL` pattern pulled 99 distinct symbols out of a live page on US exchanges. Only the exchange token is untested. Supply a live shared NSE watchlist link to close this."
+    }
+   }
+  },
+  "13_zerodha_live": {
+   "ok": true,
+   "value": {
+    "reached_broker": true,
+    "rows": 0,
+    "skipped": [],
+    "note": "read-only import from GET /portfolio/holdings. Values are quantity x last_price as Kite reported them at fetch time, not a SERAPH valuation; Kite carries no sector, so holdings arrive unclassified"
+   }
+  },
+  "14_csrs_and_flag_blockers": {
+   "ok": true,
+   "value": {
+    "csrs": {
+     "available": true,
+     "value": 0.08998820433717573,
+     "ci": [
+      -0.537280848536312,
+      0.7172572572106634
+     ],
+     "mask": [
+      false,
+      true,
+      false
+     ],
+     "stream": "live",
+     "as_of": "2026-10-26T10:10:05+05:30",
+     "computed_at": "2026-10-26T15:05:06+05:30",
+     "publication_state": "withheld",
+     "publishable": false,
+     "publication_reasons": [
+      "warmup_incomplete",
+      "bar:ADANIENT:not_known_at_cutoff",
+      "bar:ADANIGREEN:not_known_at_cutoff",
+      "bar:ADANIPORTS:not_known_at_cutoff"
+     ],
+     "blocker": "scored but withheld; see publication_reasons"
+    },
+    "fr14_sector_flags": {
+     "available": false,
+     "flags": {},
+     "baskets": 5,
+     "blocker_by_reason": {
+      "No complete common bar coverage or positive baseline": [
+       "aluminium",
+       "auto_components",
+       "pharmaceuticals",
+       "solar",
+       "steel"
+      ]
+     },
+     "consequence": "with no micro-flag, exposedPct is not a measurement; exposure_state reports no_coverage and the frontend prints the headline instead of a 0%"
+    }
+   }
+  },
+  "15_frontend_render": {
+   "ok": true,
+   "value": {
+    "html_bytes": 13301,
+    "written": "C:\\Users\\Arlop\\AppData\\Local\\Temp\\claude\\C--Users-Arlop-Downloads-SERAPH-VARYA-SERAPH-Varya\\be539a0b-1f8f-43a0-8039-bb589e2d3b7a\\scratchpad\\workspace_render.html",
+    "checks": {
+     "intelligence_panel": true,
+     "concentration_table": true,
+     "sector_risk_table": true,
+     "exposure_by_holding": true,
+     "headline_present": true,
+     "largest_holding_shown": true,
+     "no_misleading_zero": true,
+     "warnings_rendered": true
+    },
+    "all_checks_pass": true,
+    "analysis_available": true,
+    "exposure_headline": "not measured \u2014 the FR14 detectors do not cover any holding in this portfolio, so no exposure figure exists. This is not an exposure of zero",
+    "concentration": {
+     "available": true,
+     "positions": 11,
+     "topHoldingSymbol": "MARUTI",
+     "topHoldingPct": 47.9617,
+     "top3Pct": 66.1987,
+     "top5Pct": 77.3449,
+     "hhi": 0.263142,
+     "effectivePositions": 3.8,
+     "sectors": 8,
+     "topSectorId": "AUTOMOBILE AND AUTO COMPONENTS",
+     "topSectorPct": 47.9617,
+     "basis": "value shares of the supplied holdings at the stated market date; descriptive, with no threshold applied and no flag consulted"
+    },
+    "warnings": [
+     {
+      "code": "PARTIAL_COVERAGE",
+      "message": "100.0% of portfolio value sits in sectors with no FR14 micro-flag available \u2014 that share is neither flagged nor cleared",
+      "context": {
+       "uncoveredPct": 100.0,
+       "sectors": "AUTOMOBILE AND AUTO COMPONENTS,CAPITAL GOODS,FAST MOVING CONSUMER GOODS,FINANCIAL SERVICES,HEALTHCARE,INFORMATION TECHNOLOGY,METALS & MINING,OIL GAS & CONSUMABLE FUELS"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

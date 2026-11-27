@@ -129,7 +129,7 @@ def composite_status(session: dict, live_path=None) -> dict:
     scored = [p for p in pillars if p["value"] is not None]
     absent = [p for p in pillars if p["value"] is None]
     missing = dict(
-        value=None, available=False,
+        value=None, available=False, stream=None,
         reason=("no composite has been computed for this session. "
                 "`python scripts/score_completed_sessions.py --commit` "
                 "replays the daily vintages through the official engine"),
@@ -144,19 +144,33 @@ def composite_status(session: dict, live_path=None) -> dict:
 
     from seraph.live.store import LiveStore
 
-    decision = LiveStore(path, stream_id="replay").latest_decision()
+    # Prefer a GENUINE live decision. This read the `replay` stream
+    # unconditionally, so a decision committed by the live loop could never
+    # reach CURRENT -- the view kept showing the last REPLAYED session, which
+    # is exactly the unrelated-historical-replay substitution it exists to
+    # avoid. The replay stream remains the fallback, so while no live decision
+    # has ever been committed the behaviour is unchanged; `stream` below says
+    # which one is on screen so the two are never conflated.
+    decision, stream = None, None
+    for candidate in ("live", "replay"):
+        decision = LiveStore(path, stream_id=candidate).latest_decision()
+        if decision is not None:
+            stream = candidate
+            break
     if decision is None:
         return missing
     point = ((decision.get("payload") or {}).get("csrs")) or {}
     value = point.get("csrs")
     if not isinstance(value, (int, float)):
-        return dict(missing, reason=(
+        return dict(missing, stream=stream, reason=(
             "the latest scored decision carries no numeric CSRS"))
 
     payload = decision.get("payload") or {}
     return dict(
         value=float(value),
         available=True,
+        stream=stream,
+        is_live=(stream == "live"),
         ci_lower=point.get("ci_lower"), ci_upper=point.get("ci_upper"),
         alert_level=point.get("alert_level"),
         variance=point.get("variance"),
@@ -167,6 +181,12 @@ def composite_status(session: dict, live_path=None) -> dict:
         computed_at=decision.get("computed_at"),
         publication_state=decision.get("publication_state"),
         publishable=decision.get("publication_state") == "current",
+        # The gate records WHY it refused. Carrying it means the view can
+        # state the reason instead of inferring one -- a live decision is
+        # withheld for warm-up or unknown bars, never for "being a replay".
+        publication_mode=(payload.get("publication") or {}).get("mode"),
+        publication_reasons=list(
+            (payload.get("publication") or {}).get("reasons") or []),
         warnings=payload.get("warnings") or [],
         scored=[p["name"] for p in scored],
         absent=[(p["name"], p.get("absence") or "not emitted") for p in absent],

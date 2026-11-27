@@ -1,0 +1,102 @@
+{
+  "title": "SERAPH / THE OBSERVATORY",
+  "duration_seconds": 73.125,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "kind": "Original cinematic concept trailer with actual software inserts",
+  "concept_scenes": "AI-generated orbital artwork and original procedural geometry, waves, particles and links are illustrative, not market observations.",
+  "actual_scenes": [
+    "software",
+    "evidence"
+  ],
+  "source_capture_date": "2026-11-18",
+  "scenes": [
+    {
+      "name": "ignition",
+      "start": 0.0,
+      "end": 4.583333333333333,
+      "frames": 110
+    },
+    {
+      "name": "horizon",
+      "start": 4.583333333333333,
+      "end": 11.416666666666666,
+      "frames": 164
+    },
+    {
+      "name": "connections",
+      "start": 11.416666666666666,
+      "end": 16.0,
+      "frames": 110
+    },
+    {
+      "name": "network",
+      "start": 16.0,
+      "end": 22.875,
+      "frames": 165
+    },
+    {
+      "name": "lenses",
+      "start": 22.875,
+      "end": 29.708333333333332,
+      "frames": 164
+    },
+    {
+      "name": "hawkes",
+      "start": 29.708333333333332,
+      "end": 34.291666666666664,
+      "frames": 110
+    },
+    {
+      "name": "rmt",
+      "start": 34.291666666666664,
+      "end": 38.875,
+      "frames": 110
+    },
+    {
+      "name": "hamilton",
+      "start": 38.875,
+      "end": 43.416666666666664,
+      "frames": 109
+    },
+    {
+      "name": "software",
+      "start": 43.416666666666664,
+      "end": 48.0,
+      "frames": 110
+    },
+    {
+      "name": "evidence",
+      "start": 48.0,
+      "end": 54.875,
+      "frames": 165
+    },
+    {
+      "name": "convergence",
+      "start": 54.875,
+      "end": 61.708333333333336,
+      "frames": 164
+    },
+    {
+      "name": "rupture",
+      "start": 61.708333333333336,
+      "end": 64.0,
+      "frames": 55
+    },
+    {
+      "name": "reveal",
+      "start": 64.0,
+      "end": 70.875,
+      "frames": 165
+    },
+    {
+      "name": "end",
+      "start": 70.875,
+      "end": 73.125,
+      "frames": 54
+    }
+  ]
+}

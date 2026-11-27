@@ -263,6 +263,32 @@ def register_command(*, python: str, script: str, task_name: str = TASK_NAME,
     ]
 
 
+def power_command(task_name: str = TASK_NAME) -> list[str]:
+    """Clear the battery restriction `schtasks` cannot express.
+
+    `schtasks /create` has no switch for `DisallowStartIfOnBatteries`, and the
+    Task Scheduler default is `True`. So a task registered the way
+    `register_command` registers it refuses to start on an unplugged laptop
+    and returns 0x800710E0 ("the operator or administrator has refused the
+    request") -- which is exactly what this task did on 2026-10-24, after
+    which it silently did not run again.
+
+    `StartWhenAvailable` is set in the same call and is not an alternative to
+    the battery switches: without it a pass missed while the machine was
+    asleep or off is simply skipped rather than caught up when it wakes.
+
+    Returned rather than run, like every other command here, so the exact
+    argv can be asserted in a test and shown before anything is changed.
+    """
+    return [
+        "powershell", "-NoProfile", "-NonInteractive", "-Command",
+        f"$s = New-ScheduledTaskSettingsSet -StartWhenAvailable "
+        f"-AllowStartIfOnBatteries -DontStopIfGoingOnBatteries "
+        f"-MultipleInstances IgnoreNew; "
+        f"Set-ScheduledTask -TaskName '{task_name}' -Settings $s | Out-Null",
+    ]
+
+
 def query_command(task_name: str = TASK_NAME) -> list[str]:
     return ["schtasks", "/query", "/tn", task_name, "/v", "/fo", "LIST"]
 

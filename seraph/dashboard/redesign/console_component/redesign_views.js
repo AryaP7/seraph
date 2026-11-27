@@ -59,6 +59,12 @@
       } else if ((m = name.match(/^data-rd-field-(.+)$/))) {
         var node = document.getElementById(attr.value);
         args[m[1]] = node ? node.value : '';
+      } else if ((m = name.match(/^data-rd-checked-(.+)$/))) {
+        /* A checkbox's .value is "on" whether or not it is ticked, so a
+           consent box read through data-rd-field would send "on" from an
+           UNTICKED box. This sends the actual boolean. */
+        var box = document.getElementById(attr.value);
+        args[m[1]] = !!(box && box.checked);
       } else if ((m = name.match(/^data-rd-number-(.+)$/))) {
         var num = document.getElementById(attr.value);
         args[m[1]] = num ? Number(num.value) : null;
@@ -80,10 +86,21 @@
         resolve(null);
         return;
       }
+      var file = input.files[0];
       var reader = new FileReader();
-      reader.onload = function () { resolve(String(reader.result)); };
       reader.onerror = function () { reject(reader.error); };
-      reader.readAsText(input.files[0]);
+      /* A PDF is bytes, not text. Reading one with readAsText mangles it at
+         the first byte that is not valid UTF-8, and the parser then sees
+         replacement characters rather than a statement -- so a broker PDF
+         must travel as base64 and be decoded server side. The data: URL
+         carries its own media type, which is what the backend keys on. */
+      if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') {
+        reader.onload = function () { resolve(String(reader.result)); };
+        reader.readAsDataURL(file);
+      } else {
+        reader.onload = function () { resolve(String(reader.result)); };
+        reader.readAsText(file);
+      }
     });
   }
 
@@ -115,8 +132,15 @@
           /* A file-bearing control resolves its reads first, so the request
              carries the body rather than a promise. */
           var reads = picked.files.map(function (f) {
-            return readFile(document.getElementById(f.id)).then(function (text) {
+            var node = document.getElementById(f.id);
+            return readFile(node).then(function (text) {
               picked.args[f.key] = text;
+              /* The real filename, so the stored import says what was
+                 actually uploaded rather than the literal "upload", and so
+                 the backend can tell a statement from a spreadsheet. */
+              if (node && node.files && node.files.length) {
+                picked.args.source_name = node.files[0].name;
+              }
             });
           });
           Promise.all(reads).then(function () {
@@ -227,7 +251,16 @@
     var assetCount = document.getElementById('acount');
     var items = ((surfaces.assets || {}).items) || [];
     if (assetBody) {
-      if (!attached) {
+      if (news.status === 'not_built') {
+        /* This branch addressed `crawl` and `label`, which belong to the
+           footer and are not declared until further down the function, so
+           every render threw here and nothing after it ran — including the
+           payload hand-off. It sets the asset panel, which is the thing
+           this block is about. */
+        assetBody.innerHTML = '<p class="rd-reason">Registered facilities '
+          + 'load with the news channel. Open SIGNAL FEED to attach it.</p>';
+        text(assetCount, 'LOADS ON DEMAND');
+      } else if (!attached) {
         assetBody.innerHTML = '<p class="rd-reason">News channel not attached '
           + 'to this view, so no registered assets are listed. That is a '
           + 'property of this view, not of the channel.</p>';
@@ -238,19 +271,70 @@
           + 'not a missing one.</p>';
         text(assetCount, '0 SITES');
       } else {
-        assetBody.innerHTML = items.slice(0, 40).map(function (a) {
-          var cap = (a.capacity == null) ? ''
-            : (' · ' + a.capacity + ' ' + (a.capacity_unit || ''));
-          return '<div class="ckv"><span>' + esc(a.name || a.asset_id)
-            + '</span><b>' + esc(a.kind || '') + cap + '</b></div>';
-        }).join('');
+        /* A row read "Ramagundam | power_station · 2600 MW" — the kind as
+           a database token, the capacity welded to it, and no indication
+           of who runs it or where the record came from. The registry
+           carries name, kind, operator, capacity and a source URL for
+           every entry, so all of it is shown, separated. */
+        var f = window.SERAPH_FMT;
+        var nice = function (v) { return f ? f.value(v) : v; };
+        var kinds = {}, operators = {};
+        items.forEach(function (a) {
+          kinds[a.kind || 'unknown'] = (kinds[a.kind || 'unknown'] || 0) + 1;
+          if (a.operator) operators[a.operator] = true;
+        });
+        assetBody.innerHTML = items.slice(0, 60).map(function (a) {
+          var bits = [];
+          bits.push(esc(nice(a.kind || 'unknown')));
+          if (a.operator) bits.push(esc(nice(a.operator)));
+          if (a.capacity != null) {
+            bits.push(esc(Number(a.capacity).toLocaleString()) + ' '
+              + esc(a.capacity_unit || ''));
+          }
+          if (a.status && a.status !== 'unknown') {
+            bits.push(esc(nice(a.status)));
+          }
+          var events = (a.events || []).length;
+          return '<div class="arow2">'
+            + '<div class="an">' + esc(a.name || a.asset_id) + '</div>'
+            + '<div class="am">' + bits.join(' · ') + '</div>'
+            + (events ? '<div class="ae">' + events + ' related event'
+                + (events === 1 ? '' : 's') + '</div>' : '')
+            + (a.source ? '<a class="as" href="' + esc(a.source)
+                + '" target="_blank" rel="noopener">Source ↗</a>' : '')
+            + '</div>';
+        }).join('')
+          /* The coverage limit, stated once, where it is relevant. The
+             registry really does hold almost only generation sites; that
+             is a property of what has been curated so far, and inventing
+             ports or refineries to round it out is not an option. */
+          + '<p class="acov">Registered coverage: '
+          + Object.keys(kinds).sort(function (a, b) {
+              return kinds[b] - kinds[a]; })
+            .map(function (k) {
+              return kinds[k] + ' × ' + esc(nice(k)); }).join(', ')
+          + ' across ' + Object.keys(operators).length + ' operator'
+          + (Object.keys(operators).length === 1 ? '' : 's')
+          + '. Other infrastructure classes are not yet registered, so '
+          + 'their absence here is missing coverage rather than an '
+          + 'absence of assets.</p>';
         text(assetCount, items.length + ' SITES');
+        /* Claim the panel so the illustrative renderer leaves it alone. */
+        assetBody.dataset.registered = '1';
       }
     }
 
     /* --- the footer crawl: real headlines, or an honest absence --- */
     var crawl = document.getElementById('crawl');
     var label = document.getElementById('crawl-label');
+    if (crawl && news.status === 'not_built') {
+      /* The channel is built on demand, so say that rather than implying
+         it is detached. */
+      crawl.textContent = 'News channel loads on demand — open SIGNAL FEED '
+        + 'to stream eligible events here.';
+      text(label, 'NEWS CHANNEL · LOADS ON DEMAND');
+      return;
+    }
     var signals = ((surfaces.signals || {}).items) || [];
     if (crawl) {
       if (!attached) {

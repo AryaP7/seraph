@@ -1,0 +1,34 @@
+2026-10-26 22:07:00.960 Uvicorn server started on 127.0.0.1:54178
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:54178
+
+
+DevTools listening on ws://127.0.0.1:54179/devtools/browser/31baaa6c-746b-4b3d-b5f3-562ec842cf99
+[6800:33000:1026/220701.487:ERROR:chrome\browser\component_updater\edge_optimization_guide_models_manifest_installer.cc:264] Edge LLM: catalog update failed: 5
+[6800:33000:1026/220701.493:ERROR:chrome\browser\component_updater\edge_language_detection_model_installer.cc:97] Edge Language Detection Model: On-demand update failed with error: 5
+[6800:33000:1026/220702.268:ERROR:components\edge_auth\edge_auth_errors.cc:561] EDGE_IDENTITY: Image Fetch FAILED: Error: Primary Error: kUrlRequestError, Secondary Error: kURLResponseNot200, Platform error: 0, Error string: [empty]
+
+[6800:5592:1026/220702.312:ERROR:components\sync\engine\get_updates_processor.cc:426] PostClientToServerMessage() failed during GetUpdates with error Network error (ERR_NAME_NOT_RESOLVED)
+[6800:33000:1026/220703.001:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+[6800:28424:1026/220704.817:ERROR:components\sync\engine\get_updates_processor.cc:426] PostClientToServerMessage() failed during GetUpdates with error Network error (ERR_NAME_NOT_RESOLVED)
+[6800:28424:1026/220708.574:ERROR:components\sync\engine\get_updates_processor.cc:426] PostClientToServerMessage() failed during GetUpdates with error Network error (ERR_NAME_NOT_RESOLVED)
+[6800:28424:1026/220717.956:ERROR:components\sync\engine\get_updates_processor.cc:426] PostClientToServerMessage() failed during GetUpdates with error Network error (ERR_NAME_NOT_RESOLVED)
+SUCCESS: The process with PID 12124 (child process of PID 6800) has been terminated.
+SUCCESS: The process with PID 31860 (child process of PID 6800) has been terminated.
+SUCCESS: The process with PID 32912 (child process of PID 6800) has been terminated.
+SUCCESS: The process with PID 9800 (child process of PID 6800) has been terminated.
+SUCCESS: The process with PID 32528 (child process of PID 6800) has been terminated.
+SUCCESS: The process with PID 26184 (child process of PID 6800) has been terminated.
+SUCCESS: The process with PID 8240 (child process of PID 6800) has been terminated.
+SUCCESS: The process with PID 25396 (child process of PID 6800) has been terminated.
+SUCCESS: The process with PID 2524 (child process of PID 6800) has been terminated.
+SUCCESS: The process with PID 35204 (child process of PID 6800) has been terminated.
+SUCCESS: The process with PID 6800 (child process of PID 10864) has been terminated.
+SUCCESS: The process with PID 27924 (child process of PID 26112) has been terminated.
+SUCCESS: The process with PID 26112 (child process of PID 4760) has been terminated.
+SUCCESS: The process with PID 4760 (child process of PID 32544) has been terminated.
+SUCCESS: The process with PID 32544 (child process of PID 29076) has been terminated.
+SUCCESS: The process with PID 29076 (child process of PID 4668) has been terminated.
+SUCCESS: The process with PID 4668 (child process of PID 10864) has been terminated.

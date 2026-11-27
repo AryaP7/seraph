@@ -120,7 +120,7 @@ def composite_row(*, basis: str, payload: dict | None, live: dict | None,
     left, right = st.columns([0.95, 2.05], gap="medium")
 
     with left:
-        with C.panel("Composite systemic risk", "CSRS · FR28 / FR29"):
+        with C.panel("Composite systemic risk", "the score, its interval and what it rests on"):
             if basis == BASIS_CURRENT:
                 # Polled, in a fragment, so the live reading refreshes without
                 # rebasing the rest of the page. See `live_monitor`.
@@ -130,7 +130,7 @@ def composite_row(*, basis: str, payload: dict | None, live: dict | None,
 
     with right:
         with C.panel("Market state history",
-                     "FR41 — CSRS overlaid on official Nifty 500 returns"):
+                     "the score overlaid on official Nifty 500 returns"):
             if basis == BASIS_CURRENT and not (live or {}).get("available"):
                 C.html_block(C.unavailable(
                     "no current history",
@@ -376,7 +376,7 @@ def exposure_row(payload: dict | None, *, no_payload_reason: str = "") -> None:
 
     with left:
         with C.panel("Measured sector activity",
-                     "FR14 — native intraday jump counts against declared baselines"):
+                     "native intraday jump counts against declared baselines"):
             if not sectors.get("available"):
                 C.html_block(C.unavailable(
                     "no measured sector observations",
@@ -429,15 +429,17 @@ def exposure_row(payload: dict | None, *, no_payload_reason: str = "") -> None:
                     "exposure has been calculated. An empty table here means "
                     "nothing was supplied, not that exposure is nil"))
             else:
-                rows = [[k, v] for k, v in sorted(portfolio.items())
-                        ] if isinstance(portfolio, dict) else []
-                C.html_block(C.table(["field", "value"], rows,
-                                     numeric_columns={1}))
+                # LANGUAGE: the overlay's byHolding/bySector are lists of
+                # dicts. The generic field/value table str()s them onto the
+                # screen as a Python repr, so render them as tables.
+                from .component_views import _overlay_tables
+                C.html_block(_overlay_tables(portfolio)
+                             if isinstance(portfolio, dict) else "")
                 if context:
                     C.html_block(f'<p class="rd-panel-note">'
                                  f'{C.esc(context)}</p>')
 
-        with C.panel("Market flow", "FR45 / FR51 — FII / DII, market aggregate"):
+        with C.panel("Market flow", "FII and DII flows, market aggregate"):
             flow = (payload or {}).get("flow") or {}
             if not flow.get("available"):
                 C.html_block(C.unavailable(

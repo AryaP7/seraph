@@ -1,0 +1,1 @@
+A missing or excluded pillar is never presented as a measured zero.

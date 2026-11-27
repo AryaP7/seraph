@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,567
+SERAPH. Market risk, made visible.
+
+2
+00:00:04,567 --> 00:00:13,700
+Explore the globe, source jurisdictions and coverage. Geography is context, not a risk estimate.
+
+3
+00:00:13,700 --> 00:00:22,833
+Read the historical composite alongside market returns. The risk state is not a future-loss probability.
+
+4
+00:00:22,833 --> 00:00:29,700
+Inspect Hawkes, RMT and Hamilton contributions. Excluded inputs remain visible.
+
+5
+00:00:29,700 --> 00:00:38,833
+Compare the observed spectrum with its random-matrix reference.
+
+6
+00:00:38,833 --> 00:00:47,967
+Follow market structure across 882 historical windows.
+
+7
+00:00:47,967 --> 00:00:57,100
+Inspect the leading market mode contribution, separate from the full correlation matrix.
+
+8
+00:00:57,100 --> 00:01:06,233
+Read the saved probability, warning threshold and horizon. The forecast is stale and unvalidated.
+
+9
+00:01:06,233 --> 00:01:13,100
+SERAPH. Measure. Explain. Explore. A research prototype.

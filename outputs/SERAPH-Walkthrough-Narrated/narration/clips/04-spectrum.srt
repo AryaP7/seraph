@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:06,454
+Random matrix theory compares the observed spectrum with a noise reference, highlighting shared market structure.
+

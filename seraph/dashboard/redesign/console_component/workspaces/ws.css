@@ -1,0 +1,425 @@
+/* C12 — Added workspaces: isolated stylesheet (FR39-FR42).
+   ======================================================================
+   EVERY selector here is namespaced `.sw-` or lives under `#sw-root`.
+   Nothing in this file can reach the fourteen-view console, and removing
+   the file removes the three workspaces and changes nothing else.
+
+   Colours are taken from the console's own custom properties (--bg, --panel,
+   --line, --txt, --dim, --amber and the --rd-* set) so there is still one
+   palette. No colour is hard-coded here that is not a tint of one of those,
+   and the few that are derived sit in the :root block below with the
+   reasoning beside them.
+   ====================================================================== */
+
+/* ---------- the entry bar ----------
+   A strip of its own directly under the console header, rather than three
+   more entries crowded into a nav that already carries fourteen. A visitor
+   who never presses one of these gets the original console exactly as it
+   was. */
+#sw-entries{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  padding:7px 14px;background:#0a0a0b;border-bottom:1px solid #1f1f21}
+#sw-entries .k{font:600 9px/1 var(--mono,monospace);letter-spacing:.2em;
+  color:#4d4b46;text-transform:uppercase;padding-right:3px}
+#sw-entries button{display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(180deg,#131314,#0d0d0e);
+  border:1px solid #2b2924;color:#cfcdc8;font:10.5px/1 var(--mono,monospace);
+  letter-spacing:.11em;padding:8px 13px;cursor:pointer;border-radius:2px;
+  transition:border-color .16s ease,color .16s ease,transform .16s ease}
+#sw-entries button:hover{border-color:#c9a63a;color:#f0e0a8;
+  transform:translateY(-1px)}
+#sw-entries button:active{transform:none}
+#sw-entries button i{width:6px;height:6px;border-radius:50%;flex:0 0 auto;
+  background:#c9a63a;box-shadow:0 0 0 3px #c9a63a22}
+#sw-entries button[data-ws="lab"] i{background:#e3c76a;
+  box-shadow:0 0 0 3px #e3c76a22}
+#sw-entries button[data-ws="feed"] i{background:#a8705e;
+  box-shadow:0 0 0 3px #a8705e22}
+#sw-entries .n{margin-left:auto;font:9.5px/1.4 var(--mono,monospace);
+  color:#4d4b46;letter-spacing:.06em}
+@media (max-width:1080px){#sw-entries .n{display:none}}
+@media (prefers-reduced-motion:reduce){
+  #sw-entries button,#sw-entries button:hover{transition:none;transform:none}
+}
+
+#sw-root{
+  --sw-bg:var(--rd-app,#030304);
+  --sw-panel:var(--rd-nav,#0a0a0b);
+  --sw-line:var(--rd-border,#1f1f21);
+  --sw-txt:var(--rd-text,#cfcdc8);
+  --sw-dim:var(--rd-dim,#8a867d);
+  --sw-faint:var(--rd-faint,#4d4b46);
+  --sw-accent:var(--rd-accent,#c9a63a);
+  --sw-sel:var(--rd-selected,#f0e0a8);
+  --sw-hawkes:var(--rd-hawkes,#8b6bd0);
+  --sw-rmt:var(--rd-rmt,#e3c76a);
+  --sw-hamilton:var(--rd-hamilton,#6e9b8e);
+  /* A ground one step above the page, for plot interiors. Derived from the
+     console's own surface step, not a new grey. */
+  --sw-plot:var(--rd-s3,#0f0f10);
+  --sw-grid:var(--rd-s2,#121213);
+  --sw-mono:var(--mono,"JetBrains Mono","SF Mono",ui-monospace,Consolas,monospace);
+  --sw-sans:var(--sans,"Inter",-apple-system,"Segoe UI",Roboto,sans-serif);
+
+  position:fixed;inset:0;z-index:4000;background:var(--sw-bg);
+  color:var(--sw-txt);font-family:var(--sw-sans);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+#sw-root[hidden]{display:none}
+
+/* The overlay fades and lifts in. 180ms: long enough to read as a
+   deliberate move between two places, short enough that the next click is
+   never waiting on it. */
+#sw-root{animation:sw-in .18s cubic-bezier(.2,.7,.3,1)}
+@keyframes sw-in{from{opacity:0;transform:scale(.994)}to{opacity:1;transform:none}}
+#sw-root.sw-leaving{animation:sw-out .14s ease-in forwards}
+@keyframes sw-out{to{opacity:0;transform:scale(.994)}}
+
+/* ---------- chrome ---------- */
+.sw-chrome{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--sw-line);
+  background:var(--sw-panel);flex:0 0 auto;min-height:46px}
+.sw-id{display:flex;flex-direction:column;justify-content:center;
+  padding:6px 16px;border-right:1px solid var(--sw-line);min-width:270px}
+.sw-id .k{font:600 9.5px/1.3 var(--sw-mono);letter-spacing:.18em;color:var(--sw-accent)}
+.sw-id .t{font:500 13px/1.35 var(--sw-sans);letter-spacing:.01em;color:var(--sw-txt)}
+.sw-crumb{font:10px/1.3 var(--sw-mono);color:var(--sw-faint);letter-spacing:.06em}
+
+.sw-tabs{display:flex;align-items:stretch;flex:1 1 auto;overflow-x:auto;
+  scrollbar-width:none}
+.sw-tabs::-webkit-scrollbar{display:none}
+.sw-tabs button{background:none;border:0;border-right:1px solid var(--sw-line);
+  color:var(--sw-dim);font:10.5px/1 var(--sw-mono);letter-spacing:.12em;
+  padding:0 15px;cursor:pointer;white-space:nowrap;position:relative;
+  transition:color .16s ease,background .16s ease}
+.sw-tabs button:hover{color:var(--sw-txt);background:var(--sw-grid)}
+.sw-tabs button.on{color:var(--sw-sel)}
+.sw-tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;
+  height:2px;background:var(--sw-accent)}
+
+.sw-tools{display:flex;align-items:center;gap:8px;padding:0 14px;
+  border-left:1px solid var(--sw-line)}
+.sw-tools button{background:none;border:1px solid var(--sw-line);
+  color:var(--sw-dim);font:10px/1 var(--sw-mono);letter-spacing:.12em;
+  padding:7px 11px;cursor:pointer;border-radius:2px;
+  transition:border-color .16s ease,color .16s ease}
+.sw-tools button:hover{border-color:var(--sw-accent);color:var(--sw-txt)}
+.sw-tools button.sw-exit{border-color:#3a2a24;color:#c08a72}
+.sw-tools button.sw-exit:hover{border-color:#c08a72;color:var(--sw-sel)}
+
+/* ---------- body ---------- */
+.sw-body{flex:1 1 auto;overflow:auto;position:relative}
+.sw-pane{display:none}
+.sw-pane.on{display:block;animation:sw-fade .17s ease-out}
+@keyframes sw-fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- primitives ---------- */
+.sw-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--sw-line)}
+.sw-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--sw-line)}
+.sw-panel{background:var(--sw-bg);padding:14px 16px 16px;min-width:0}
+.sw-panel>h4{margin:0 0 2px;font:600 9.5px/1.4 var(--sw-mono);
+  letter-spacing:.17em;color:var(--sw-accent);text-transform:uppercase;
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sw-panel>h4 .fig{color:var(--sw-faint);letter-spacing:.1em;font-weight:400}
+.sw-panel>.sub{margin:0 0 12px;font:11.5px/1.5 var(--sw-sans);color:var(--sw-dim);
+  max-width:74ch}
+
+/* A readout: label, then the number, then its unit. The number is the only
+   thing at display size, because it is the only thing being reported. */
+.sw-slabs{display:flex;flex-wrap:wrap;gap:1px;background:var(--sw-line);
+  border:1px solid var(--sw-line);margin:0 0 14px}
+.sw-slab{background:var(--sw-bg);padding:9px 14px 10px;flex:1 1 120px;min-width:104px}
+.sw-slab .l{font:9.5px/1.4 var(--sw-mono);letter-spacing:.13em;color:var(--sw-faint);
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw-slab .v{font:400 21px/1.2 var(--sw-mono);color:var(--sw-txt);
+  letter-spacing:-.01em;margin-top:3px;font-variant-numeric:tabular-nums}
+.sw-slab .v.sm{font-size:14px}
+.sw-slab .u{font:9.5px/1.3 var(--sw-mono);color:var(--sw-dim);margin-top:2px}
+.sw-slab .v.none{color:var(--sw-faint)}
+
+.sw-kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;
+  font:11px/1.6 var(--sw-mono);margin:0}
+.sw-kv dt{color:var(--sw-faint);white-space:nowrap}
+.sw-kv dd{margin:0;color:var(--sw-txt);font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere}
+
+.sw-note{font:11px/1.6 var(--sw-sans);color:var(--sw-dim);
+  border-left:2px solid var(--sw-line);padding:2px 0 2px 11px;margin:12px 0 0;
+  max-width:80ch}
+.sw-note b{color:var(--sw-txt);font-weight:500}
+.sw-warn{border-left-color:#8a5a2a;color:#c49a6a}
+.sw-math{font:12px/1.9 var(--sw-mono);color:var(--sw-txt);background:var(--sw-plot);
+  border:1px solid var(--sw-line);padding:11px 14px;margin:10px 0;
+  overflow-x:auto;white-space:pre}
+.sw-math .c{color:var(--sw-dim)}
+
+.sw-chip{display:inline-flex;align-items:center;gap:5px;font:9.5px/1 var(--sw-mono);
+  letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:2px;
+  border:1px solid var(--sw-line);color:var(--sw-dim);white-space:nowrap}
+.sw-chip .d{width:5px;height:5px;border-radius:50%;background:currentColor}
+.sw-chip.on{border-color:var(--sw-accent);color:var(--sw-sel)}
+.sw-chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+.sw-chips button{cursor:pointer;background:none}
+.sw-chips button:hover{border-color:var(--sw-accent);color:var(--sw-txt)}
+
+.sw-empty{padding:34px 18px;text-align:center;color:var(--sw-dim);
+  font:11.5px/1.7 var(--sw-sans);max-width:62ch;margin:0 auto}
+.sw-empty .h{font:600 10px/1.5 var(--sw-mono);letter-spacing:.17em;
+  color:var(--sw-accent);text-transform:uppercase;margin-bottom:8px}
+.sw-empty code{font-family:var(--sw-mono);color:var(--sw-sel);font-size:11px}
+
+.sw-fail{margin:18px;border:1px solid #6a3028;background:#140e0b;padding:14px 16px}
+.sw-fail h5{margin:0 0 6px;font:600 10px/1.4 var(--sw-mono);letter-spacing:.15em;
+  color:#c08a72;text-transform:uppercase}
+.sw-fail pre{margin:0;font:10.5px/1.6 var(--sw-mono);color:var(--sw-dim);
+  white-space:pre-wrap;max-height:150px;overflow:auto}
+
+/* ---------- plots ---------- */
+.sw-plot{background:var(--sw-plot);border:1px solid var(--sw-line);position:relative}
+.sw-plot svg{display:block;width:100%;height:auto}
+.sw-plot text{font-family:var(--sw-mono);fill:var(--sw-faint)}
+.sw-plot .ax{stroke:var(--sw-line);stroke-width:1}
+.sw-plot .gl{stroke:var(--sw-grid);stroke-width:1}
+.sw-legend{display:flex;flex-wrap:wrap;gap:12px;margin:9px 0 0;
+  font:10px/1.4 var(--sw-mono);color:var(--sw-dim)}
+.sw-legend i{display:inline-block;width:9px;height:2px;margin-right:5px;
+  vertical-align:middle}
+.sw-legend .sq i{height:8px;border-radius:1px}
+
+.sw-tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .1s;
+  background:#06060700;backdrop-filter:blur(2px);border:1px solid var(--sw-accent);
+  background-color:#0c0c0de8;padding:6px 9px;font:10.5px/1.55 var(--sw-mono);
+  color:var(--sw-txt);z-index:30;border-radius:2px;max-width:280px;
+  white-space:nowrap}
+.sw-tip.on{opacity:1}
+.sw-tip b{color:var(--sw-sel);font-weight:400}
+
+/* ---------- the CSRS gauge ---------- */
+.sw-gauge{display:flex;align-items:center;gap:16px}
+.sw-gauge svg{flex:0 0 auto;overflow:visible}
+.sw-gauge .read .n{font:400 34px/1 var(--sw-mono);color:var(--sw-txt);
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sw-gauge .read .n.wh{font-size:17px;color:var(--sw-accent);letter-spacing:.1em}
+.sw-gauge .read .ci{font:10.5px/1.5 var(--sw-mono);color:var(--sw-dim);margin-top:4px}
+.sw-gauge .read .meta{font:9.5px/1.6 var(--sw-mono);color:var(--sw-faint);
+  letter-spacing:.07em;margin-top:5px;text-transform:uppercase}
+
+/* ---------- command centre ----------
+   A deliberate three-region layout: signals and the decision on the left,
+   the globe taking the largest share in the centre, jurisdictions on the
+   right. Overlay panels floated over the map at every width, which meant
+   they covered the thing they annotated on a laptop and left the globe
+   fighting for the middle. Columns below 1500px collapse to two, and the
+   panels only float again on a genuinely wide screen. */
+.sw-cmd{display:grid;grid-template-columns:300px minmax(0,1fr) 300px;
+  gap:1px;background:var(--sw-line);height:100%;min-height:0}
+.sw-cmd>*{background:var(--sw-bg);min-width:0;min-height:0;overflow:auto}
+.sw-cmd .sw-cmd-map{overflow:hidden;position:relative;padding:0}
+.sw-cmd-side{padding:12px 14px}
+.sw-cmd-side h5{margin:0 0 9px;font:600 9.5px/1.4 var(--sw-mono);
+  letter-spacing:.16em;color:var(--sw-accent);text-transform:uppercase}
+.sw-cmd-side+.sw-cmd-side{border-top:1px solid var(--sw-line)}
+/* Below 1500px the two side panels STACK into one column rather than one
+   of them being hidden. Hiding it meant a 1366x768 laptop could not reach
+   the jurisdiction list at all, which is losing information to make a
+   layout fit — the thing this pass exists to stop. Each panel scrolls
+   inside its own row, so the page still does not. */
+@media(max-width:1500px){
+  .sw-cmd{grid-template-columns:292px minmax(0,1fr);
+          grid-template-rows:minmax(0,auto) minmax(0,1fr)}
+  .sw-cmd .sw-cmd-left{grid-column:1;grid-row:1}
+  .sw-cmd .sw-cmd-right{grid-column:1;grid-row:2;
+    border-top:1px solid var(--sw-line)}
+  .sw-cmd .sw-cmd-map{grid-column:2;grid-row:1 / span 2}
+}
+/* Narrower than any target resolution: one column, map first, and the
+   page is allowed to scroll rather than drop a panel. */
+@media(max-width:1100px){
+  .sw-cmd{grid-template-columns:minmax(0,1fr);
+          grid-template-rows:minmax(340px,56vh) auto auto;height:auto}
+  .sw-cmd .sw-cmd-map{grid-column:1;grid-row:1}
+  .sw-cmd .sw-cmd-left{grid-column:1;grid-row:2}
+  .sw-cmd .sw-cmd-right{grid-column:1;grid-row:3}
+}
+
+.sw-map-wrap{position:absolute;inset:0;overflow:hidden;background:var(--sw-bg)}
+.sw-map-wrap canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.sw-ov{position:absolute;background:#08080ae0;border:1px solid var(--sw-line);
+  backdrop-filter:blur(3px);padding:12px 14px;max-width:330px;
+  animation:sw-fade .3s ease-out both}
+.sw-ov h5{margin:0 0 9px;font:600 9.5px/1.4 var(--sw-mono);letter-spacing:.16em;
+  color:var(--sw-accent);text-transform:uppercase}
+.sw-ov.tl{top:14px;left:14px}
+.sw-ov.bl{bottom:14px;left:14px;max-width:420px}
+.sw-ov.tr{top:14px;right:14px;max-height:calc(100% - 28px);overflow:auto;width:318px}
+.sw-ov.br{bottom:14px;right:14px}
+.sw-ledger{font:10.5px/1.5 var(--sw-mono)}
+.sw-ledger .r{display:grid;grid-template-columns:1fr auto;gap:10px;padding:5px 0;
+  border-bottom:1px solid var(--sw-grid);cursor:pointer;color:var(--sw-dim)}
+.sw-ledger .r:hover{color:var(--sw-sel)}
+.sw-ledger .r.on{color:var(--sw-sel)}
+.sw-ledger .r b{font-weight:400;color:inherit}
+.sw-ledger .r .n{font-variant-numeric:tabular-nums;color:var(--sw-txt)}
+.sw-ledger .r .s{grid-column:1/-1;color:var(--sw-faint);font-size:9.5px;
+  letter-spacing:.06em}
+.sw-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+  font:9.5px/1 var(--sw-mono);letter-spacing:.14em;color:var(--sw-faint);
+  text-transform:uppercase;pointer-events:none}
+
+/* ---------- research lab ---------- */
+.sw-lab{display:grid;grid-template-columns:186px 1fr;min-height:100%}
+.sw-rail{border-right:1px solid var(--sw-line);background:var(--sw-panel);
+  padding:14px 0;position:sticky;top:0;align-self:start}
+.sw-rail .g{font:9px/1.4 var(--sw-mono);letter-spacing:.17em;color:var(--sw-faint);
+  text-transform:uppercase;padding:12px 16px 6px}
+.sw-rail button{display:block;width:100%;text-align:left;background:none;border:0;
+  border-left:2px solid transparent;color:var(--sw-dim);cursor:pointer;
+  font:11px/1.4 var(--sw-mono);letter-spacing:.07em;padding:7px 16px;
+  transition:color .15s ease,border-color .15s ease,background .15s ease}
+.sw-rail button:hover{color:var(--sw-txt);background:var(--sw-grid)}
+.sw-rail button.on{color:var(--sw-sel);border-left-color:var(--sw-accent);
+  background:var(--sw-grid)}
+.sw-lab-main{min-width:0}
+.sw-sec{border-bottom:1px solid var(--sw-line);padding:20px 24px 24px}
+.sw-sec>h3{margin:0 0 3px;font:500 15px/1.3 var(--sw-sans);color:var(--sw-txt);
+  letter-spacing:.01em}
+.sw-sec>.lede{margin:0 0 16px;font:12px/1.65 var(--sw-sans);color:var(--sw-dim);
+  max-width:86ch}
+
+.sw-loadings{font:10.5px/1 var(--sw-mono)}
+.sw-loadings .r{display:grid;grid-template-columns:96px 1fr 54px;gap:9px;
+  align-items:center;padding:3px 0}
+.sw-loadings .sym{color:var(--sw-txt);overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap}
+.sw-loadings .bar{height:7px;background:var(--sw-grid);position:relative;
+  overflow:visible}
+.sw-loadings .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--sw-rmt);
+  transition:width .45s cubic-bezier(.2,.7,.3,1)}
+.sw-loadings .n{text-align:right;color:var(--sw-dim);font-variant-numeric:tabular-nums}
+
+/* ---------- intelligence feed ---------- */
+.sw-feed{display:grid;grid-template-columns:214px minmax(300px,1fr) minmax(330px,.95fr);
+  min-height:100%;gap:1px;background:var(--sw-line)}
+.sw-feed>*{background:var(--sw-bg);min-width:0}
+.sw-filters{padding:14px 14px 20px;position:sticky;top:0;align-self:start}
+.sw-filters .g{font:9px/1.4 var(--sw-mono);letter-spacing:.16em;color:var(--sw-faint);
+  text-transform:uppercase;margin:14px 0 7px}
+.sw-filters .g:first-child{margin-top:0}
+.sw-filters label{display:flex;align-items:center;gap:7px;font:10.5px/1.7 var(--sw-mono);
+  color:var(--sw-dim);cursor:pointer}
+.sw-filters label:hover{color:var(--sw-txt)}
+.sw-filters input{accent-color:var(--sw-accent);margin:0}
+.sw-filters .n{margin-left:auto;color:var(--sw-faint);font-variant-numeric:tabular-nums}
+.sw-search{width:100%;background:var(--sw-plot);border:1px solid var(--sw-line);
+  color:var(--sw-txt);font:11px/1.4 var(--sw-mono);padding:7px 9px;border-radius:2px}
+.sw-search:focus{outline:none;border-color:var(--sw-accent)}
+
+.sw-clusters{overflow:auto;max-height:100%}
+.sw-cl{border-bottom:1px solid var(--sw-line);padding:11px 15px;cursor:pointer;
+  transition:background .14s ease}
+.sw-cl:hover{background:var(--sw-grid)}
+.sw-cl.on{background:var(--sw-grid);box-shadow:inset 2px 0 0 var(--sw-accent)}
+.sw-cl .t{font:400 12.5px/1.45 var(--sw-sans);color:var(--sw-txt);margin:0 0 6px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sw-cl.on .t{color:var(--sw-sel)}
+.sw-cl .m{display:flex;flex-wrap:wrap;gap:4px 9px;font:9.5px/1.4 var(--sw-mono);
+  color:var(--sw-faint);letter-spacing:.06em;text-transform:uppercase}
+.sw-cl .m .st{color:var(--sw-dim)}
+
+/* Event card: evidence grade and date on one line, the filers beneath,
+   then what it concerns. Replaces a run of undifferentiated counts. */
+.sw-cl .cl-meta{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.sw-cl .cl-ev{font:9px/1 var(--sw-mono);letter-spacing:.1em;
+  text-transform:uppercase;padding:4px 7px;border-radius:2px;
+  border:1px solid var(--sw-line);color:var(--sw-dim);white-space:nowrap}
+.sw-cl .cl-ev--ok{color:#7fae8f;border-color:#2d4435}
+.sw-cl .cl-ev--warn{color:#c08a5e;border-color:#4a3524}
+.sw-cl .cl-when{margin-left:auto;font:9.5px/1 var(--sw-mono);
+  color:var(--sw-faint);letter-spacing:.05em}
+.sw-cl .cl-who{font:11px/1.45 var(--sw-sans);color:var(--sw-dim);
+  margin-bottom:5px}
+.sw-cl .cl-tags{display:flex;flex-wrap:wrap;gap:4px}
+.sw-cl .cl-tag{font:9.5px/1 var(--sw-mono);letter-spacing:.05em;
+  padding:3px 6px;border-radius:2px;background:var(--sw-grid);
+  color:var(--sw-faint)}
+.sw-cl .cl-tag--ent{color:var(--sw-hamilton);background:#15201c}
+.sw-detail{overflow:auto;max-height:100%;padding:0}
+.sw-art{border-bottom:1px solid var(--sw-line);padding:11px 16px}
+.sw-art .h{font:400 12px/1.5 var(--sw-sans);color:var(--sw-txt);margin:0 0 5px}
+.sw-art .m{font:9.5px/1.5 var(--sw-mono);color:var(--sw-faint);letter-spacing:.05em;
+  display:flex;flex-wrap:wrap;gap:3px 10px}
+.sw-art .b{font:11px/1.65 var(--sw-sans);color:var(--sw-dim);margin:7px 0 0;
+  border-left:2px solid var(--sw-grid);padding-left:10px}
+.sw-art a{color:var(--sw-accent);text-decoration:none}
+.sw-art a:hover{color:var(--sw-sel);text-decoration:underline}
+.sw-art .wh{font:9.5px/1.5 var(--sw-mono);color:#a07a5c;letter-spacing:.07em;
+  margin-top:6px}
+
+/* ---------- intelligence graph ---------- */
+.sw-graph{position:absolute;inset:0;background:var(--sw-bg)}
+/* `width`/`height` are NOT optional here. A canvas is a replaced element,
+   so with `width:auto` the used width comes from its intrinsic size -- the
+   width ATTRIBUTE -- and not from the insets. The paint loop sets that
+   attribute to clientWidth * devicePixelRatio every frame, so without an
+   explicit CSS size each frame multiplied the canvas by the pixel ratio:
+   at dpr 1.5 it reached 22 million pixels across and stopped drawing
+   anything at all. The globe canvas never had the bug because it was given
+   100%/100% from the start. */
+.sw-graph canvas{display:block;position:absolute;inset:0;cursor:grab;
+  width:100%;height:100%}
+.sw-graph canvas:active{cursor:grabbing}
+.sw-gpanel{position:absolute;top:14px;left:14px;width:252px;background:#08080ae8;
+  border:1px solid var(--sw-line);padding:12px 13px;backdrop-filter:blur(3px)}
+.sw-gsel{position:absolute;top:14px;right:14px;width:318px;max-height:calc(100% - 28px);
+  overflow:auto;background:#08080ae8;border:1px solid var(--sw-line);padding:12px 13px;
+  backdrop-filter:blur(3px);animation:sw-fade .2s ease-out}
+.sw-gsel h5,.sw-gpanel h5{margin:0 0 9px;font:600 9.5px/1.4 var(--sw-mono);
+  letter-spacing:.16em;color:var(--sw-accent);text-transform:uppercase;
+  display:flex;justify-content:space-between;gap:8px}
+.sw-gsel .back{background:none;border:1px solid var(--sw-line);color:var(--sw-dim);
+  font:9px/1 var(--sw-mono);padding:4px 7px;cursor:pointer;border-radius:2px;
+  letter-spacing:.1em}
+.sw-gsel .back:hover{border-color:var(--sw-accent);color:var(--sw-txt)}
+.sw-gsel .lk{display:block;padding:5px 0;border-bottom:1px solid var(--sw-grid);
+  font:10.5px/1.45 var(--sw-mono);color:var(--sw-dim);cursor:pointer;
+  background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.sw-gsel .lk:hover{color:var(--sw-sel)}
+.sw-gbtns{display:flex;gap:6px;margin-top:11px}
+.sw-gbtns button{flex:0 0 auto;background:var(--sw-plot);border:1px solid var(--sw-line);
+  color:var(--sw-dim);font:10px/1 var(--sw-mono);letter-spacing:.1em;
+  padding:7px 10px;border-radius:2px;cursor:pointer}
+.sw-gbtns button:first-child{flex:1 1 auto}
+.sw-gbtns button:hover{border-color:var(--sw-accent);color:var(--sw-txt)}
+.sw-gsel .lk .e{color:var(--sw-faint);font-size:9px;letter-spacing:.09em;
+  text-transform:uppercase;display:block}
+
+/* ---------- presentation mode ----------
+   Larger type, no development chrome, more room. It is a class on the root
+   so exiting is one class removal and cannot leave state behind. */
+#sw-root.sw-present{--sw-scale:1.26}
+.sw-present .sw-slab .v{font-size:27px}
+.sw-present .sw-slab .l{font-size:10.5px}
+.sw-present .sw-panel>.sub,.sw-present .sw-sec>.lede{font-size:13.5px}
+.sw-present .sw-kv{font-size:12.5px}
+.sw-present .sw-note{font-size:12.5px}
+.sw-present .sw-tabs button{font-size:12px;padding:0 19px}
+.sw-present .sw-sec>h3{font-size:18px}
+.sw-present .sw-cl .t{font-size:14px}
+.sw-present .sw-art .h{font-size:13.5px}
+.sw-present .sw-ledger{font-size:12px}
+.sw-present .sw-gauge .read .n{font-size:44px}
+.sw-present .sw-plot text{font-size:11px}
+.sw-present .sw-id .t{font-size:15px}
+.sw-present .sw-chrome{min-height:54px}
+/* Development-oriented furniture is hidden, not restyled. */
+.sw-present .sw-devonly{display:none}
+
+/* The console's own chrome, while presenting. Set on <html> so it reaches
+   the fourteen-view console too, and removed on exit. */
+html.sw-presenting #preview-banner,
+html.sw-presenting .ticker,
+html.sw-presenting #route-crumb,
+html.sw-presenting footer{display:none !important}
+
+@media (prefers-reduced-motion:reduce){
+  #sw-root,#sw-root.sw-leaving,.sw-pane.on,.sw-ov,.sw-gsel{animation:none}
+  .sw-loadings .bar i,.sw-tabs button,.sw-rail button,.sw-cl{transition:none}
+}

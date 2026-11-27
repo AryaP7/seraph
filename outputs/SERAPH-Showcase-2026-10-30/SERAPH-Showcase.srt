@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,500
+SERAPH. Market risk, seen in context.
+
+2
+00:00:04,500 --> 00:00:16,000
+Explore the global view. Map values here are illustrative.
+
+3
+00:00:16,000 --> 00:00:23,500
+Focus on India, sectors and strategic assets.
+
+4
+00:00:23,500 --> 00:00:34,000
+Replay historical market risk alongside benchmark returns.
+
+5
+00:00:34,000 --> 00:00:43,500
+Hawkes, RMT and Hamilton. Three distinct analytical perspectives.
+
+6
+00:00:43,500 --> 00:00:51,000
+Inspect signed contributions, effective weights and exclusions.
+
+7
+00:00:51,000 --> 00:01:00,500
+Read the research forecast separately from the risk-state score.
+
+8
+00:01:00,500 --> 00:01:09,000
+Keep retrospective outcomes, calibration and limitations visible.
+
+9
+00:01:09,000 --> 00:01:15,000
+SERAPH. Measure. Explain. Explore. A research prototype.

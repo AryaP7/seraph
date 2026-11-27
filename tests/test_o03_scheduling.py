@@ -310,6 +310,36 @@ class TestTheRegistrationCommands:
     def test_re_registration_replaces_rather_than_duplicates(self):
         assert '/f' in schedule.register_command(python='p', script='s')
 
+    def test_registering_also_clears_the_battery_restriction(self):
+        """`schtasks` cannot express `DisallowStartIfOnBatteries`.
+
+        Its default is True, so the task registered cleanly and then refused
+        to start on an unplugged laptop, returning 0x800710E0 on 2026-10-24
+        and silently not running again. Both switches are needed: clearing
+        the restriction lets it start, and `StartWhenAvailable` catches up a
+        pass missed while the machine was asleep.
+        """
+        argv = schedule.power_command('T')
+        joined = ' '.join(argv)
+        assert '-AllowStartIfOnBatteries' in joined
+        assert '-DontStopIfGoingOnBatteries' in joined
+        assert '-StartWhenAvailable' in joined
+        assert "-TaskName 'T'" in joined
+
+    def test_the_register_path_actually_runs_the_power_command(self):
+        """A fix that is only available as a separate manual step is not one.
+
+        The whole defect was a setting nobody knew to apply, so `--register`
+        must apply it itself rather than printing advice.
+        """
+        source = (SCRIPTS / 'schedule_market_jobs.py').read_text(
+            encoding='utf-8')
+        register = source.split('def register(', 1)[1].split('\ndef ', 1)[0]
+        assert '_schtasks(info["power"])' in register, (
+            'register() does not run the power command, so a freshly '
+            'registered task still refuses to start on battery')
+        assert 'power=schedule.power_command(' in source
+
     def test_the_interpreter_is_the_virtualenv_one(self):
         """A task registered against a bare `python` resolves to whatever is
         on PATH at fire time and misses every dependency."""

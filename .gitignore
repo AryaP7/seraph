@@ -44,3 +44,7 @@ research_data/current/
 docs/evidence/**/*.sqlite
 docs/evidence/**/*.sqlite-wal
 docs/evidence/**/*.sqlite-shm
+
+# Personal document, not project code. Deliberately kept out of this PUBLIC
+# repo because it carries contact details (phone, address, email).
+/Arya_Prashanth_Resume.pdf

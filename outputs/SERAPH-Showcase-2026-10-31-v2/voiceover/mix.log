@@ -1,0 +1,38 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v2\SERAPH-Showcase-v2.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : SERAPH | Visual Showcase v2
+    encoder         : Lavf63.1.102
+    comment         : Actual application captures with editorial close-ups. Historical and unvalidated research labelled.
+  Duration: 00:01:13.10, start: 0.000000, bitrate: 594 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 325 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 259 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+[aist#1:0/pcm_s16le @ 000001a34a833740] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v2\voiceover\narration-timeline.wav':
+  Duration: 00:01:13.10, bitrate: 768 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:1 (aac) -> volume:default
+  Stream #1:0 (pcm_s16le) -> asplit:default
+  aresample:default -> Stream #0:0 (pcm_s24le)
+Press [q] to stop, [?] for help
+Output #0, wav, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v2\voiceover\mixed-master.wav':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    INAM            : SERAPH | Visual Showcase v2
+    ICMT            : Actual application captures with editorial close-ups. Historical and unvalidated research labelled.
+    ISFT            : Lavf63.1.102
+  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s24le
+[out#0/wav @ 000001a348a83a00] video:0KiB audio:20559KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.001168%
+size=   20560KiB time=00:01:13.10 bitrate=2304.0kbits/s speed= 465x elapsed=0:00:00.15    

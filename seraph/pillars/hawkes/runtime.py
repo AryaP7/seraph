@@ -43,6 +43,34 @@ def read_worker_status(config_path):
                         if status_path.exists() else None))
 
 
+def _parse_time(value):
+    """"HH:MM:SS" -> `time`, for matching a declared window open to a bar."""
+    from datetime import time as _time
+    hh, mm, ss = (int(part) for part in value.split(":"))
+    return _time(hh, mm, ss)
+
+
+def _undeclared_gaps(times, segment_opens=None):
+    """Within-session discontinuities that are NOT a declared window open.
+
+    AMENDMENT-10 Part B1. The interval between two declared trading windows is
+    outside trading, exactly as an overnight interval is, so it is not missing
+    data. Anything else still is: an unexplained hole must keep blocking the
+    fit, because FR10 fits a discrete-time process on a 5-minute lattice and
+    cannot span one.
+    """
+    opens = segment_opens or {}
+    total = 0
+    for a, b in zip(times, times[1:]):
+        if a.date() != b.date() or b - a == timedelta(minutes=5):
+            continue
+        declared = opens.get(b.date())
+        if declared and b.timetz().replace(tzinfo=None) in declared:
+            continue
+        total += 1
+    return total
+
+
 class NativeHistory:
     """Append-only closes; revisions are refused, arrivals never backdated."""
     def __init__(self, path):
@@ -111,7 +139,7 @@ class NativeHistory:
                 (*members, mark, reach)).fetchone()[0]
 
     def coverage(self, members, cutoff, *, window_start, session_schedule=None,
-                 arrival=None):
+                 arrival=None, exclude_sessions=(), segment_opens=None):
         """Check the observed common grid before extracting millions of jumps.
 
         Counts describe actual rows; missing session-edge bars are not inferred
@@ -124,6 +152,14 @@ class NativeHistory:
                  + ','.join('?' for _ in members)
                  + ') AND end>=? AND end<=? AND received_at<=?')
         args = (*members, window_start+'T00:00:00+05:30', mark, reach)
+        # AMENDMENT-10 Part A: a declared-irregular session is not one of the
+        # 500 regular sessions, so its bars leave the grid. Default is empty,
+        # which reproduces the previous SQL exactly.
+        excluded = tuple(sorted(set(exclude_sessions or ())))
+        if excluded:
+            where += (' AND substr(end,1,10) NOT IN ('
+                      + ','.join('?' for _ in excluded) + ')')
+            args += excluded
         condition, extra = (session_schedule.sql_filter(members, reach)
                             if session_schedule else ('', ()))
         with self.connect() as db:
@@ -144,8 +180,7 @@ class NativeHistory:
                     missing_symbol_bars=sum(missing.values()),
                     excluded_noncommon_rows=excluded,
                     session_schedule_sha256=session_schedule.sha256 if session_schedule else None,
-                    grid_gaps=sum(a.date() == b.date() and b-a != timedelta(minutes=5)
-                                  for a, b in zip(times, times[1:])),
+                    grid_gaps=_undeclared_gaps(times, segment_opens),
                     input_end=grid[-1][0] if grid else None, window_start=window_start)
 
 
@@ -156,7 +191,8 @@ Missing native inputs are transient once this producer is configured, keeping
 Hawkes in the D2 mask and preventing an RMT-only score from claiming readiness.
 """
     def __init__(self, history, daily, *, members, rebalance_date, window_sessions,
-                 refit_sessions=5, now=None, session_schedule=None):
+                 refit_sessions=5, now=None, session_schedule=None,
+                 session_structure=False):
         if not members or not isinstance(window_sessions, int) or window_sessions < 1:
             raise ValueError('Declare members and a positive window_sessions')
         date.fromisoformat(rebalance_date)
@@ -164,6 +200,29 @@ Hawkes in the D2 mask and preventing an RMT-only score from claiming readiness.
             raise ValueError('Declare a positive refit_sessions')
         self.history, self.daily = history, daily
         self.session_schedule = session_schedule
+        # AMENDMENT-10 Part A/B1, opt-in. False reproduces the previous
+        # behaviour exactly: no session is excluded, no segment is declared,
+        # and every discontinuity still blocks the fit.
+        self.session_structure = bool(session_structure)
+        self._excluded_sessions = frozenset()
+        self._segment_opens = {}
+        if self.session_structure:
+            from seraph.market_calendar.sessions import (
+                INTRADAY_HALTS, STOCK_PREOPEN_SESSIONS, SessionCalendar)
+            calendar = SessionCalendar()
+            # Part A: declared-irregular sessions are not regular sessions.
+            # A stock-specific special pre-open belongs here too: one member
+            # was in a call auction while the rest traded, so the basket's
+            # pooled grid is not uniform on that date.
+            self._excluded_sessions = frozenset(
+                [s.date for s in calendar.registered()]
+                + [s.date for s in STOCK_PREOPEN_SESSIONS])
+            # Part B1: each declared window open beyond the first is a
+            # session open in FR10's sense, so the excitation resets there.
+            self._segment_opens = {
+                date.fromisoformat(h.date): tuple(
+                    _parse_time(open_at) for open_at, _ in h.windows[1:])
+                for h in INTRADAY_HALTS if len(h.windows) > 1}
         self.members = tuple(sorted(set(members)))
         self.rebalance_date = rebalance_date
         self.window_sessions = window_sessions
@@ -248,6 +307,9 @@ Hawkes in the D2 mask and preventing an RMT-only score from claiming readiness.
         self.status['reason'] = 'No common current native input'
         self.status.pop('coverage', None)
         days = self.history.sessions(self.members, cutoff, arrival=arrival)
+        if self._excluded_sessions:
+            # Part A: a declared-irregular session is not one of the 500.
+            days = [d for d in days if d not in self._excluded_sessions]
         if len(days) < self.window_sessions:
             return dict(fitted=False, reason='insufficient_history', observed_sessions=len(days))
         previous = self._previous_fit(cutoff, arrival)
@@ -256,7 +318,9 @@ Hawkes in the D2 mask and preventing an RMT-only score from claiming readiness.
         coverage = self.history.coverage(self.members, cutoff,
                                          window_start=days[-self.window_sessions],
                                          session_schedule=self.session_schedule,
-                                         arrival=arrival)
+                                         arrival=arrival,
+                                         exclude_sessions=self._excluded_sessions,
+                                         segment_opens=self._segment_opens or None)
         self.status['coverage'] = coverage
         end = coverage['input_end']
         if end is None or self.rebalance_date > end[:10]:
@@ -275,9 +339,13 @@ Hawkes in the D2 mask and preventing an RMT-only score from claiming readiness.
                 rows = self.history.rows((symbol,), cutoff,
                     session_schedule=self.session_schedule, basket=self.members,
                     arrival=arrival)
+                if self._excluded_sessions:
+                    rows = [r for r in rows
+                            if r['end'][:10] not in self._excluded_sessions]
                 yield (symbol, [datetime.fromisoformat(r['end']) for r in rows],
                        [r['close'] for r in rows])
-        stream = PooledStream.build(symbol_rows(), requested=self.members)
+        stream = PooledStream.build(symbol_rows(), requested=self.members,
+                                    segment_opens=self._segment_opens or None)
         lo = int(np.searchsorted(np.asarray(stream.day, dtype=str), days[-self.window_sessions]))
         hi = len(stream.bars)-1
         if hi >= lo and stream.bars[-1].isoformat() == end:
@@ -288,8 +356,15 @@ Hawkes in the D2 mask and preventing an RMT-only score from claiming readiness.
             # No missing contributor is converted to a zero-event observation.
             supported = np.all(inputs['active'] == len(self.members))
             grid = inputs['bars']
-            gaps = sum(left.date() == right.date() and right-left != timedelta(minutes=5)
-                       for left, right in zip(grid, grid[1:]))
+            # A declared re-open is not a gap: the interval between two
+            # declared windows is outside trading, exactly as an overnight
+            # interval is. An UNDECLARED hole still blocks the fit, which is
+            # the protection `grid_gaps` exists to give.
+            declared = inputs['session_starts']
+            gaps = sum(left.date() == right.date()
+                       and right-left != timedelta(minutes=5)
+                       and not bool(declared[i + 1])
+                       for i, (left, right) in enumerate(zip(grid, grid[1:])))
             supported = supported and not gaps and manifest.n_sessions >= self.window_sessions
             complete = [symbol for symbol in self.members if symbol in stream.series
                         and stream.series[symbol].bars_in(lo, hi) == hi-lo+1]

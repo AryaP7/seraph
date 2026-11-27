@@ -1,0 +1,308 @@
+SERAPH
+CURRENT
+RISK MAP
+HISTORICAL
+CONSOLE
+SIGNAL FEED
+PILLARS
+EXPOSURE
+FORECASTS
+EARLY WARNING
+WORKSPACE
+EVALUATION
+HEALTH
+TOOLS
+METHOD
+HISTORICAL + TAGGED PREVIEWS
+REGULATOR
+INSTITUTIONAL
+RETAIL
+ LOCAL CLOCK — 07:52:03 IST
+18 symbols · stored closes
+VIEW BACKTEST
+DEMO
+WORKSPACES
+GLOBAL RISK COMMAND CENTRE
+QUANTITATIVE RESEARCH LAB
+INTELLIGENCE FEED
+additive · the fourteen-view console above is unchanged · Esc returns
+CURRENT
+
+LATEST COMPLETED MARKET SESSION
+
+what SERAPH knows about the market now
+
+inputs through
+2026-10-30T15:30:00+05:30
+computed
+2026-10-30T19:01:34.337124+05:30
+market
+not_a_session
+next open
+2026-11-02T09:15:00+05:30
+
+These are the readings the daily job produced for the last session it covered. They are current in the sense that nothing newer has been computed — not in the sense that the market is open right now.
+
+COMPOSITE SYSTEMIC RISK
+
+CSRS · FR28 / FR29
+
+0
+1
+0.090
+CSRS · 0–1
+GREEN
+
+session 2026-10-26T10:10:05+05:30
+
+CSRS point estimate 0.0900
+FR29 95% interval -0.537 – 0.717
+unfilled scale (0–1)
+publication
+withheld
+decision
+live_shadow:live:2026-
+
+LIVE, BUT NOT PUBLISHABLE AS A CURRENT READING
+
+this is a genuine LIVE composite, computed by the live loop during the session named above -- not a replay. The publication gate withheld it, and its own recorded reasons are: warmup_incomplete, bar:ADANIENT:not_known_at_cutoff, bar:ADANIGREEN:not_known_at_cutoff (+42 more)
+
+PILLAR READINGS FOR THIS SESSION
+
+computed by the daily job, not fused here
+
+HAWKES
+0.1997
+
+computed
+
+inputs through 2026-10-23T15:15:00+05:30
+
+RMT
+0.2335
+
+computed
+
+inputs through 2026-10-30T15:30:00+05:30
+
+HAMILTON
+—
+
+structural · no_data_coverage
+
+inputs through 2026-10-30T15:30:00+05:30
+
+Scored: hawkes, rmt. Absent: hamilton (structural). A pillar that declared an absence is not a zero and is not substituted.
+
+CURRENT FORECAST AND EARLY WARNING
+
+one probability, one model, point-in-time
+
+NO WARNING
+
+the forecast 0.0727 is below the calibrated threshold 0.1252
+
+PREDICTED PROBABILITY
+
+7.27%
+
+of the loss event
+
+WARNING THRESHOLD
+
+12.52%
+
+calibrated
+
+HORIZON
+
+15
+
+sessions
+
+forecast as of
+2026-10-30
+issued
+2026-10-30T19:02:32.197761+05:30
+
+current for the expected session 2026-10-30
+
+UNVALIDATED
+
+No advance-warning skill, calibration or economic effect size has been demonstrated. AMENDMENT-03 measured Pillar 1 at approximately no skill at every intraday horizon and reclassified it as a contagion diagnostic, and the research replay records empirical_acceptance as unvalidated. These are honest limitations of a working instrument, not grounds for treating its output as a validated forecast.
+
+WHY THIS IS NOT A STREAMING LIVE READING
+
+the publication gate's own reasons
+
+· this is a replay, not a live session
+
+· the market data source is not registered and authenticated
+
+· the market data source is not connected
+
+· the model state has not finished warming up
+
+· the trading calendar is not verified for this instant
+
+A completed session is not the same as a live stream. The readings above are the most recent SERAPH has computed; they are not a statement about the market at this instant.
+
+Role news view unavailable.
+
+QUANTITATIVE RESEARCH LAB
+Spectral, regime and self-excitation interiors
+SERAPH · SPECTRAL, REGIME AND SELF-EXCITATION INTERIORS · HAMILTON
+SPECTRUM
+SPECTRAL EVOLUTION
+CORRELATION STRUCTURE
+REGIME DYNAMICS
+SELF-EXCITATION
+PROVENANCE
+EXIT PRESENT
+CONSOLE
+ATLAS
+Spectrum
+Evolution
+Correlation
+PILLARS
+Regime dynamics
+Self-excitation
+RECORD
+Provenance
+Regime columns are unpopulated in this installation
+
+hamilton_output holds 5156 rows spanning 2005-12-29 to 2026-10-23. Its covariates are real and all distinct. Its regime columns are a single constant on every one of those rows. That is an unwritten column, not a fitted history, and this page will not draw it as one.
+
+ROWS
+5156
+hamilton_output
+SPAN
+2005-12-29 → 2026-10-23
+FROZEN COLUMNS
+9
+single value each
+POPULATED COVARIATES
+3
+all distinct
+Ξ ACROSS 21 YEARS
+(1, 0, 0)
+constant
+COLUMNS STUCK AT ONE VALUE
+FIG. 01
+
+Every regime output, with the single value it holds on all 5156 sessions.
+
+ξ₁
+1.0000 on every row
+ξ₂
+0.0000 on every row
+ξ₃
+0.0000 on every row
+p̂₂₂
+0.0000 on every row
+p̂₃₃
+0.0000 on every row
+LSD_t
+0.0000 on every row
+τ½ stressed
+0.0000 on every row
+τ½ crisis
+0.0000 on every row
+estimation uncertainty
+0.0000 on every row
+
+A filtered probability of exactly 1.000 for the calm state on every session from 2005 to 2026 — including October 2008 and March 2020 — is not a claim this system makes. It is what an unwritten column looks like when it is read.
+
+This is consistent with the rest of SERAPH rather than a surprise: the archived run already marks Hamilton score_eligible: false with the reason “regime support unvalidated; diagnostic only”, and the pillar is excluded from the composite on that basis.
+
+WHAT THE TABLE DOES CARRY
+FIG. 02
+
+The exogenous series the TVTP transition probabilities would be a function of. These are computed, and they are the input side of the model rather than its output.
+
+AR_t absorption ratio
+1028 distinct values over 5156 rows
+BAS_t bid-ask spread estimate
+904 distinct values over 5156 rows
+RV Yang–Zhang
+1028 distinct values over 5156 rows
+
+AR_t lives in C4, never in C6. Computing it inside the RMT engine would make Hamilton secretly depend on RMT and break FR35, which requires the pillars to be independently evaluable. Duplicating the covariance computation is the correct price.
+
+The covariates, 2005–2026
+
+Twenty-one years of genuinely computed inputs. Drawn because they are real — not as a stand-in for the regime series that is not.
+
+ABSORPTION RATIO AND REALISED VOLATILITY
+FIG. 03
+
+AR_t is the share of cross-sectional variance in the leading principal components; RV is Yang–Zhang realised volatility. Both are on their own natural scale.
+
+0.18
+0.51
+0.84
+1.16
+1.49
+2005
+2007
+2009
+2011
+2013
+2015
+2017
+2019
+2021
+2023
+2024
+AR_t
+RV (Yang–Zhang)
+BID-ASK SPREAD ESTIMATE, BAS_T
+FIG. 04
+
+The Abdi–Ranaldo estimator over the same sessions. SPEC puts true quote-level microstructure out of scope, so this is an estimator and is never described as observed queue depth.
+
+0.0010
+0.0040
+0.0069
+0.0099
+0.0128
+2005
+2007
+2009
+2011
+2013
+2015
+2017
+2019
+2021
+2023
+2024
+Where a real Hamilton posterior does exist
+
+The archived 2020 replay ran the original multivariate TVTP Hamilton and stored its output per session. That is a different execution path from the research table above, and it is the only fitted regime posterior this installation holds.
+
+Ξ₁ CALM
+0.000000
+archived replay
+Ξ₂ STRESSED
+0.000000
+archived replay
+Ξ₃ CRISIS
+1.000000
+archived replay
+LSD_T
+2.0000
+archived replay
+SCORE ELIGIBLE
+NO
+in the composite
+model
+original multivariate TVTP Hamilton
+origin
+causal research archive NOT_PRODUCTION
+information timestamp
+2020-04-30T15:30:00+05:30
+excluded because
+regime support unvalidated; diagnostic only, existing exclusion preserved
+
+At that session the posterior put essentially all mass on ξ₃, the crisis state — which is a fitted result on a date the market was in fact in crisis, and still not evidence of advance warning. It is a filtered probability: the model recognising the state it is in.

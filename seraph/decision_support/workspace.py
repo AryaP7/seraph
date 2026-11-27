@@ -99,6 +99,15 @@ class AcceptedRow:
     cash: bool
     account: str | None
     raw: dict
+    #: Where `sector` came from: 'supplied', 'nse', or None when nobody
+    #: classified it. An unclassified holding and a verified one must not
+    #: look alike once saved.
+    sector_source: str | None = None
+    #: The reference data that classified it, so the call can be re-derived.
+    sector_ref: str | None = None
+    #: NSE's reading when it disagrees with a supplied sector. The supplied
+    #: value stays in `sector`; this keeps the disagreement visible.
+    sector_conflict: str | None = None
 
     def to_holding(self) -> dict:
         """The shape `portfolio_overlay` consumes."""
@@ -134,6 +143,70 @@ class ImportPreview:
                            for r in self.rejected],
             warnings=list(self.warnings),
             asset_scope=DEFAULT_ASSET_SCOPE)
+
+
+#: Values that mean "nobody said", not "the sector is ". Mirrors
+#: `ingestion.nse_sectors.BLANK_SECTORS`, which is where the list is
+#: maintained; imported here so one definition governs both.
+def _is_blank_sector(value) -> bool:
+    from seraph.ingestion.nse_sectors import BLANK_SECTORS
+    return str(value or "").strip().casefold() in BLANK_SECTORS
+
+
+def classify_sectors(rows: "list[AcceptedRow]") -> "list[AcceptedRow]":
+    """Fill a blank sector from NSE's published list, and record where from.
+
+    The rules this keeps, in the order they matter:
+
+    * **A sector the file supplied is never overwritten.** It stays in
+      `sector` with `sector_source='supplied'`, whatever NSE says.
+    * **A blank one is filled** from NSE's constituent list when that list
+      knows the symbol, with `sector_source='nse'` and the reference data's
+      identity in `sector_ref`.
+    * **A disagreement is preserved, not resolved.** When the file and NSE
+      differ, the file wins and NSE's reading is kept in `sector_conflict`
+      so the user can see both and decide.
+    * **A symbol NSE does not list stays blank**, with no source. An
+      unclassified holding must not come back looking verified.
+
+    Cache-only: a preview must not block on a network read of NSE. With no
+    cached reference data nothing is classified and every row keeps the
+    provenance it arrived with, which is none.
+
+    This is NSE's *industry* vocabulary and has nothing to do with FR14's
+    tariff detectors, which are defined over named symbol baskets — see
+    `docs/FR14-PORTFOLIO-TAXONOMY.md`. Nothing here decides a flag.
+    """
+    from dataclasses import replace
+
+    rows = list(rows or ())
+    if not rows:
+        return rows
+    try:
+        from seraph.ingestion.nse_sectors import industry_map
+        loaded = industry_map(allow_network=False)
+    except Exception:                                        # noqa: BLE001
+        return rows
+    if not loaded.get("available"):
+        return rows
+
+    industries = loaded["industries"]
+    ref = loaded.get("version") or "nse_nifty500"
+
+    out = []
+    for row in rows:
+        official = industries.get(str(row.symbol or "").strip().upper())
+        if _is_blank_sector(row.sector):
+            out.append(row if official is None else replace(
+                row, sector=official, sector_source="nse", sector_ref=ref))
+            continue
+        declared = str(row.sector).strip()
+        conflict = (official if official is not None
+                    and official.casefold() != declared.casefold() else None)
+        out.append(replace(row, sector_source="supplied",
+                           sector_ref=ref if official is not None else None,
+                           sector_conflict=conflict))
+    return out
 
 
 def parse_holdings(data: bytes | str, *, source_name: str,
@@ -344,7 +417,21 @@ class WorkspaceStore:
                     snapshot_id TEXT NOT NULL REFERENCES holdings_snapshots(snapshot_id),
                     symbol TEXT NOT NULL, isin TEXT, quantity REAL, value REAL,
                     price REAL, currency TEXT NOT NULL, sector TEXT, cash INTEGER NOT NULL,
-                    account TEXT, PRIMARY KEY(snapshot_id, symbol));
+                    account TEXT,
+                    -- Where `sector` came from: 'supplied' (the file said so),
+                    -- 'nse' (filled from NSE's published constituent list), or
+                    -- NULL (nobody classified it). A sector with no provenance
+                    -- cannot be told from one that was verified, which is the
+                    -- whole reason these three columns exist.
+                    sector_source TEXT,
+                    -- Which reference data did the filling, so a classification
+                    -- can be re-derived or disputed later.
+                    sector_ref TEXT,
+                    -- NSE's reading when it DISAGREES with a supplied sector.
+                    -- The supplied value stays in `sector`; this preserves the
+                    -- disagreement instead of resolving it silently.
+                    sector_conflict TEXT,
+                    PRIMARY KEY(snapshot_id, symbol));
                 CREATE TABLE IF NOT EXISTS watchlists (
                     watchlist_id TEXT PRIMARY KEY, owner_user_id TEXT NOT NULL,
                     org_id TEXT NOT NULL, name TEXT NOT NULL, items TEXT NOT NULL,
@@ -359,6 +446,17 @@ class WorkspaceStore:
                 CREATE TRIGGER IF NOT EXISTS imports_no_update BEFORE UPDATE ON imports
                     BEGIN SELECT RAISE(ABORT,'imports preserve the original'); END;
             ''')
+            # A database written before sector provenance existed keeps every
+            # row it has; the new columns arrive empty, which reads correctly
+            # as "nobody recorded where this sector came from". ALTER TABLE
+            # ADD COLUMN rewrites no rows, and `holding_rows` carries no
+            # append-only trigger, so this is safe on a live store.
+            have = {r[1] for r in db.execute(
+                'PRAGMA table_info(holding_rows)').fetchall()}
+            for column in ('sector_source', 'sector_ref', 'sector_conflict'):
+                if column not in have:
+                    db.execute(
+                        f'ALTER TABLE holding_rows ADD COLUMN {column} TEXT')
 
     @contextmanager
     def connect(self):
@@ -419,11 +517,19 @@ class WorkspaceStore:
 
     def preview_import(self, principal: Principal, portfolio_id: str, data,
                        *, source_name: str) -> ImportPreview:
-        """Parse and classify without writing anything."""
+        """Parse and classify without writing anything.
+
+        Classification happens HERE rather than in the dashboard so that a
+        preview and the snapshot committed from it cannot disagree: commit
+        re-parses the original bytes through this same method, so whatever
+        the preview showed is what gets written.
+        """
         portfolio = self.portfolio(principal, portfolio_id)
         self.registry.require(principal, 'write', 'portfolio', portfolio_id)
-        return parse_holdings(data, source_name=source_name,
-                              base_currency=portfolio['base_currency'])
+        preview = parse_holdings(data, source_name=source_name,
+                                 base_currency=portfolio['base_currency'])
+        preview.accepted = classify_sectors(preview.accepted)
+        return preview
 
     def commit_import(self, principal: Principal, portfolio_id: str,
                       preview: ImportPreview, raw: bytes | str, *,
@@ -452,10 +558,19 @@ class WorkspaceStore:
             db.execute('INSERT INTO holdings_snapshots VALUES (?,?,?,?,?,?,?,?)',
                        (snapshot_id, portfolio_id, effective_at, created,
                         preview.import_id, None, note, principal.user_id))
+            # Columns are NAMED, not positional. `holding_rows` grew three
+            # sector-provenance columns and a bare `VALUES (?,...)` list had
+            # silently become wrong-arity against its own schema — every
+            # import failed with "13 columns but 10 values were supplied".
+            # Naming them means the next column to arrive cannot break this.
             db.executemany(
-                'INSERT INTO holding_rows VALUES (?,?,?,?,?,?,?,?,?,?)',
+                'INSERT INTO holding_rows '
+                '(snapshot_id, symbol, isin, quantity, value, price, currency,'
+                ' sector, cash, account, sector_source, sector_ref,'
+                ' sector_conflict) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
                 [(snapshot_id, r.symbol, r.isin, r.quantity, r.value, r.price,
-                  r.currency, r.sector, int(r.cash), r.account)
+                  r.currency, r.sector, int(r.cash), r.account,
+                  r.sector_source, r.sector_ref, r.sector_conflict)
                  for r in preview.accepted])
         self.registry.register_resource('holdings_snapshot', snapshot_id,
                                         org_id=principal.org_id,
@@ -571,12 +686,17 @@ class WorkspaceStore:
     def _rows(self, snapshot_id: str) -> list[dict]:
         with self.connect() as db:
             rows = db.execute(
-                'SELECT symbol,isin,quantity,value,price,currency,sector,cash,account '
+                'SELECT symbol,isin,quantity,value,price,currency,sector,cash,'
+                'account,sector_source,sector_ref,sector_conflict '
                 'FROM holding_rows WHERE snapshot_id=? ORDER BY symbol',
                 (snapshot_id,)).fetchall()
+        # The provenance is read back, not dropped. A sector nobody classified
+        # must not come back looking like one NSE verified, which is the whole
+        # reason those three columns exist.
         return [dict(symbol=r[0], isin=r[1], quantity=r[2], value=r[3] or 0.0,
                      price=r[4], currency=r[5], sector=r[6] or 'unclassified',
-                     cash=bool(r[7]), account=r[8]) for r in rows]
+                     cash=bool(r[7]), account=r[8], sector_source=r[9],
+                     sector_ref=r[10], sector_conflict=r[11]) for r in rows]
 
     # ------------------------------------------- watchlists, preferences
 

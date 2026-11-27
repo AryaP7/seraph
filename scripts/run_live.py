@@ -135,6 +135,14 @@ def cold_start(service, store, cutoff):
     history = []
     rejected = []
     for pillar in ORDER:
+        # One observation per distinct `input_end`. That is the rule the
+        # standardizer admits by and the rule `warm_start`'s batch contract
+        # requires -- two emissions for one pillar in a single Kalman update
+        # are ill-defined. A window refitted and re-registered yields two
+        # usable bundles for one `input_end`; that is a second REGISTRATION,
+        # not a second observation. Admitting both aborted every live cold
+        # start with `duplicate pillar hawkes in one update batch`.
+        chosen: dict[str, dict] = {}
         for row in store.vintage_history(pillar, limit=100000):
             if row['value'] is None or datetime_from_iso(row['emission_available_at']) >= cutoff:
                 continue
@@ -142,6 +150,31 @@ def cold_start(service, store, cutoff):
             if reason:
                 rejected.append(dict(vintage=row['input_end'], reason=reason))
                 continue
+            prior = chosen.get(row['input_end'])
+            if prior is None:
+                chosen[row['input_end']] = row
+                continue
+            # Keep whichever became available FIRST: the observation as it
+            # first existed, which is what a point-in-time restore could have
+            # had. Deterministic, and independent of row order.
+            if (datetime_from_iso(prior['emission_available_at'])
+                    <= datetime_from_iso(row['emission_available_at'])):
+                keep, drop = prior, row
+            else:
+                keep, drop = row, prior
+            chosen[row['input_end']] = keep
+            note = ('duplicate registration for one input_end; kept the bundle '
+                    'that became available first')
+            if keep['value'] != drop['value']:
+                # Not silently resolved: a genuine disagreement is reported.
+                note = (f"duplicate registration for one input_end with "
+                        f"DISAGREEING values {keep['value']!r} (kept) vs "
+                        f"{drop['value']!r} (dropped); kept the bundle that "
+                        f"became available first")
+            rejected.append(dict(vintage=row['input_end'],
+                                 bundle_id=drop['bundle_id'], reason=note))
+        for input_end in sorted(chosen):
+            row = chosen[input_end]
             history.append(Vintage(producer=pillar, input_end=row['input_end'],
                 emission_available_at=row['emission_available_at'],
                 bundle_id=row['bundle_id'], value=row['value'], variance=row['variance']))
@@ -314,6 +347,15 @@ def main(argv=None) -> int:
     parser.add_argument("--symbols", nargs="*", default=list(DEFAULT_SYMBOLS))
     parser.add_argument("--stay-running", action="store_true", help="wait across closed sessions")
     parser.add_argument("--owner-pid", type=int)
+    parser.add_argument("--catch-up", action="store_true",
+                        dest="catch_up",
+                        help="drain every available batch in order, then report "
+                             "the lag. Exit 0 only when the newest observation "
+                             "is live; exit 3 when it is stale, so a scheduled "
+                             "pass cannot record a backlog as current")
+    parser.add_argument("--max-batches", type=int, default=400,
+                        dest="max_batches",
+                        help="bound on batches processed by --catch-up")
     parser.add_argument("--once", action="store_true",
                         help="wait (bounded) for ONE finalized batch, then exit")
     parser.add_argument("--once-timeout", type=float,
@@ -430,6 +472,75 @@ def _run(args):
             line += f" — {decision.feed['detail']}"
         print(line, flush=True)
         return decision.describe()
+
+    if getattr(args, "catch_up", False):
+        # P0. `--once` stops at the FIRST batch, and `tick()` closes the
+        # builder's restored open bars by elapsed time, so one invocation
+        # advances the stream by whatever was already buffered and exits 0
+        # even when the newest observation is hours old. Drain instead, in
+        # order, bounded, and then say how far behind we are.
+        deadline = time.monotonic() + args.once_timeout
+        batches = processed = 0
+        newest = None
+        last_ts = None
+        while batches < max(1, int(args.max_batches)):
+            outcome = jobs.run(JOB, pass_once, max_attempts=1)
+            if outcome.status == "lock_unavailable":
+                print(f"[live] {outcome.error}")
+                return 1
+            detail = outcome.detail or {}
+            closed = int(detail.get("bars_closed") or 0)
+            recency = detail.get("recency") or {}
+            newest = recency.get("newest_observation") or newest
+            last_ts = detail.get("decision_ts") or last_ts
+            if closed:
+                batches += 1
+                processed += closed
+                continue
+            # A dry tick. Draining the backlog is NOT being caught up: the
+            # websocket handshake takes ~1s, so the first tick after connect
+            # polls an empty buffer, closes whatever the builder restored, and
+            # looks finished. `--once` lost that race on every scheduled pass
+            # -- it exited 0 having processed only bars stamped hours earlier.
+            #
+            # So while the market is OPEN, keep waiting for the live feed to be
+            # heard from, and stop early only once the newest observation is
+            # actually live. With the market shut there is nothing to wait for.
+            if (recency or {}).get("state") == "live":
+                break
+            market_open = (detail.get("market") or {}).get("state") == "open"
+            if not market_open and processed:
+                break
+            if time.monotonic() >= deadline:
+                if not processed:
+                    print(f"[live] --catch-up saw no finalized batch in "
+                          f"{args.once_timeout:.0f}s. Market is "
+                          f"{clock.state()['state']}; next open "
+                          f"{clock.next_open()}")
+                    return 2
+                print(f"[live] --catch-up drained {processed} bar(s) but the "
+                      f"feed stayed behind for {args.once_timeout:.0f}s", flush=True)
+                break
+            time.sleep(max(1.0, args.interval))
+
+        state = (clock.recency(newest).describe() if newest else {})
+        lag = state.get("age_minutes")
+        summary = dict(batches=batches, bars=processed,
+                       newest_observation=newest, decision_ts=last_ts,
+                       recency=state.get("state"), lag_minutes=lag,
+                       bounded_by=("max_batches"
+                                   if batches >= int(args.max_batches)
+                                   else "drained"))
+        print(f"[live] catch-up: {json.dumps(summary, default=str)}", flush=True)
+        if state.get("state") != "live":
+            # Processed, but behind. Saying 0 here is what let a scheduled pass
+            # record a five-hour-old backlog as a current reading.
+            print(f"[live] NOT CURRENT: newest observation {newest} is "
+                  f"'{state.get('state')}'"
+                  + (f", {lag:.1f} min behind" if isinstance(lag, (int, float))
+                     else ""), flush=True)
+            return 3
+        return 0
 
     if args.once:
         # A bounded WAIT, not one poll. Polling once at an arbitrary instant

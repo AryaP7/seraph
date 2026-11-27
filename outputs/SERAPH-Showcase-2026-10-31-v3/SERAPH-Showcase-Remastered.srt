@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:04,567
+SERAPH. Read the market. Trace the risk.
+
+2
+00:00:04,567 --> 00:00:11,433
+Explore source geography and the archived decision in the global command centre.
+
+3
+00:00:11,433 --> 00:00:18,300
+Replay the composite and benchmark. The selected historical decision has partial pillar coverage.
+
+4
+00:00:18,300 --> 00:00:25,133
+Hawkes: inspect the archived fit, its information timestamp and availability limits.
+
+5
+00:00:25,133 --> 00:00:32,000
+Compare the empirical spectrum with the Marchenko–Pastur reference for this window.
+
+6
+00:00:32,000 --> 00:00:38,867
+Follow the leading mode through history. Coupling describes structure, not proven foresight.
+
+7
+00:00:38,867 --> 00:00:45,700
+Inspect the market-mode contribution over the 22 largest loadings. This is a rank-one surface.
+
+8
+00:00:45,700 --> 00:00:52,567
+The Hamilton workspace exposes the observed covariates. Unpopulated regime histories stay identified.
+
+9
+00:00:52,567 --> 00:00:59,433
+Read the forecast against its threshold and horizon. Predictive skill remains unvalidated.
+
+10
+00:00:59,433 --> 00:01:06,300
+Inspect the registered design and unavailable evaluation cells, each retained with a reason.
+
+11
+00:01:06,300 --> 00:01:13,133
+SERAPH. Three analytical lenses. One research interface. A research prototype.

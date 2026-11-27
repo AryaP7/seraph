@@ -1,0 +1,956 @@
+{
+ "stages": {
+  "01_open_workspace": {
+   "ok": true,
+   "nav": [
+    "current",
+    "map",
+    "overview",
+    "console",
+    "feed",
+    "pillars",
+    "exposure",
+    "forecasts",
+    "warning",
+    "workspace",
+    "evaluation",
+    "health",
+    "tools",
+    "method"
+   ],
+   "screenshot": "docs\\evidence\\portfolio-intelligence-2026-10-26\\01-workspace.png"
+  },
+  "02_create_portfolio": {
+   "ok": true,
+   "status": "\u25cf DONE \u2014 ws_create"
+  },
+  "03_upload_pdf_and_preview": {
+   "ok": true,
+   "attached": "fictional_statement.pdf:1367",
+   "chips": [
+    "run\n37bccf32974201f0",
+    "decision\n2020-04-30",
+    "role\nretail",
+    "accepted\n12",
+    "rejected\n0"
+   ],
+   "screenshot": "docs\\evidence\\portfolio-intelligence-2026-10-26\\02-pdf-preview.png"
+  },
+  "04_commit_snapshot": {
+   "ok": true,
+   "holdings": {
+    "rows": [
+     [
+      "\u2014",
+      "False",
+      "INR",
+      "\u2014",
+      "\u2014",
+      "400.0",
+      "Financial Services",
+      "nse",
+      "AXISBANK",
+      "488000.0"
+     ],
+     [
+      "\u2014",
+      "False",
+      "INR",
+      "\u2014",
+      "\u2014",
+      "1200.0",
+      "Financial Services",
+      "nse",
+      "HDFCBANK",
+      "825660.0"
+     ],
+     [
+      "\u2014",
+      "False",
+      "INR",
+      "\u2014",
+      "\u2014",
+      "600.0",
+      "Financial Services",
+      "nse",
+      "ICICIBANK",
+      "841800.0"
+     ],
+     [
+      "\u2014",
+      "False",
+      "INR",
+      "\u2014",
+      "\u2014",
+      "350.0",
+      "Information Technology",
+      "nse",
+      "INFY",
+      "408100.0"
+     ],
+     [
+      "\u2014",
+      "False",
+      "INR",
+      "\u2014",
+      "\u2014",
+      "2000.0",
+      "Fast Moving Consumer Goods",
+      "nse",
+      "ITC",
+      "521000.0"
+     ],
+     [
+      "\u2014",
+      "False",
+      "INR",
+      "\u2014",
+      "\u2014",
+      "120.0",
+      "Construction",
+      "nse",
+      "LT",
+      "441600.0"
+     ],
+     [
+      "\u2014",
+      "False",
+      "INR",
+      "\u2014",
+      "\u2014",
+      "40.0",
+      "Automobile and Auto Components",
+      "nse",
+      "MARUTI",
+      "448800.0"
+     ],
+     [
+      "\u2014",
+      "False",
+      "INR",
+      "\u2014",
+      "\u2014",
+      "250.0",
+      "Oil Gas & Consumable Fuels",
+      "nse",
+      "RELIANCE",
+      "300450.0"
+     ],
+     [
+      "\u2014",
+      "False",
+      "INR",
+      "\u2014",
+      "\u2014",
+      "900.0",
+      "Financial Services",
+      "nse",
+      "SBIN",
+      "864720.0"
+     ],
+     [
+      "\u2014",
+      "False",
+      "INR",
+      "\u2014",
+      "\u2014",
+      "300.0",
+      "Healthcare",
+      "nse",
+      "SUNPHARMA",
+      "522000.0"
+     ],
+     [
+      "\u2014",
+      "False",
+      "INR",
+      "\u2014",
+      "\u2014",
+      "150.0",
+      "Metals & Mining",
+      "nse",
+      "TATASTEEL",
+      "25491.0"
+     ],
+     [
+      "\u2014",
+      "False",
+      "INR",
+      "\u2014",
+      "\u2014",
+      "180.0",
+      "Information Technology",
+      "nse",
+      "TCS",
+      "456300.0"
+     ],
+     [
+      "positions",
+      "12"
+     ],
+     [
+      "largest holding",
+      "SBIN 14.07%"
+     ],
+     [
+      "top 3 holdings",
+      "41.21%"
+     ],
+     [
+      "top 5 holdings",
+      "58.19%"
+     ],
+     [
+      "largest sector",
+      "Financial Services 49.16%"
+     ],
+     [
+      "HHI (value shares)",
+      "0.100198"
+     ],
+     [
+      "effective positions",
+      "9.98"
+     ],
+     [
+      "Financial Services",
+      "49.16",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Information Technology",
+      "14.07",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Healthcare",
+      "8.5",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Fast Moving Consumer Goods",
+      "8.48",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Automobile and Auto Components",
+      "7.3",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Construction",
+      "7.19",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Oil Gas & Consumable Fuels",
+      "4.89",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Metals & Mining",
+      "0.41",
+      "\u2014",
+      "no"
+     ],
+     [
+      "SBIN",
+      "Financial Services",
+      "14.07",
+      "\u2014"
+     ],
+     [
+      "ICICIBANK",
+      "Financial Services",
+      "13.7",
+      "\u2014"
+     ],
+     [
+      "HDFCBANK",
+      "Financial Services",
+      "13.44",
+      "\u2014"
+     ],
+     [
+      "SUNPHARMA",
+      "Healthcare",
+      "8.5",
+      "\u2014"
+     ],
+     [
+      "ITC",
+      "Fast Moving Consumer Goods",
+      "8.48",
+      "\u2014"
+     ],
+     [
+      "AXISBANK",
+      "Financial Services",
+      "7.94",
+      "\u2014"
+     ],
+     [
+      "TCS",
+      "Information Technology",
+      "7.43",
+      "\u2014"
+     ],
+     [
+      "MARUTI",
+      "Automobile and Auto Components",
+      "7.3",
+      "\u2014"
+     ],
+     [
+      "LT",
+      "Construction",
+      "7.19",
+      "\u2014"
+     ],
+     [
+      "INFY",
+      "Information Technology",
+      "6.64",
+      "\u2014"
+     ],
+     [
+      "RELIANCE",
+      "Oil Gas & Consumable Fuels",
+      "4.89",
+      "\u2014"
+     ],
+     [
+      "TATASTEEL",
+      "Metals & Mining",
+      "0.41",
+      "\u2014"
+     ]
+    ],
+    "note": "total value 6143921.0",
+    "chips": [
+     "as imported\n0",
+     "classified from NSE\n12",
+     "unclassified\n0",
+     "disputed\n0",
+     "exposure\nnot measured",
+     "covered\n0.0%",
+     "total value\n6,143,921.00",
+     "decision\n2020-04-30T15:30:00+05:30",
+     "accepted\n12",
+     "rejected\n0"
+    ]
+   },
+   "screenshot": "docs\\evidence\\portfolio-intelligence-2026-10-26\\03-committed.png"
+  },
+  "05_intelligence_rendered": {
+   "ok": true,
+   "panel": {
+    "text": "PORTFOLIO INTELLIGENCE\nFR43 \u2014 exposure, concentration and sector risk on the snapshot in force\nexposure\nnot measured\ncovered\n0.0%\ntotal value\n6,143,921.00\ndecision\n2020-04-30T15:30:00+05:30\n\u00b7 not measured \u2014 the FR14 detectors do not cover any holding in this portfolio, so no exposure figure exists. This is not an exposure of zero\nCONCENTRATION\nMEASURE\tVALUE\npositions\t12\nlargest holding\tSBIN 14.07%\ntop 3 holdings\t41.21%\ntop 5 holdings\t58.19%\nlargest sector\tFinancial Services 49.16%\nHHI (value shares)\t0.100198\neffective positions\t9.98\nvalue shares of the supplied holdings at the stated market date; descriptive, with no threshold applied and no flag consulted\nSECTOR RISK\nSECTOR\tSHARE %\tFR14 FLAG\tCHECKED\nFinancial Services\t49.16\t\u2014\tno\nInformation Technology\t14.07\t\u2014\tno\nHealthcare\t8.5\t\u2014\tno\nFast Moving Consumer Goods\t8.48\t\u2014\tno\nAutomobile and Auto Components\t7.3\t\u2014\tno\nConstruction\t7.19\t\u2014\tno\nOil Gas & Consumable Fuels\t4.89\t\u2014\tno\nMetals & Mining\t0.41\t\u2014\tno\nA blank flag with checked: no is a sector the FR14 detectors could not speak to at this decision. It is neither flagged nor cleared.\nEXPOSURE BY HOLDING\nSYMBOL\tSECTOR\tSHARE %\tFR14 FLAG\nSBIN\tFinancial Services\t14.07\t\u2014\nICICIBANK\tFinancial Services\t13.7\t\u2014\nHDFCBANK\tFinancial Services\t13.44\t\u2014\nSUNPHARMA\tHealthcare\t8.5\t\u2014\nITC\tFast Moving Consumer Goods\t8.48\t\u2014\nAXISBANK\tFinancial Services\t7.94\t\u2014\nTCS\tInformation Technology\t7.43\t\u2014\nMARUTI\tAutomobile and Auto Components\t7.3\t\u2014\nLT\tConstruction\t7.19\t\u2014\nINFY\tInformation Technology\t6.64\t\u2014\nRELIANCE\tOil Gas & Consumable Fuels\t4.89\t\u2014\nTATASTEEL\tMetals & Mining\t0.41\t\u2014\nWARNINGS\nPARTIAL_COVERAGE\n100.0% of portfolio value sits in sectors with no FR14 micro-flag available \u2014 that share is neither flagged nor cleared\nCurrent holdings overlaid on the selected market decision",
+    "rows": [
+     [
+      "MEASURE",
+      "VALUE"
+     ],
+     [
+      "positions",
+      "12"
+     ],
+     [
+      "largest holding",
+      "SBIN 14.07%"
+     ],
+     [
+      "top 3 holdings",
+      "41.21%"
+     ],
+     [
+      "top 5 holdings",
+      "58.19%"
+     ],
+     [
+      "largest sector",
+      "Financial Services 49.16%"
+     ],
+     [
+      "HHI (value shares)",
+      "0.100198"
+     ],
+     [
+      "effective positions",
+      "9.98"
+     ],
+     [
+      "SECTOR",
+      "SHARE %",
+      "FR14 FLAG",
+      "CHECKED"
+     ],
+     [
+      "Financial Services",
+      "49.16",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Information Technology",
+      "14.07",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Healthcare",
+      "8.5",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Fast Moving Consumer Goods",
+      "8.48",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Automobile and Auto Components",
+      "7.3",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Construction",
+      "7.19",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Oil Gas & Consumable Fuels",
+      "4.89",
+      "\u2014",
+      "no"
+     ],
+     [
+      "Metals & Mining",
+      "0.41",
+      "\u2014",
+      "no"
+     ],
+     [
+      "SYMBOL",
+      "SECTOR",
+      "SHARE %",
+      "FR14 FLAG"
+     ],
+     [
+      "SBIN",
+      "Financial Services",
+      "14.07",
+      "\u2014"
+     ],
+     [
+      "ICICIBANK",
+      "Financial Services",
+      "13.7",
+      "\u2014"
+     ],
+     [
+      "HDFCBANK",
+      "Financial Services",
+      "13.44",
+      "\u2014"
+     ],
+     [
+      "SUNPHARMA",
+      "Healthcare",
+      "8.5",
+      "\u2014"
+     ],
+     [
+      "ITC",
+      "Fast Moving Consumer Goods",
+      "8.48",
+      "\u2014"
+     ],
+     [
+      "AXISBANK",
+      "Financial Services",
+      "7.94",
+      "\u2014"
+     ],
+     [
+      "TCS",
+      "Information Technology",
+      "7.43",
+      "\u2014"
+     ],
+     [
+      "MARUTI",
+      "Automobile and Auto Components",
+      "7.3",
+      "\u2014"
+     ],
+     [
+      "LT",
+      "Construction",
+      "7.19",
+      "\u2014"
+     ],
+     [
+      "INFY",
+      "Information Technology",
+      "6.64",
+      "\u2014"
+     ],
+     [
+      "RELIANCE",
+      "Oil Gas & Consumable Fuels",
+      "4.89",
+      "\u2014"
+     ],
+     [
+      "TATASTEEL",
+      "Metals & Mining",
+      "0.41",
+      "\u2014"
+     ]
+    ],
+    "chips": [
+     "exposure\nnot measured",
+     "covered\n0.0%",
+     "total value\n6,143,921.00",
+     "decision\n2020-04-30T15:30:00+05:30"
+    ]
+   },
+   "checks": {
+    "names_the_panel": true,
+    "concentration_shown": true,
+    "sector_risk_shown": true,
+    "per_holding_shown": true,
+    "exposure_statement": true,
+    "no_bare_zero_exposure": true
+   },
+   "all_checks_pass": true,
+   "screenshot": "docs\\evidence\\portfolio-intelligence-2026-10-26\\04-intelligence.png"
+  },
+  "06_csv_matches_pdf": {
+   "ok": true,
+   "pdf_rows": [
+    [
+     "MEASURE",
+     "VALUE"
+    ],
+    [
+     "positions",
+     "12"
+    ],
+    [
+     "largest holding",
+     "SBIN 14.07%"
+    ],
+    [
+     "top 3 holdings",
+     "41.21%"
+    ],
+    [
+     "top 5 holdings",
+     "58.19%"
+    ],
+    [
+     "largest sector",
+     "Financial Services 49.16%"
+    ],
+    [
+     "HHI (value shares)",
+     "0.100198"
+    ],
+    [
+     "effective positions",
+     "9.98"
+    ],
+    [
+     "SECTOR",
+     "SHARE %",
+     "FR14 FLAG",
+     "CHECKED"
+    ],
+    [
+     "Financial Services",
+     "49.16",
+     "\u2014",
+     "no"
+    ],
+    [
+     "Information Technology",
+     "14.07",
+     "\u2014",
+     "no"
+    ],
+    [
+     "Healthcare",
+     "8.5",
+     "\u2014",
+     "no"
+    ],
+    [
+     "Fast Moving Consumer Goods",
+     "8.48",
+     "\u2014",
+     "no"
+    ],
+    [
+     "Automobile and Auto Components",
+     "7.3",
+     "\u2014",
+     "no"
+    ],
+    [
+     "Construction",
+     "7.19",
+     "\u2014",
+     "no"
+    ],
+    [
+     "Oil Gas & Consumable Fuels",
+     "4.89",
+     "\u2014",
+     "no"
+    ],
+    [
+     "Metals & Mining",
+     "0.41",
+     "\u2014",
+     "no"
+    ],
+    [
+     "SYMBOL",
+     "SECTOR",
+     "SHARE %",
+     "FR14 FLAG"
+    ],
+    [
+     "SBIN",
+     "Financial Services",
+     "14.07",
+     "\u2014"
+    ],
+    [
+     "ICICIBANK",
+     "Financial Services",
+     "13.7",
+     "\u2014"
+    ],
+    [
+     "HDFCBANK",
+     "Financial Services",
+     "13.44",
+     "\u2014"
+    ],
+    [
+     "SUNPHARMA",
+     "Healthcare",
+     "8.5",
+     "\u2014"
+    ],
+    [
+     "ITC",
+     "Fast Moving Consumer Goods",
+     "8.48",
+     "\u2014"
+    ],
+    [
+     "AXISBANK",
+     "Financial Services",
+     "7.94",
+     "\u2014"
+    ],
+    [
+     "TCS",
+     "Information Technology",
+     "7.43",
+     "\u2014"
+    ],
+    [
+     "MARUTI",
+     "Automobile and Auto Components",
+     "7.3",
+     "\u2014"
+    ],
+    [
+     "LT",
+     "Construction",
+     "7.19",
+     "\u2014"
+    ],
+    [
+     "INFY",
+     "Information Technology",
+     "6.64",
+     "\u2014"
+    ],
+    [
+     "RELIANCE",
+     "Oil Gas & Consumable Fuels",
+     "4.89",
+     "\u2014"
+    ],
+    [
+     "TATASTEEL",
+     "Metals & Mining",
+     "0.41",
+     "\u2014"
+    ]
+   ],
+   "csv_rows": [
+    [
+     "MEASURE",
+     "VALUE"
+    ],
+    [
+     "positions",
+     "12"
+    ],
+    [
+     "largest holding",
+     "SBIN 14.07%"
+    ],
+    [
+     "top 3 holdings",
+     "41.21%"
+    ],
+    [
+     "top 5 holdings",
+     "58.19%"
+    ],
+    [
+     "largest sector",
+     "FINANCIAL SERVICES 49.16%"
+    ],
+    [
+     "HHI (value shares)",
+     "0.100198"
+    ],
+    [
+     "effective positions",
+     "9.98"
+    ],
+    [
+     "SECTOR",
+     "SHARE %",
+     "FR14 FLAG",
+     "CHECKED"
+    ],
+    [
+     "FINANCIAL SERVICES",
+     "49.16",
+     "\u2014",
+     "no"
+    ],
+    [
+     "INFORMATION TECHNOLOGY",
+     "14.07",
+     "\u2014",
+     "no"
+    ],
+    [
+     "HEALTHCARE",
+     "8.5",
+     "\u2014",
+     "no"
+    ],
+    [
+     "FAST MOVING CONSUMER GOODS",
+     "8.48",
+     "\u2014",
+     "no"
+    ],
+    [
+     "AUTOMOBILE AND AUTO COMPONENTS",
+     "7.3",
+     "\u2014",
+     "no"
+    ],
+    [
+     "CAPITAL GOODS",
+     "7.19",
+     "\u2014",
+     "no"
+    ],
+    [
+     "OIL GAS & CONSUMABLE FUELS",
+     "4.89",
+     "\u2014",
+     "no"
+    ],
+    [
+     "METALS & MINING",
+     "0.41",
+     "\u2014",
+     "no"
+    ],
+    [
+     "SYMBOL",
+     "SECTOR",
+     "SHARE %",
+     "FR14 FLAG"
+    ],
+    [
+     "SBIN",
+     "FINANCIAL SERVICES",
+     "14.07",
+     "\u2014"
+    ],
+    [
+     "ICICIBANK",
+     "FINANCIAL SERVICES",
+     "13.7",
+     "\u2014"
+    ],
+    [
+     "HDFCBANK",
+     "FINANCIAL SERVICES",
+     "13.44",
+     "\u2014"
+    ],
+    [
+     "SUNPHARMA",
+     "HEALTHCARE",
+     "8.5",
+     "\u2014"
+    ],
+    [
+     "ITC",
+     "FAST MOVING CONSUMER GOODS",
+     "8.48",
+     "\u2014"
+    ],
+    [
+     "AXISBANK",
+     "FINANCIAL SERVICES",
+     "7.94",
+     "\u2014"
+    ],
+    [
+     "TCS",
+     "INFORMATION TECHNOLOGY",
+     "7.43",
+     "\u2014"
+    ],
+    [
+     "MARUTI",
+     "AUTOMOBILE AND AUTO COMPONENTS",
+     "7.3",
+     "\u2014"
+    ],
+    [
+     "LT",
+     "CAPITAL GOODS",
+     "7.19",
+     "\u2014"
+    ],
+    [
+     "INFY",
+     "INFORMATION TECHNOLOGY",
+     "6.64",
+     "\u2014"
+    ],
+    [
+     "RELIANCE",
+     "OIL GAS & CONSUMABLE FUELS",
+     "4.89",
+     "\u2014"
+    ],
+    [
+     "TATASTEEL",
+     "METALS & MINING",
+     "0.41",
+     "\u2014"
+    ]
+   ],
+   "shares_agree": true,
+   "pdf_numbers": [
+    "12",
+    "41.21",
+    "58.19",
+    "0.100198",
+    "9.98",
+    "49.16",
+    "14.07",
+    "8.5",
+    "8.48",
+    "7.3",
+    "7.19",
+    "4.89",
+    "0.41",
+    "14.07"
+   ],
+   "csv_numbers": [
+    "12",
+    "41.21",
+    "58.19",
+    "0.100198",
+    "9.98",
+    "49.16",
+    "14.07",
+    "8.5",
+    "8.48",
+    "7.3",
+    "7.19",
+    "4.89",
+    "0.41",
+    "14.07"
+   ],
+   "sector_labels_differ": true,
+   "label_note": "sector labels differ by carrier and that is correct: the PDF path is classified from NSE reference data, the CSV path keeps the sector the file declared",
+   "status": "\u25cf DONE \u2014 ws_commit",
+   "screenshot": "docs\\evidence\\portfolio-intelligence-2026-10-26\\05-csv-same-book.png"
+  },
+  "07_change_and_rerun": {
+   "ok": true,
+   "changed": true,
+   "positions_before": "12",
+   "positions_after": "11",
+   "largest_before": "FINANCIAL SERVICES 49.16%",
+   "largest_after": "AUTOMOBILE AND AUTO COMPONENTS 47.96%",
+   "top3_before": "41.21%",
+   "top3_after": "66.20%",
+   "total_before": [
+    "total value\n6,143,921.00"
+   ],
+   "total_after": [
+    "total value\n9,357,461.00"
+   ],
+   "screenshot": "docs\\evidence\\portfolio-intelligence-2026-10-26\\06-after-change.png"
+  },
+  "08_corrupt_pdf_refused": {
+   "ok": true,
+   "status": "\u25cf FAILED \u2014 that file could not be read as a PDF (PdfStreamError: Stream has ended unexpectedly). Nothing was imported",
+   "console_still_alive": true,
+   "panel_still_rendered": true,
+   "screenshot": "docs\\evidence\\portfolio-intelligence-2026-10-26\\07-corrupt-pdf.png"
+  }
+ },
+ "market_date": "2026-10-26",
+ "prices": {
+  "AXISBANK": 1220.0,
+  "HDFCBANK": 688.05,
+  "ICICIBANK": 1403.0,
+  "INFY": 1166.0,
+  "ITC": 260.5,
+  "LT": 3680.0,
+  "MARUTI": 11220.0,
+  "RELIANCE": 1201.8,
+  "SBIN": 960.8,
+  "SUNPHARMA": 1740.0,
+  "TATASTEEL": 169.94,
+  "TCS": 2535.0
+ },
+ "upload": {
+  "pdf_bytes": 1367,
+  "csv_bytes": 1303
+ }
+}

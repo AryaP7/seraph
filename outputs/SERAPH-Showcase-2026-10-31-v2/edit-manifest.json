@@ -1,0 +1,77 @@
+{
+  "duration_seconds": 73.1,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "capture_dates": [
+    "2026-10-31",
+    "2026-11-17"
+  ],
+  "visual_sources": "Actual browser captures and actual UI SVGs. Chart colours retain source alpha. Editorial titles are added outside the UI.",
+  "audio": {
+    "track": "Close Up",
+    "artist": "Michael Ramir C.",
+    "source": "https://mixkit.co/free-stock-music/tag/technology/",
+    "license": "https://mixkit.co/license/#musicFree",
+    "music_offset_seconds": 0.940408,
+    "cut_grid_bpm": 105
+  },
+  "scenes": [
+    {
+      "name": "intro",
+      "start": 0.0,
+      "end": 4.566666666666666,
+      "caption": "SERAPH. Market risk, made visible."
+    },
+    {
+      "name": "globe",
+      "start": 4.566666666666666,
+      "end": 13.7,
+      "caption": "Explore the globe, source jurisdictions and coverage. Geography is context, not a risk estimate."
+    },
+    {
+      "name": "history",
+      "start": 13.7,
+      "end": 22.833333333333332,
+      "caption": "Read the historical composite alongside market returns. The risk state is not a future-loss probability."
+    },
+    {
+      "name": "attribution",
+      "start": 22.833333333333332,
+      "end": 29.7,
+      "caption": "Inspect Hawkes, RMT and Hamilton contributions. Excluded inputs remain visible."
+    },
+    {
+      "name": "spectrum",
+      "start": 29.7,
+      "end": 38.833333333333336,
+      "caption": "Compare the observed spectrum with its random-matrix reference."
+    },
+    {
+      "name": "evolution",
+      "start": 38.833333333333336,
+      "end": 47.96666666666667,
+      "caption": "Follow market structure across 882 historical windows."
+    },
+    {
+      "name": "correlation",
+      "start": 47.96666666666667,
+      "end": 57.1,
+      "caption": "Inspect the leading market mode contribution, separate from the full correlation matrix."
+    },
+    {
+      "name": "warning",
+      "start": 57.1,
+      "end": 66.23333333333333,
+      "caption": "Read the saved probability, warning threshold and horizon. The forecast is stale and unvalidated."
+    },
+    {
+      "name": "outro",
+      "start": 66.23333333333333,
+      "end": 73.1,
+      "caption": "SERAPH. Measure. Explain. Explore. A research prototype."
+    }
+  ]
+}

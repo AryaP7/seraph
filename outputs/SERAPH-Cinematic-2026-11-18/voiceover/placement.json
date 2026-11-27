@@ -1,0 +1,110 @@
+[
+  {
+    "name": "opening",
+    "start": 0.5,
+    "end": 6.6,
+    "text": "Every market move is part of a bigger picture. Seraph.",
+    "natural_seconds": 4.106708333333334,
+    "speed": 1,
+    "spoken_end": 4.60425
+  },
+  {
+    "name": "globe",
+    "start": 7.2,
+    "end": 15.7,
+    "text": "Explore the world behind the data. Follow source locations, coverage, and geographic context.",
+    "natural_seconds": 6.411770833333334,
+    "speed": 1,
+    "spoken_end": 13.609270833333333
+  },
+  {
+    "name": "graph",
+    "start": 16.3,
+    "end": 22.55,
+    "text": "Follow the connections. From events, to entities, to the sources behind them.",
+    "natural_seconds": 5.1443125,
+    "speed": 1,
+    "spoken_end": 21.442166666666665
+  },
+  {
+    "name": "history",
+    "start": 23.2,
+    "end": 30.55,
+    "text": "Then look back. Read the risk state, its uncertainty, and the market around it.",
+    "natural_seconds": 5.3740625,
+    "speed": 1,
+    "spoken_end": 28.569916666666664
+  },
+  {
+    "name": "pillars",
+    "start": 31.1,
+    "end": 36.3,
+    "text": "Hawkes, R M T, Hamilton. Three original lenses.",
+    "natural_seconds": 4.638229166666667,
+    "speed": 1,
+    "spoken_end": 35.735479166666664
+  },
+  {
+    "name": "spectrum",
+    "start": 36.9,
+    "end": 43.15,
+    "text": "Compare the observed spectrum with its random matrix reference. Look inside market structure.",
+    "natural_seconds": 5.902645833333334,
+    "speed": 1,
+    "spoken_end": 42.79689583333333
+  },
+  {
+    "name": "evolution",
+    "start": 43.7,
+    "end": 50.0,
+    "text": "Trace the leading market mode through eight hundred and eighty-two historical windows.",
+    "natural_seconds": 3.988375,
+    "speed": 1,
+    "spoken_end": 47.68710416666667
+  },
+  {
+    "name": "correlation",
+    "start": 50.6,
+    "end": 56.85,
+    "text": "Inspect the shared mode, and the names that carry it.",
+    "natural_seconds": 2.7335416666666665,
+    "speed": 1,
+    "spoken_end": 53.32758333333334
+  },
+  {
+    "name": "hamilton",
+    "start": 57.45,
+    "end": 62.55,
+    "text": "Explore the underlying measurements. Keep missing regime estimates explicit.",
+    "natural_seconds": 5.256166666666667,
+    "speed": 1.030620915032681,
+    "spoken_end": 62.56141666666667
+  },
+  {
+    "name": "warning",
+    "start": 63.15,
+    "end": 69.4,
+    "text": "Read forecasts separately. This saved output remains stale and unvalidated.",
+    "natural_seconds": 5.330104166666667,
+    "speed": 1,
+    "spoken_end": 68.47749999999999
+  },
+  {
+    "name": "evidence",
+    "start": 70.0,
+    "end": 74.0,
+    "text": "Every result and limitation, kept visible.",
+    "natural_seconds": 2.6073958333333334,
+    "speed": 1,
+    "spoken_end": 72.604125
+  },
+  {
+    "name": "outro",
+    "start": 76.85,
+    "end": 81.95,
+    "text": "Seraph. See the structure. Keep the evidence.",
+    "natural_seconds": 4.648291666666666,
+    "speed": 1,
+    "spoken_end": 81.49079166666667
+  }
+]

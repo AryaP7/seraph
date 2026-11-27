@@ -1,0 +1,26 @@
+00.48s  INTRO
+Seraph. Market risk, made visible.
+
+04.87s  GLOBE
+Start with the globe. Explore source locations and coverage, while keeping geographic context separate from measured market risk.
+
+14.00s  HISTORY
+Replay market history. Read the composite alongside benchmark returns, with its date, uncertainty, and partial model coverage in view.
+
+23.13s  ATTRIBUTION
+Three original pillars. Hawkes, R M T, and Hamilton, with unavailable inputs clearly marked.
+
+30.00s  SPECTRUM
+Inside the research lab, compare the observed spectrum with its random matrix reference, and inspect the market's dominant shared mode.
+
+39.13s  EVOLUTION
+Follow that structure across eight hundred and eighty-two historical windows. See how shared market behaviour changes through time.
+
+48.27s  CORRELATION
+Zoom into the leading mode and its largest contributors. This view shows one component of correlation, not the full matrix.
+
+57.40s  WARNING
+Read probability, threshold, and horizon together. This saved forecast is stale, and remains unvalidated.
+
+66.53s  OUTRO
+Seraph. Measure, explain, explore. Make the evidence visible.

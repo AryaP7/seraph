@@ -1,0 +1,42 @@
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000023097a158c0] Auto-inserting h264_mp4toannexb bitstream filter
+Input #0, concat, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v2\assets\edit.ffconcat':
+  Duration: N/A, start: 0.000000, bitrate: 246 kb/s
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 246 kb/s, 30 fps, 30 tbr, 15360 tbn
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, mp3, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v2\assets\close-up-michael-ramir.mp3':
+  Metadata:
+    encoder         : Lavf58.12.100
+  Duration: 00:01:35.11, start: 0.025057, bitrate: 256 kb/s
+  Stream #1:0: Audio: mp3 (mp3float), 44100 Hz, stereo, fltp, 256 kb/s, start 0.025057
+    Metadata:
+      encoder         : Lavc58.18
+Stream mapping:
+  Stream #0:0 -> #0:0 (copy)
+  Stream #1:0 -> #0:1 (mp3 (mp3float) -> aac (native))
+Press [q] to stop, [?] for help
+Output #0, mp4, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v2\SERAPH-Showcase-v2.mp4':
+  Metadata:
+    title           : SERAPH | Visual Showcase v2
+    comment         : Actual application captures with editorial close-ups. Historical and unvalidated research labelled.
+    encoder         : Lavf63.1.102
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, q=2-31, 246 kb/s, 30 fps, 30 tbr, 15360 tbn
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 256 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 aac
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000023099b2ad40] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  337 fps=0.0 q=-1.0 size=    1536KiB time=00:00:11.16 bitrate=1126.9kbits/s speed=22.2x elapsed=0:00:00.50    [mov,mp4,m4a,3gp,3g2,mj2 @ 0000023097a158c0] Auto-inserting h264_mp4toannexb bitstream filter
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000023099b2ad40] Auto-inserting h264_mp4toannexb bitstream filter
+frame=  726 fps=721 q=-1.0 size=    2560KiB time=00:00:24.13 bitrate= 869.0kbits/s speed=  24x elapsed=0:00:01.00    [mov,mp4,m4a,3gp,3g2,mj2 @ 0000023099b2ad40] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1093 fps=722 q=-1.0 size=    3072KiB time=00:00:36.36 bitrate= 692.0kbits/s speed=  24x elapsed=0:00:01.51    [mov,mp4,m4a,3gp,3g2,mj2 @ 0000023099b2ad40] Auto-inserting h264_mp4toannexb bitstream filter
+    Last message repeated 1 times
+frame= 1498 fps=738 q=-1.0 size=    3840KiB time=00:00:49.86 bitrate= 630.8kbits/s speed=24.6x elapsed=0:00:02.02    [mov,mp4,m4a,3gp,3g2,mj2 @ 0000023099b2ad40] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 1864 fps=736 q=-1.0 size=    4608KiB time=00:01:02.06 bitrate= 608.2kbits/s speed=24.5x elapsed=0:00:02.53    [mov,mp4,m4a,3gp,3g2,mj2 @ 0000023099b2ad40] Auto-inserting h264_mp4toannexb bitstream filter
+frame= 2110 fps=696 q=-1.0 size=    4864KiB time=00:01:10.26 bitrate= 567.1kbits/s speed=23.2x elapsed=0:00:03.03    [mp4 @ 0000023097aa9240] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0000023097acc240] video:2901KiB audio:2320KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.536874%
+frame= 2193 fps=684 q=-1.0 Lsize=    5301KiB time=00:01:13.10 bitrate= 594.1kbits/s speed=22.8x elapsed=0:00:03.20    
+[aac @ 0000023097abc200] Qavg: 956.029

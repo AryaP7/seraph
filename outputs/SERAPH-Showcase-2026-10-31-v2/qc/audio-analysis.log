@@ -1,0 +1,48 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Showcase-2026-10-31-v2\SERAPH-Showcase-v2.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : SERAPH | Visual Showcase v2
+    encoder         : Lavf63.1.102
+    comment         : Actual application captures with editorial close-ups. Historical and unvalidated research labelled.
+  Duration: 00:01:13.10, start: 0.000000, bitrate: 594 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 325 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 259 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : SERAPH | Visual Showcase v2
+    comment         : Actual application captures with editorial close-ups. Historical and unvalidated research labelled.
+    encoder         : Lavf63.1.102
+  Stream #0:0(und): Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s (default)
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s16le
+      handler_name    : SoundHandler
+size=N/A time=00:00:23.90 bitrate=N/A speed=47.2x elapsed=0:00:00.50    
+size=N/A time=00:00:49.90 bitrate=N/A speed=49.5x elapsed=0:00:01.00    
+[Parsed_loudnorm_0 @ 00000177c9df7c00] 
+{
+	"input_i" : "-16.57",
+	"input_tp" : "-1.47",
+	"input_lra" : "3.50",
+	"input_thresh" : "-26.62",
+	"output_i" : "-16.53",
+	"output_tp" : "-1.50",
+	"output_lra" : "3.20",
+	"output_thresh" : "-26.56",
+	"normalization_type" : "dynamic",
+	"target_offset" : "0.53"
+}
+[out#0/null @ 00000177c7f14100] video:0KiB audio:54825KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:01:13.10 bitrate=N/A speed=51.6x elapsed=0:00:01.41    

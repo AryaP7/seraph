@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:07,737
+Historical replay places the composite score beside the Nifty five hundred benchmark, with uncertainty and coverage visible.
+

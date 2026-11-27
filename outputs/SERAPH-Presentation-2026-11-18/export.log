@@ -1,0 +1,41 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Presentation-2026-11-18\SERAPH-Presentation-Picture.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:01:28.30, start: 0.000000, bitrate: 2142 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 2139 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, wav, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Presentation-2026-11-18\assets\final-mix.wav':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Duration: 00:01:28.30, bitrate: 2304 kb/s
+  Stream #1:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+Input #2, srt, from 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Presentation-2026-11-18\SERAPH-Presentation.srt':
+  Duration: N/A, bitrate: N/A
+  Stream #2:0: Subtitle: subrip (srt)
+Stream mapping:
+  Stream #0:0 -> #0:0 (copy)
+  Stream #1:0 -> #0:1 (pcm_s24le (native) -> aac (native))
+  Stream #2:0 -> #0:2 (subrip (srt) -> mov_text (native))
+Press [q] to stop, [?] for help
+Output #0, mp4, to 'C:\Users\Arlop\Downloads\SERAPH VARYA\SERAPH Varya\outputs\SERAPH-Presentation-2026-11-18\SERAPH-Presentation.mp4':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, q=2-31, 2139 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 256 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 aac
+  Stream #0:2(eng): Subtitle: mov_text (tx3g / 0x67337874)
+    Metadata:
+      encoder         : Lavc63.1.102 mov_text
+frame=  696 fps=0.0 q=-1.0 size=    7424KiB time=00:00:28.57 bitrate=2128.7kbits/s speed=55.7x elapsed=0:00:00.51    
+frame= 1356 fps=1320 q=-1.0 size=   17152KiB time=00:01:07.21 bitrate=2090.3kbits/s speed=65.4x elapsed=0:00:01.02    
+frame= 2111 fps=1381 q=-1.0 size=   22784KiB time=00:01:10.30 bitrate=2655.0kbits/s speed=  46x elapsed=0:00:01.52    
+[mp4 @ 000001e1b9025440] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 000001e1bada5f00] video:23066KiB audio:2837KiB subtitle:1KiB other streams:0KiB global headers:0KiB muxing overhead: 0.356828%
+frame= 2649 fps=1310 q=-1.0 Lsize=   25996KiB time=00:01:28.30 bitrate=2411.7kbits/s speed=43.7x elapsed=0:00:02.02    
+[aac @ 000001e1b906e580] Qavg: 1472.301

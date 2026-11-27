@@ -1,0 +1,307 @@
+SERAPH
+CURRENT
+RISK MAP
+HISTORICAL
+CONSOLE
+SIGNAL FEED
+PILLARS
+EXPOSURE
+FORECASTS
+EARLY WARNING
+WORKSPACE
+EVALUATION
+HEALTH
+TOOLS
+METHOD
+HISTORICAL + TAGGED PREVIEWS
+REGULATOR
+INSTITUTIONAL
+RETAIL
+ LOCAL CLOCK — 07:52:06 IST
+18 symbols · stored closes
+VIEW BACKTEST
+DEMO
+WORKSPACES
+GLOBAL RISK COMMAND CENTRE
+QUANTITATIVE RESEARCH LAB
+INTELLIGENCE FEED
+additive · the fourteen-view console above is unchanged · Esc returns
+OVERVIEW
+Historical replay · Data through 30 Apr 2020 · 6.5 years ago · Feeds disconnected
+SYSTEM DETAILS
+NSE CLOSE · 30 OCT 2026
+RELIANCE 1,164.90 ▼ 0.21%
+HDFCBANK 692.80 ▲ 1.39%
+TCS 2,502.60 ▲ 0.99%
+INFY 1,185.00 ▲ 3.36%
+ICICIBANK 1,398.00 ▲ 0.82%
+SBIN 961.85 ▼ 1.03%
+ITC 265.60 ▲ 0.23%
+LT 3,871.70 ▲ 0.90%
+AXISBANK 1,217.00 ▼ 0.65%
+BHARTIARTL 1,973.70 ▲ 0.08%
+KOTAKBANK 461.60 ▲ 0.57%
+HINDUNILVR 1,864.60 ▲ 0.34%
+MARUTI 11,397.00 ▼ 0.25%
+TATASTEEL 167.60 ▼ 1.10%
+NTPC 316.25 ▲ 1.85%
+ONGC 225.39 ▼ 0.18%
+POWERGRID 265.00 ▲ 1.92%
+SUNPHARMA 1,777.70 ▲ 0.95%
+OVERVIEW
+
+SELECTION
+
+what this projection is of
+
+RUN
+37bccf32974201f095d5c90bfe8f
+DECISION DATE
+2020-01-01
+2020-01-02
+2020-01-03
+2020-01-06
+2020-01-07
+2020-01-08
+2020-01-09
+2020-01-10
+2020-01-13
+2020-01-14
+2020-01-15
+2020-01-16
+2020-01-17
+2020-01-20
+2020-01-21
+2020-01-22
+2020-01-23
+2020-01-24
+2020-01-27
+2020-01-28
+2020-01-29
+2020-01-30
+2020-01-31
+2020-02-03
+2020-02-04
+2020-02-05
+2020-02-06
+2020-02-07
+2020-02-10
+2020-02-11
+2020-02-12
+2020-02-13
+2020-02-14
+2020-02-17
+2020-02-18
+2020-02-19
+2020-02-20
+2020-02-24
+2020-02-25
+2020-02-26
+2020-02-27
+2020-02-28
+2020-03-02
+2020-03-03
+2020-03-04
+2020-03-05
+2020-03-06
+2020-03-09
+2020-03-11
+2020-03-12
+2020-03-13
+2020-03-16
+2020-03-17
+2020-03-18
+2020-03-19
+2020-03-20
+2020-03-23
+2020-03-24
+2020-03-25
+2020-03-26
+2020-03-27
+2020-03-30
+2020-03-31
+2020-04-01
+2020-04-03
+2020-04-07
+2020-04-08
+2020-04-09
+2020-04-13
+2020-04-15
+2020-04-16
+2020-04-17
+2020-04-20
+2020-04-21
+2020-04-22
+2020-04-23
+2020-04-24
+2020-04-27
+2020-04-28
+2020-04-29
+2020-04-30
+SECTOR ANALYSIS BASIS
+Selected market decision
+Retrospective analytical arc
+NEWS CLOCK
+current_news
+historical_decision
+
+Role is the console's own switcher, top left. The sector basis defaults to the selected market decision; the retrospective archive answers what was measured later and does not change the historical score.
+
+COMPOSITE SYSTEMIC RISK
+
+CSRS · FR28 / FR29
+
+0
+1
+0.990
+CSRS · 0–1
+RED
+
+historical replay · decision 2020-04-30T15:30:00+05:30
+
+CSRS point estimate 0.9899
+FR29 95% interval 0.739 – 1.000
+unfilled scale (0–1)
+
+WHY THIS IS NOT A CURRENT READING
+
+· this is a replay, not a live session
+
+· the market data source is not registered and authenticated
+
+· the market data source is not connected
+
+· the model state has not finished warming up
+
+· the trading calendar is not verified for this instant
+
+D2 mask degraded — not comparable with full-coverage readings
+
+Severe systemic risk (0.99, 95% CI 0.74–1.00), driven mainly by a breakdown in diversification across the market. Note: this reading excludes hawkes, hamilton, which are unavailable for this period, so it is not comparable with full-coverage readings.
+
+MARKET STATE HISTORY
+
+FR41 — CSRS and official Nifty 500 returns
+
+CSRS — composite score, 0..1
+NIFTY 500 (official NSE index close) — simple close-to-close return
+CSRS dates
+81
+matched to benchmark
+81
+descriptive correlation
+0.101
+
+Two different units on two scales — the lines are not comparable in level. 0 session(s) with no CSRS break the line rather than being interpolated or zero-filled. descriptive correlation of CSRS against official benchmark returns over the paired dates. Not a validation result and not an advance-warning claim
+
+PILLARS
+
+Hawkes · RMT · Hamilton, in PILLAR_ORDER
+
+HAWKES
+
+original discrete intraday Hawkes
+
+0.1054
+
+pillar score
+
+excluded from the composite (D2 mask: excluded)
+
+no fitted intraday estimate available at this decision time
+
+information as of 2020-04-27T15:30:00+05:30
+
+RMT
+
+original cross-sectional RMT
+
+0.2415
+
+pillar score
+
+entered the composite (D2 mask: included)
+
+no RMT observation on this session
+
+information as of 2020-04-30T15:30:00+05:30
+
+HAMILTON
+
+original multivariate TVTP Hamilton
+
+DECLARED NOT SCORED
+
+regime support unvalidated; diagnostic only, existing exclusion preserved
+
+origin: causal research archive NOT_PRODUCTION
+
+information as of 2020-04-30T15:30:00+05:30
+
+PILLAR READINGS — HOW THIS COMPOSITE WAS FORMED
+
+signed Shapley contributions and D2 effective weights
+
+HAWKES
++0.0000 · excluded by mask
+RMT
++0.9899 CSRS score units
+HAMILTON
++0.0000 · excluded by mask
+
+Axis is symmetric about zero and scaled to the largest absolute contribution (0.9899). These are signed contributions in CSRS score units — they are not shares of a total and do not sum to 100%. A dashed track is a pillar the D2 mask excluded: its contribution is 0 because it was not consulted, which is a different statement from a measured contribution of 0.
+
+HAWKES
+0.000
+RMT
+1.000
+HAMILTON
+0.000
+
+Weights are a normalised allocation and are drawn as shares. The contributions on the left are signed, sum to the CSRS rather than to 1, and are not drawn that way.
+
+MEASURED SECTOR ACTIVITY
+
+FR14 — native intraday jump counts against baselines
+
+NO MEASURED SECTOR OBSERVATIONS
+
+No measured sector observation set was available at this decision
+
+No eligible artifact at the cutoff. Acquire intraday bars via Kite or a supplied supported history, then run write_hawkes_sectors.py.
+
+analysis mode
+decision_time
+cutoff
+2020-04-30T15:30:00+05:30
+
+Only sector artifacts available by the selected market decision.
+
+HOLDINGS
+
+portfolio coverage at this decision
+
+NO HOLDINGS SUPPLIED
+
+no saved portfolio is active for this role. An empty table here means nothing was supplied, not that exposure is nil
+
+MARKET FLOW
+
+FR45 / FR51 — market aggregate
+
+NO FLOW PRINT INGESTED
+
+no FII/DII print has been ingested yet. Run `python -m seraph.ingestion.flow_client`; NSE serves no free bulk history, so the series accumulates forward from first capture
+
+DECISION TIMELINE
+
+every decision date in the selected run
+
+2020-01-01
+2020-04-30
+CSRS by decision date (peak 0.999)
+session with no CSRS — hollow, not zero
+no official benchmark return that date
+selected decision
+NEWS CHANNEL NOT ATTACHED
+News channel not attached to this view — switch the news layer on to stream eligible events here.

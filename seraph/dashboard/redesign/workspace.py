@@ -332,7 +332,7 @@ def _cases(send, role, run_id, date) -> None:
     if role != "regulator":
         C.html_block(C.unavailable(
             "case management is a regulator tool",
-            "the backend refuses these operations for this role (FR49). "
+            "the backend refuses these operations for this role. "
             "Switch role in the sidebar"))
         return
 

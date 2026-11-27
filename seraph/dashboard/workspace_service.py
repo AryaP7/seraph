@@ -146,6 +146,8 @@ def active_portfolio(selection: dict, role: str, *, at: str,
                      bundle=None, principal=None, flags=None) -> dict:
     """C12/FR43 — resolve saved holdings and their overlay in one owner scope."""
     from seraph.decision_support.portfolio import portfolio_overlay
+    from seraph.decision_support.portfolio_quality import (
+        concentration, exposure_state)
 
     bundle = bundle or stores()
     principal = principal or demo_principal(role, reg=bundle['registry'])
@@ -161,10 +163,38 @@ def active_portfolio(selection: dict, role: str, *, at: str,
                 for row in held['holdings']]
     result = portfolio_overlay(holdings, flags or {})
     overlay = result.value if result.status == 'ok' else None
-    return dict(holdings=holdings, overlay=overlay,
+    # The overlay's own warnings were being dropped here. PARTIAL_COVERAGE is
+    # the one that matters most on this installation -- it is what says a 0%
+    # exposure figure means "nothing was looked at" -- and a caller that
+    # never receives it cannot show it. `exposure` and `concentration` are
+    # computed in the same place for the same reason: every view that renders
+    # this portfolio should read the same three objects, not re-derive them.
+    warnings = [dict(code=w.code, message=w.message, context=dict(w.context or {}))
+                for w in (getattr(result, 'warnings', ()) or ())]
+    error = None if overlay else _overlay_error(result)
+    exposure = exposure_state(overlay) if overlay else None
+    concentrated = concentration(overlay) if overlay else None
+    return dict(holdings=holdings, overlay=overlay, warnings=warnings,
+                exposure=exposure, concentration=concentrated, error=error,
                 context=dict(portfolio_id=pid, snapshot_id=held['snapshot_id'],
                              basis=held['basis'], effective_at=held.get('effective_at')),
                 note=(held.get('note') or
                       'Current holdings overlaid on the selected market decision')
                 if not historical else
                 held.get('note', 'Historical holdings at the market decision'))
+
+
+def _overlay_error(result) -> str:
+    """Why the overlay produced nothing, in words a panel can print.
+
+    An empty portfolio and a portfolio whose total value is zero both land
+    here, and they are different problems: the first has no rows, the second
+    has rows nobody priced. Returning `None` and letting the view say
+    "unavailable" loses that.
+    """
+    error = getattr(result, 'error', None)
+    detail = getattr(error, 'detail', None) or getattr(error, 'message', None)
+    field = getattr(error, 'field', None)
+    if detail:
+        return f'{field}: {detail}' if field else str(detail)
+    return 'the exposure overlay returned no value and no reason'

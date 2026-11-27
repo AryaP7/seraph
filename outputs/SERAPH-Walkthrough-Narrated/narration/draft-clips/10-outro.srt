@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:04,037
+Hawkes, random matrix theory, and Hamilton.
+
+2
+00:00:03,987 --> 00:00:07,800
+Three analytical lenses in one research interface.
+
+3
+00:00:07,800 --> 00:00:11,712
+Seraph: explore, measure, explain.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,231
+Spectral evolution tracks shared market variation over time.
+
+2
+00:00:04,181 --> 00:00:07,503
+Rising coupling does not establish predictive skill.
+

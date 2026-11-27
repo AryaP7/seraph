@@ -41,7 +41,7 @@ from seraph.shared_types import IST
 REGULAR_OPEN = time(9, 15)
 REGULAR_CLOSE = time(15, 30)
 
-SessionKind = Literal["regular", "muhurat", "special_live", "short"]
+SessionKind = Literal["regular", "muhurat", "special_live", "short", "halted"]
 EvidenceStatus = Literal["declared", "verified_against_exchange_notice"]
 
 #: Decision-clock policies. `session_close` evaluates at the session's actual
@@ -125,6 +125,72 @@ SPECIAL_SESSIONS: tuple[TradingSession, ...] = (
                  "window). Corroborated by an archived Hawkes refit at 12:25 IST.",
         corroborating_observation="2024-05-18T12:25:00+05:30",
     ),
+    # --- AMENDMENT-10 Part B2: Diwali Muhurat sessions the corpus holds but
+    # the registry did not declare. Each is a one-hour evening session whose
+    # bars run 18:15-19:10 IST (a bar start labels its open, so the window
+    # closes at 19:15), with 157-164 contributing symbols -- the same shape as
+    # the 2024-11-01 entry below.
+    TradingSession(
+        date="2019-10-27",
+        windows=(("18:15:00", "19:15:00"),),
+        kind="muhurat",
+        evidence="Diwali Muhurat trading, a one-hour evening session. "
+                 "Corroborated by 12 five-minute bars per member at 18:15-19:10 "
+                 "IST in the native intraday corpus, outside regular hours.",
+        corroborating_observation="2019-10-27T19:10:00+05:30",
+    ),
+    TradingSession(
+        date="2020-11-14",
+        windows=(("18:15:00", "19:15:00"),),
+        kind="muhurat",
+        evidence="Diwali Muhurat trading, a one-hour evening session on a "
+                 "Saturday. Corroborated by 12 five-minute bars per member at "
+                 "18:15-19:10 IST across 157 members.",
+        corroborating_observation="2020-11-14T19:10:00+05:30",
+    ),
+    TradingSession(
+        date="2021-11-04",
+        windows=(("18:15:00", "19:15:00"),),
+        kind="muhurat",
+        evidence="Diwali Muhurat trading, a one-hour evening session. "
+                 "Corroborated by 12 five-minute bars per member at 18:15-19:10 "
+                 "IST across 161 members.",
+        corroborating_observation="2021-11-04T19:10:00+05:30",
+    ),
+    TradingSession(
+        date="2022-10-24",
+        windows=(("18:15:00", "19:15:00"),),
+        kind="muhurat",
+        evidence="Diwali Muhurat trading, a one-hour evening session. "
+                 "Corroborated by 12 five-minute bars per member at 18:15-19:10 "
+                 "IST across 164 members.",
+        corroborating_observation="2022-10-24T19:10:00+05:30",
+    ),
+    TradingSession(
+        date="2023-11-12",
+        windows=(("18:15:00", "19:15:00"),),
+        kind="muhurat",
+        evidence="Diwali Muhurat trading, a one-hour evening session on a "
+                 "Sunday. Corroborated by 12 five-minute bars per member at "
+                 "18:15-19:10 IST across 164 members.",
+        corroborating_observation="2023-11-12T19:10:00+05:30",
+    ),
+    # A truncated session: the exchange-wide outage of 24 February 2021. The
+    # corpus ends at a 11:40 bar start, so trading is declared through 11:45.
+    # Kite returns no candle after 11:40 for RELIANCE, HDFCBANK or INFY, so any
+    # later resumption is not available from the authorised source and is NOT
+    # asserted here.
+    TradingSession(
+        date="2021-02-24",
+        windows=(("09:15:00", "11:45:00"),),
+        kind="short",
+        evidence="NSE exchange-wide outage; trading did not continue past the "
+                 "11:40 bar in the native corpus (30 slots against a regular "
+                 "75) and the broker's historical API returns nothing after "
+                 "11:40 for the most liquid names. Declared as a short session "
+                 "rather than a halted one because its last window simply ends.",
+        corroborating_observation="2021-02-24T11:40:00+05:30",
+    ),
     TradingSession(
         date="2024-11-01",
         windows=(("18:00:00", "19:00:00"),),
@@ -143,6 +209,96 @@ SPECIAL_SESSIONS: tuple[TradingSession, ...] = (
         corroborating_observation="2025-10-21T14:40:00+05:30",
     ),
 )
+
+#: AMENDMENT-10 Part B2 -- sessions whose HOURS are the regular 09:15-15:30 but
+#: whose intra-day continuity is broken by a market-wide halt.
+#:
+#: These are deliberately NOT in `SPECIAL_SESSIONS`. Their close is the regular
+#: close, so declaring them special would move their decision timestamp for no
+#: reason. The only consumer that needs them is the Hawkes 5-minute grid, which
+#: must not propagate excitation across an interval in which the market was not
+#: trading -- FR10's "the intensity reset to the time-of-day baseline at each
+#: session open", applied to a re-open rather than only to a date change.
+#:
+#: Windows are derived from the bars. `ts` labels a bar's start, so a window
+#: closes five minutes after its last bar start. The non-trading interval is
+#: the distance between one window's close and the next window's open.
+#: Stock-specific special pre-open sessions. A single basket member was in a
+#: call auction while the rest traded, so the basket's JOINTLY observable
+#: continuous session does not start at 09:15 and the pooled 5-minute grid is
+#: not uniform. Same class as the four already in
+#: `native_sessions.PREOPEN_NOTICES` (ITC, TATAMOTORS, HINDUNILVR, VEDL -- all
+#: demergers), which that mechanism trims using a dated circular.
+#:
+#: These two are NOT in PREOPEN_NOTICES because that path verifies a circular
+#: PDF by sha256 and this repository does not hold the circulars. They are
+#: `declared` instead: corroborated by the bar signature and by public
+#: reporting of the events, and upgradeable to
+#: `verified_against_exchange_notice` when the notices are obtained.
+STOCK_PREOPEN_SESSIONS: tuple[TradingSession, ...] = (
+    TradingSession(
+        date="2023-07-20",
+        windows=(("10:00:00", "15:30:00"),),
+        kind="short",
+        evidence="NSE special pre-open session for RELIANCE on the Jio "
+                 "Financial Services demerger; the call auction ran 09:00-10:00 "
+                 "and regular trading began at 10:00. Corroborated by the "
+                 "broker's own historical API, which returns six candles for "
+                 "RELIANCE between 09:15 and 10:30 with the FIRST at 10:00, "
+                 "while the rest of the basket trades from 09:15. No dated "
+                 "circular is held, so this is declared, not verified.",
+        corroborating_observation="2023-07-20T10:00:00+05:30",
+    ),
+    TradingSession(
+        date="2025-04-07",
+        windows=(("09:15:00", "09:20:00"), ("09:35:00", "15:30:00")),
+        kind="halted",
+        evidence="SIEMENS was in the Call Auction in the Special Pre-open "
+                 "Session on 7 April 2025 for the Siemens Energy India "
+                 "demerger (record date 7 April). Corroborated by the broker's "
+                 "historical API returning a 09:15 candle and then nothing "
+                 "until 09:35, a three-bin hole no other member has. No dated "
+                 "circular is held, so this is declared, not verified.",
+        corroborating_observation="2025-04-07T09:35:00+05:30",
+    ),
+)
+
+
+INTRADAY_HALTS: tuple[TradingSession, ...] = (
+    TradingSession(
+        date="2020-03-13",
+        windows=(("09:15:00", "09:25:00"), ("10:20:00", "15:30:00")),
+        kind="halted",
+        evidence="COVID-19 market-wide circuit breaker. Bars stop after the "
+                 "09:20 start and resume at 10:20, a 55-minute non-trading "
+                 "interval consistent with a 45-minute halt plus a 15-minute "
+                 "pre-open call auction, though the exact trigger time is "
+                 "inferred rather than measured. 64 slots against a regular 75.",
+        corroborating_observation="2020-03-13T10:20:00+05:30",
+    ),
+    TradingSession(
+        date="2020-03-23",
+        windows=(("09:15:00", "10:00:00"), ("10:55:00", "15:30:00")),
+        kind="halted",
+        evidence="COVID-19 market-wide circuit breaker. Bars stop after the "
+                 "09:55 start and resume at 10:55, a 55-minute non-trading "
+                 "interval of the same shape as 2020-03-13. 64 slots against a "
+                 "regular 75.",
+        corroborating_observation="2020-03-23T10:55:00+05:30",
+    ),
+    TradingSession(
+        date="2022-03-07",
+        windows=(("09:15:00", "09:30:00"), ("09:35:00", "15:30:00")),
+        kind="halted",
+        evidence="A single market-wide five-minute void: no 09:30 candle "
+                 "exists for any of the eight most liquid NSE names, verified "
+                 "by re-querying the authorised broker API read-only, so it is "
+                 "not an acquisition defect. 74 slots against a regular 75. "
+                 "The cause is not established and is not asserted.",
+        corroborating_observation="2022-03-07T09:35:00+05:30",
+    ),
+)
+
 
 
 class SessionCalendar:

@@ -1,0 +1,12 @@
+scene,video_start,video_end,voice_start,voice_end,narration
+intro,"00:00:00,000","00:00:04,900","00:00:00,400","00:00:04,569",Seraph brings systemic market risk into one research interface.
+globe,"00:00:04,900","00:00:11,767","00:00:05,330","00:00:11,039","The command centre maps source geography and coverage, with the archived market reading clearly identified."
+history,"00:00:11,767","00:00:18,633","00:00:12,197","00:00:18,154","Replay the composite score alongside the Nifty five hundred benchmark, with uncertainty and coverage visible."
+hawkes,"00:00:18,633","00:00:26,867","00:00:19,063","00:00:26,538","Hawkes examines how events trigger further events. Inspect the archived parameters, timestamps and availability limits."
+spectrum,"00:00:26,867","00:00:33,733","00:00:27,297","00:00:33,322","Random matrix theory compares the observed spectrum with a noise reference, highlighting shared market structure."
+evolution,"00:00:33,733","00:00:41,567","00:00:34,163","00:00:41,230",Spectral evolution tracks shared market variation over time. Rising coupling does not establish predictive skill.
+correlation,"00:00:41,567","00:00:48,967","00:00:41,997","00:00:48,633","This grid shows the leading market mode across twenty-two stocks: one contribution, not the full correlation matrix."
+hamilton,"00:00:48,967","00:00:58,267","00:00:49,397","00:00:57,935",Hamilton's workspace shows absorption ratio and realised volatility. These are observed inputs; regime-history columns remain unpopulated.
+warning,"00:00:58,267","00:01:07,400","00:00:58,697","00:01:07,055","Compare the forecast's probability, threshold and horizon. Predictive skill remains unvalidated; no warning is not a guarantee."
+evidence,"00:01:07,400","00:01:16,033","00:01:07,830","00:01:15,712","Inspect the registered design and comparison scope. Unavailable evaluation results retain a reason, keeping limitations visible."
+outro,"00:01:16,033","00:01:26,367","00:01:16,463","00:01:25,501","Hawkes, random matrix theory, and Hamilton. Three analytical lenses. Seraph: explore, measure, explain."

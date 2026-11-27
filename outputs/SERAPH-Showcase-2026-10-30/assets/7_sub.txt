@@ -1,0 +1,1 @@
+Inspect outcomes, calibration and alarm history.
